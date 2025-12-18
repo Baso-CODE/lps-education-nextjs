@@ -1,0 +1,108 @@
+"use client";
+
+import { DUMMY_RESPONSE } from "@/app/lib/data/alumni.data";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
+import Image from "next/image";
+import { useMemo, useState } from "react";
+
+export default function AlumniLpsNew({ city }: { city?: string }) {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const itemsPerPage = DUMMY_RESPONSE.data.pagination.itemsPerPage;
+  const totalPages = Math.ceil(
+    DUMMY_RESPONSE.data.alumniLps.length / itemsPerPage
+  );
+
+  const currentItems = useMemo(() => {
+    const start = (currentPage - 1) * itemsPerPage;
+    return DUMMY_RESPONSE.data.alumniLps.slice(start, start + itemsPerPage);
+  }, [currentPage, itemsPerPage]);
+
+  return (
+    <section className="py-20 container-all bg-white overflow-hidden font-poppins">
+      <div className=" mx-auto">
+        <div className="text-center mb-16">
+          <h2 className=" text-2xl md:text-3xl font-bold text-slate-800 uppercase mb-4">
+            Ikuti jejak <span className="text-orange-600">Alumni LPS</span>
+          </h2>
+          <p className=" text-slate-600 text-sm md:text-base max-w-3xl mx-auto leading-relaxed italic">
+            &quot;Your Learning Partner for Success&quot; — kami berupaya
+            menjadi partner terbaik membantu siswa masuk PTN Favorit.
+          </p>
+        </div>
+
+        {/* Grid Alumni */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-10 mb-16">
+          {currentItems.map((alumni) => (
+            <div key={alumni.id} className="group flex flex-col items-center">
+              {/* Container Utama */}
+              <div className="relative w-full aspect-3/3 rounded-2xl overflow-hidden border-b-4 border-orange-500 bg-white transition-transform duration-300 group-hover:-translate-y-2 shadow-md">
+                <Image
+                  src={alumni.link_image}
+                  alt={`Alumni ${alumni.name} ${alumni.jurusan} ${city}`}
+                  fill
+                  className="object-contain w-full object-top"
+                />
+
+                <div className="absolute inset-0 bg-linear-to-t from-slate-900/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                  <span className="text-orange-400 font-bold text-xs uppercase tracking-widest mb-1">
+                    Berhasil Masuk
+                  </span>
+                  <p className="text-white font-bold text-lg leading-tight">
+                    {alumni.name}
+                  </p>
+                  <p className="text-slate-300 text-sm">{alumni.jurusan}</p>
+                </div>
+              </div>
+
+         
+              <div className="mt-4 text-center group-hover:invisible transition-all">
+                <p className="font-bold text-slate-800">{alumni.name}</p>
+                <p className="text-orange-600 text-xs font-semibold">
+                  {alumni.jurusan}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Pagination Buttons */}
+        {totalPages > 1 && (
+          <div className="flex justify-center items-center gap-3">
+            <button
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+              disabled={currentPage === 1}
+              className="w-12 h-12 flex items-center justify-center rounded-full border border-slate-200 bg-white text-orange-600 hover:bg-orange-600 hover:text-white disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-orange-600 transition-all duration-300 shadow-md"
+            >
+              <ChevronLeftIcon className="w-6 h-6 text-orange-600" />
+            </button>
+
+            <div className="flex gap-2">
+              {Array.from({ length: totalPages }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentPage(i + 1)}
+                  className={`w-12 h-12 rounded-full font-bold transition-all duration-300 ${
+                    currentPage === i + 1
+                      ? "bg-orange-600 text-white scale-110 shadow-lg shadow-orange-200"
+                      : "bg-white text-slate-400 border border-slate-100 hover:border-orange-300"
+                  }`}
+                >
+                  {i + 1}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+              disabled={currentPage === totalPages}
+              className="w-12 h-12 flex items-center justify-center rounded-full border border-slate-200 bg-white text-orange-600 hover:bg-orange-600 hover:text-white disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-orange-600 transition-all duration-300 shadow-md"
+            >
+              <ChevronRightIcon className="w-6 h-6 text-orange-600" />
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

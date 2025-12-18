@@ -1,0 +1,120 @@
+export const DUMMY_RESPONSE = {
+  status: 200,
+  message: "Alumni LPS retrieved successfully",
+  data: {
+    alumniLps: [
+      {
+        id: 1,
+        name: "Anisa",
+        jurusan: "Kedokteran UI",
+        link_image: "/images/alumni-lps/anisa.webp",
+      },
+      {
+        id: 2,
+        name: "Lina",
+        jurusan: "Ekonomi Inter UI",
+        link_image: "/images/alumni-lps/lina.webp",
+      },
+      {
+        id: 3,
+        name: "Davina",
+        jurusan: "Psikologi UNPAD",
+        link_image: "/images/alumni-lps/davina.webp",
+      },
+      {
+        id: 4,
+        name: "Fauzan",
+        jurusan: "Management Inter UNDIP",
+        link_image: "/images/alumni-lps/fauzan.webp",
+      },
+      {
+        id: 5,
+        name: "Alya",
+        jurusan: "Farmasi UGM",
+        link_image: "/images/alumni-lps/alya.webp",
+      },
+      {
+        id: 6,
+        name: "Nisrina",
+        jurusan: "Farmasi UI",
+        link_image: "/images/alumni-lps/nisrina.webp",
+      },
+      {
+        id: 7,
+        name: "Airyn",
+        jurusan: "Biologi UI",
+        link_image: "/images/alumni-lps/airyn.webp",
+      },
+      {
+        id: 8,
+        name: "Nabila",
+        jurusan: "Kedokteran UNHAS",
+        link_image: "/images/alumni-lps/nabila.webp",
+      },
+      {
+        id: 9,
+        name: "Hafiz",
+        jurusan: "Hukum UI",
+        link_image: "/images/alumni-lps/hafiz.webp",
+      },
+      {
+        id: 10,
+        name: "Amira",
+        jurusan: "Farmasi UI",
+        link_image: "/images/alumni-lps/amira.webp",
+      },
+      {
+        id: 11,
+        name: "Syaugi",
+        jurusan: "Farmasi UI",
+        link_image: "/images/alumni-lps/syaugi.webp",
+      },
+      {
+        id: 12,
+        name: "Serena",
+        jurusan: "Hub Inter UI",
+        link_image: "/images/alumni-lps/serena.webp",
+      },
+      {
+        id: 13,
+        name: "Queene",
+        jurusan: "IUP Computer UGM",
+        link_image: "/images/alumni-lps/quene.webp",
+      },
+      {
+        id: 14,
+        name: "Kaylee",
+        jurusan: "Ilmu Komputer UI",
+        link_image: "/images/alumni-lps/kaylee.webp",
+      },
+      {
+        id: 15,
+        name: "Farros",
+        jurusan: "FRSD ITB",
+        link_image: "/images/alumni-lps/farros.webp",
+      },
+      {
+        id: 16,
+        name: "Bintang",
+        jurusan: "Teknik Mesin UNDIP",
+        link_image: "/images/alumni-lps/bintang.webp",
+      },
+      {
+        id: 17,
+        name: "Allya",
+        jurusan: "Farmasi UI",
+        link_image: "/images/alumni-lps/allya.webp",
+      },
+      {
+        id: 18,
+        name: "Valida",
+        jurusan: "Akuntan Inter UNDIP",
+        link_image: "/images/alumni-lps/valida.webp",
+      },
+    ],
+    pagination: {
+      totalItems: 10,
+      itemsPerPage: 6,
+    },
+  },
+};
