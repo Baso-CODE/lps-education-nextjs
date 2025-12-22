@@ -22,12 +22,9 @@ export default function KeunggulanLps() {
 
   return (
     <section className="container-all py-12  relative z-1 lg:py-16 font-poppins  bg-transparent dark:bg-slate-900 transition-colors">
-      <div className="mx-auto rounded-md p-6">
-        {/* Title */}
-        {/* Update: text-gray-950 menjadi putih di dark mode */}
+      <div className="mx-auto rounded-md md:not-only:p-6">
         <h2 className="text-xl md:text-2xl font-bold mb-10 text-center uppercase tracking-wide text-gray-950 dark:text-white transition-colors duration-300">
           Keunggulan dan Alasan Memilih{" "}
-          {/* Update: text-orange-600 sedikit lebih terang di dark mode */}
           <span className="text-orange-600 dark:text-orange-500">
             LPS Education
           </span>

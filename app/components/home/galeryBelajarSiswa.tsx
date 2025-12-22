@@ -43,7 +43,7 @@ export default function GaleryBelajarSiswa({
   return (
     <section className="py-16 bg-white dark:bg-slate-900 container-all">
       <div className="text-center mb-10">
-        <h2 className="font-poppins text-2xl md:text-3xl font-bold text-slate-800 uppercase dark:text-white mb-4 tracking-tight">
+        <h2 className="font-poppins text-xl md:text-2xl font-bold text-slate-800 uppercase dark:text-white mb-4 tracking-tight">
           {title || "Gallery Belajar Siswa LPS Education"}
         </h2>
         <p className=" text-slate-600 dark:text-gray-200 text-sm md:text-base leading-relaxed max-w-5xl mx-auto">

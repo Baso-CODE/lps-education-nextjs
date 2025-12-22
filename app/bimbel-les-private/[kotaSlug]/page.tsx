@@ -16,6 +16,7 @@ import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
 import { baseUrl } from "@/app/utils/config";
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
 import { Metadata } from "next";
+import Script from "next/script";
 
 export async function generateMetadata({
   params,
@@ -268,7 +269,8 @@ export default async function BimbelLesPrivatePageKota(props: {
   return (
     <>
       {/* Inject JSON-LD Script */}
-      <script
+      <Script
+        id="lps-education-kota-ld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />

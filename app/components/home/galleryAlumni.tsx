@@ -41,7 +41,7 @@ export default function GalleryAlumni({ cityProp }: GalleryAlumniProps) {
                 key={alumni.id}
                 className="group relative w-full  bg-white rounded-2xl md:rounded-3xl overflow-hidden shadow-xl shadow-slate-200 border border-slate-100 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-100"
               >
-                <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/20 to-white/0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none mix-blend-overlay" />
+                <div className="absolute inset-0 bg-linear-to-tr from-white/0 via-white/20 to-white/0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none mix-blend-overlay" />
 
                 <div className="relative w-full h-auto">
                   <Image
@@ -54,7 +54,7 @@ export default function GalleryAlumni({ cityProp }: GalleryAlumniProps) {
                   />
                 </div>
 
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-orange-600 opacity-80" />
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-linear-to-r from-orange-400 to-orange-600 opacity-80" />
               </div>
             );
           })}

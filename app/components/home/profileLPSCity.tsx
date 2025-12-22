@@ -21,7 +21,8 @@ export default function ProfileLpsCity({ cityProp }: ProfileLPSProps) {
               Bimbel & Les Privat {locationTitle}{" "}
               <br className="hidden md:block" />
               <span className="text-slate-700 dark:text-slate-100 text-lg md:text-3xl block mt-2 font-poppins font-bold">
-                Spesialis UTBK SNBT, CPNS, OSN, TKA & Simak UI
+                Spesialis TK-SMA UTBK SNBT, CPNS, OSN, TKA, UTUL UGM,Komputer &
+                Simak UI
               </span>
             </h1>
           </div>
