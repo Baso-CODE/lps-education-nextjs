@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description:
     "Bimbel Les Privat OSN SD SMP SMA TKA CPNS UTBK SIMAK UI MAHASISWA PASCASARJANA CPNS Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...",
   verification: {
-    google: "Vm-MU96VJrwJYHUh2gwQy53X9uz890fYVWO5sGZSNM8",
+    google: "1dV9y-ktAzrjdEqjf87-dbGMrif24OBjfd7v5o4UmpU",
   },
   // OPEN GRAPH (Facebook, WhatsApp)
   openGraph: {
