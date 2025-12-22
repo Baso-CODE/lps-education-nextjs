@@ -105,7 +105,7 @@ export default function ProgramBelajarLps() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
-    <section className="container-all py-10 bg-slate-50 rounded-[30px] border border-slate-100 shadow-sm font-poppins">
+    <section className="container-all py-10 bg-slate-50   shadow-sm font-poppins">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-10">

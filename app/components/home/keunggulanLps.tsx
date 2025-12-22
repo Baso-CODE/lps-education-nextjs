@@ -21,12 +21,16 @@ export default function KeunggulanLps() {
   ];
 
   return (
-    <section className="container-all py-12 my-10   relative z-1  lg:py-16 font-poppins">
-      <div className=" mx-auto  rounded-md p-6">
+    <section className="container-all py-12  relative z-1 lg:py-16 font-poppins  bg-transparent dark:bg-slate-900 transition-colors">
+      <div className="mx-auto rounded-md p-6">
         {/* Title */}
-        <h2 className="text-xl md:text-2xl font-bold mb-10 text-center uppercase tracking-wide text-gray-950">
+        {/* Update: text-gray-950 menjadi putih di dark mode */}
+        <h2 className="text-xl md:text-2xl font-bold mb-10 text-center uppercase tracking-wide text-gray-950 dark:text-white transition-colors duration-300">
           Keunggulan dan Alasan Memilih{" "}
-          <span className="text-orange-600">LPS Education</span>
+          {/* Update: text-orange-600 sedikit lebih terang di dark mode */}
+          <span className="text-orange-600 dark:text-orange-500">
+            LPS Education
+          </span>
         </h2>
 
         {/* List dengan Grid Layout */}
@@ -34,13 +38,15 @@ export default function KeunggulanLps() {
           {keunggulanItems.map((item, index) => (
             <li
               key={index}
-              className="group flex items-start gap-3 p-3 rounded-xl transition-all duration-300 hover:bg-white hover:shadow-md border border-transparent hover:border-slate-100"
+              // Update: Hover background dan border menyesuaikan dark mode
+              className="group flex items-start gap-3 p-3 rounded-xl transition-all duration-300 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md border border-transparent hover:border-slate-100 dark:hover:border-slate-700"
             >
               <div className="shrink-0 mt-0.5">
                 <CheckCircleIcon className="w-6 h-6 text-green-500 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3" />
               </div>
 
-              <span className=" text-[0.9rem] md:text-[0.95rem] leading-relaxed text-slate-600 group-hover:text-slate-900 transition-colors duration-300">
+              {/* Update: Warna teks item (default dan hover) menyesuaikan dark mode */}
+              <span className="text-[0.9rem] md:text-[0.95rem] leading-relaxed text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-300">
                 {item}
               </span>
             </li>
