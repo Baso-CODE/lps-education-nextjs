@@ -30,10 +30,12 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#333] text-white pt-16 pb-6 px-4 md:px-12 font-poppins border-t-4 border-[#f96900]">
-      <div className="max-w-[1440px] mx-auto">
+    // Update: Background sedikit berbeda antara light/dark mode (tetap bernuansa gelap)
+    <footer className="bg-slate-900 dark:bg-black text-white pt-16 pb-6 px-4 md:px-12 font-poppins border-t-4 border-[#f96900] transition-colors duration-300">
+      <div className="mx-auto max-w-7xl">
         {/* GRID CONTAINER: Mengatur menjadi 4 Kolom di Desktop (lg) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          {/* KOLOM 1: Our Office */}
           <div className="flex flex-col gap-4">
             <h3 className="text-[#f96900] text-lg font-bold uppercase tracking-wide">
               Our Office
@@ -92,7 +94,9 @@ export default function Footer() {
                         <span className="font-semibold text-white italic">
                           {admin.name}:
                         </span>
-                        <span className="text-gray-400">{admin.phone}</span>
+                        <span className="text-gray-400 hover:text-white transition-colors">
+                          {admin.phone}
+                        </span>
                       </Link>
                     </li>
                   ))}
@@ -176,7 +180,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="https://supercampmatrix.co.id/"
-                      className="hover:text-[#f96900]"
+                      className="hover:text-[#f96900] transition-colors"
                     >
                       Bimbel Karantina Masuk PTN
                     </Link>
@@ -184,7 +188,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/bimbel-persiapan-masuk-ui-kki-terbaik"
-                      className="hover:text-[#f96900]"
+                      className="hover:text-[#f96900] transition-colors"
                     >
                       Les Privat SIMAK UI dan KKI
                     </Link>
@@ -192,7 +196,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/les-privat-utbk-terbaik"
-                      className="hover:text-[#f96900]"
+                      className="hover:text-[#f96900] transition-colors"
                     >
                       Les Privat UTBK & SNBT 2026
                     </Link>
@@ -200,7 +204,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/les-privat-sd-smp-sma-terbaik"
-                      className="hover:text-[#f96900]"
+                      className="hover:text-[#f96900] transition-colors"
                     >
                       Les Privat SD SMP SMA
                     </Link>
@@ -208,7 +212,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/les-privat-osn-terbaik"
-                      className="hover:text-[#f96900]"
+                      className="hover:text-[#f96900] transition-colors"
                     >
                       Les Privat OSN, ISO, IMO
                     </Link>
@@ -216,7 +220,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/les-privat-pascasarjana-terbaik"
-                      className="hover:text-[#f96900]"
+                      className="hover:text-[#f96900] transition-colors"
                     >
                       Les Privat Pascasarjana
                     </Link>
@@ -224,7 +228,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/bimbel-persiapan-cpns-terbaik"
-                      className="hover:text-[#f96900]"
+                      className="hover:text-[#f96900] transition-colors"
                     >
                       Les Privat CPNS dan Kedinasan
                     </Link>
@@ -232,7 +236,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/les-privat-mahasiswa-terbaik"
-                      className="hover:text-[#f96900]"
+                      className="hover:text-[#f96900] transition-colors"
                     >
                       Les Privat Mahasiswa
                     </Link>
@@ -264,7 +268,8 @@ export default function Footer() {
             <h3 className="text-[#f96900] text-lg font-bold uppercase tracking-wide">
               Chat Us Now
             </h3>
-            <div className="bg-white/5 p-4 rounded-xl border border-gray-700">
+            {/* Update: Background box (white/5 -> slate-800/50 di dark mode) */}
+            <div className="bg-white/5 dark:bg-slate-800/50 p-4 rounded-xl border border-gray-700 dark:border-gray-800 transition-colors">
               <p className="text-sm text-gray-300 mb-4">
                 Siap untuk sukses masuk PTN Impian? Hubungi kami sekarang untuk
                 konsultasi gratis!

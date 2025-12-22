@@ -65,8 +65,9 @@ const fiturData = [
 
 export default function FiturDanLayanan() {
   return (
-    <section className="py-20 bg-white overflow-hidden container-all font-poppins">
-      <div className=" space-y-24 md:space-y-32">
+    // Update: Background section
+    <section className="py-20 bg-white dark:bg-slate-900 overflow-hidden container-all font-poppins transition-colors duration-300">
+      <div className="space-y-24 md:space-y-32">
         {fiturData.map((fitur, index) => (
           <motion.div
             key={index}
@@ -80,7 +81,7 @@ export default function FiturDanLayanan() {
           >
             {/* Bagian Gambar */}
             <div className="w-full md:w-1/2 group">
-              <div className="relative overflow-hidden rounded-[5rem] shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
+              <div className="relative overflow-hidden rounded-[5rem] shadow-2xl dark:shadow-orange-900/20 transition-transform duration-500 group-hover:scale-[1.02]">
                 <Image
                   src={fitur.image}
                   alt={fitur.title}
@@ -94,10 +95,12 @@ export default function FiturDanLayanan() {
 
             {/* Bagian Konten */}
             <div className="w-full md:w-1/2 text-left">
-              <h2 className=" text-2xl md:text-3xl font-extrabold text-orange-600 mb-4">
+              {/* Update: Title color */}
+              <h2 className="text-2xl md:text-3xl font-extrabold text-orange-600 dark:text-orange-500 mb-4">
                 {fitur.title}
               </h2>
-              <p className=" text-slate-600 text-base  mb-8 leading-relaxed">
+              {/* Update: Description color */}
+              <p className="text-slate-600 dark:text-slate-300 text-base mb-8 leading-relaxed">
                 {fitur.description}
               </p>
 
@@ -110,10 +113,12 @@ export default function FiturDanLayanan() {
               >
                 {fitur.items.map((item, idx) => (
                   <li key={idx} className="flex items-center gap-3 group">
-                    <div className="shrink-0 w-5 h-5 bg-green-100 rounded-full flex items-center justify-center group-hover:bg-green-500 transition-colors duration-300">
-                      <CheckIcon className="w-3.5 h-3.5 text-green-600 group-hover:text-white" />
+                    {/* Update: Check icon container background */}
+                    <div className="shrink-0 w-5 h-5 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center group-hover:bg-green-500 transition-colors duration-300">
+                      <CheckIcon className="w-3.5 h-3.5 text-green-600 dark:text-green-400 group-hover:text-white" />
                     </div>
-                    <span className=" text-slate-700 text-base font-medium">
+                    {/* Update: List item text color */}
+                    <span className="text-slate-700 dark:text-slate-200 text-base font-medium">
                       {item}
                     </span>
                   </li>

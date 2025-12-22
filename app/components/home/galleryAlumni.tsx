@@ -14,15 +14,15 @@ const DATA_ALUMNI = [
 
 export default function GalleryAlumni({ cityProp }: GalleryAlumniProps) {
   return (
-    <section className="py-16 md:py-24  container-all font-poppins">
+    <section className="py-16 md:py-24 bg-white transition-colors dark:bg-slate-900  container-all font-poppins">
       <div className=" mx-auto ">
         {/* Header Section */}
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 uppercase tracking-tight font-poppins mb-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white uppercase tracking-tight font-poppins mb-4">
             Galeri Alumni <span className="text-orange-600">LPS Education</span>
           </h2>
 
-          <p className="text-slate-800 text-sm md:text-base max-w-4xl mx-auto leading-relaxed ">
+          <p className="text-slate-800 dark:text-gray-200 text-sm md:text-base max-w-4xl mx-auto leading-relaxed ">
             Lihatlah bukti nyata keberhasilan siswa-siswi kami yang telah meraih
             impian mereka di PTN favorit. Bergabunglah dan jadilah bagian dari
             kesuksesan mereka.

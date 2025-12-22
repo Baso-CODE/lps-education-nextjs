@@ -15,16 +15,16 @@ export default function MateriUTBK() {
   ];
 
   return (
-    <section className="w-full py-16 md:py-24 font-poppins">
+    <section className="w-full py-16 md:py-24 font-poppins bg-white dark:bg-slate-900 transition-colors duration-300">
       <div className="container-all mx-auto">
         {/* Judul Utama */}
-        <h2 className="text-2xl  font-poppins font-bold text-orange-600 text-center uppercase tracking-tight mb-4">
+        <h2 className="text-2xl  font-poppins font-bold text-orange-600 dark:text-white text-center uppercase tracking-tight mb-4">
           Materi UTBK SNBT 2026
         </h2>
 
         {/* Overview Deskripsi */}
         <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-slate-900 text-base  leading-relaxed text-center font-medium opacity-90">
+          <p className="text-slate-900 text-base dark:text-gray-100  leading-relaxed text-center font-medium opacity-90">
             Materi UTBK SNBT dirancang untuk mengukur kemampuan akademis dan
             kognitif siswa melalui
             <span className="text-orange-600 font-bold">
@@ -54,7 +54,7 @@ export default function MateriUTBK() {
             <ul className="space-y-4">
               {materiTPS.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 group">
-                  <CheckBadgeIcon className="w-6 h-6 text-green-500 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                  <CheckBadgeIcon className="w-6 h-6 text-green-500 shrink-0 group-hover:scale-110 transition-transform" />
                   <span className="text-slate-800 font-semibold">{item}</span>
                 </li>
               ))}
@@ -73,7 +73,7 @@ export default function MateriUTBK() {
             <ul className="space-y-4">
               {materiLiterasi.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 group">
-                  <CheckBadgeIcon className="w-6 h-6 text-green-500 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                  <CheckBadgeIcon className="w-6 h-6 text-green-500 shrink-0 group-hover:scale-110 transition-transform" />
                   <span className="text-slate-800 font-semibold">{item}</span>
                 </li>
               ))}

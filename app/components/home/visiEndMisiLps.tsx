@@ -38,11 +38,10 @@ export default function VisiEndMisiLps() {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
   return (
-    <section className="w-full py-[6vh] overflow-hidden container-all font-poppins">
+    <section className="w-full py-[6vh] overflow-hidden container-all font-poppins transition-colors dark:bg-slate-900 duration-300">
       <div className="mx-auto">
-        {/* Header Section */}
         <div className="flex flex-row items-center justify-center gap-4 mb-12">
-          <h2 className="font-poppins text-xl md:text-2xl font-bold uppercase tracking-tight text-gray-950">
+          <h2 className="font-poppins text-xl md:text-2xl font-bold uppercase tracking-tight text-gray-950 dark:text-white transition-colors duration-300">
             Visi dan Misi LPS Education
           </h2>
           <div className="relative w-10 h-10 md:w-16 md:h-16">
@@ -64,10 +63,13 @@ export default function VisiEndMisiLps() {
               onMouseEnter={() => setHoveredCard(item.id)}
               onMouseLeave={() => setHoveredCard(null)}
               className={`
-                relative p-8 rounded-2xl bg-slate-50 border border-slate-100 transition-all duration-500 ease-in-out
+                relative p-8 rounded-2xl 
+                bg-slate-50 dark:bg-slate-800 
+                border border-slate-100 dark:border-slate-700
+                transition-all duration-500 ease-in-out
                 ${
                   hoveredCard === item.id
-                    ? "scale-105 z-10 shadow-2xl bg-white border-orange-200"
+                    ? "scale-105 z-10 shadow-2xl bg-white dark:bg-slate-700 border-orange-200 dark:border-orange-500/50"
                     : "scale-100 shadow-md"
                 }
                 ${
@@ -79,22 +81,24 @@ export default function VisiEndMisiLps() {
             >
               {/* Icon Section */}
               <div className="flex flex-col items-center lg:items-center md:items-start mb-4">
-                <div className="relative w-16 h-16 mb-4">
+                <div className="relative w-16 h-16 mb-4 bg-white rounded-full p-2 dark:bg-slate-200">
                   <Image
                     src={item.icon}
                     alt={item.title}
                     fill
-                    className="object-contain"
+                    className="object-contain rounded-md"
                     unoptimized
                   />
                 </div>
-                <h3 className=" text-xl font-bold text-orange-600">
+
+                <h3 className="text-xl font-bold text-orange-600 dark:text-orange-500">
                   {item.title}
                 </h3>
               </div>
 
               {/* Content Section */}
-              <p className=" text-[0.95rem] leading-relaxed text-slate-600 text-center md:text-left lg:text-center">
+              {/* Update: Warna teks isi menyesuaikan dark mode */}
+              <p className="text-[0.95rem] leading-relaxed text-slate-600 dark:text-slate-300 text-center md:text-left lg:text-center">
                 {item.content}
               </p>
             </div>

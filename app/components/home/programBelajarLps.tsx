@@ -11,10 +11,11 @@ const programsData = [
     tagline: "Guru privat profesional datang langsung ke rumah Anda.",
     details: (
       <div className="space-y-4">
-        <p className="font-bold text-gray-800">
+        {/* Update: Warna teks dark mode */}
+        <p className="font-bold text-gray-800 dark:text-slate-200">
           Berlaku untuk semua jenjang pendidikan dan kebutuhan.
         </p>
-        <ul className="list-disc pl-5 space-y-2 text-gray-700 text-[0.95rem]">
+        <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-slate-300 text-[0.95rem]">
           <li>
             <strong>Les Privat Offline:</strong> Guru privat datang ke rumah.
           </li>
@@ -47,10 +48,10 @@ const programsData = [
     tagline: "Belajar interaktif dari mana saja di seluruh Indonesia.",
     details: (
       <div className="space-y-4">
-        <p className="font-bold text-gray-800">
+        <p className="font-bold text-gray-800 dark:text-slate-200">
           Efisiensi waktu dengan hasil maksimal.
         </p>
-        <ul className="list-disc pl-5 space-y-2 text-gray-700 text-[0.95rem]">
+        <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-slate-300 text-[0.95rem]">
           <li>
             <strong>Les Privat Online:</strong> Belajar via Zoom/Google Meet
             dengan jadwal fleksibel.
@@ -76,18 +77,23 @@ const programsData = [
     tagline: "Program Bimbel Karantina Intensif Masuk PTN Impian.",
     details: (
       <div className="space-y-4">
-        <p className="font-bold text-gray-800">
+        <p className="font-bold text-gray-800 dark:text-slate-200">
           Persiapan All-in untuk sukses UTBK SNBT.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[0.9rem] text-gray-700">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[0.9rem] text-gray-700 dark:text-slate-300">
           <ul className="list-disc pl-5 space-y-1">
-            <li className="font-bold text-orange-600">Sistem Belajar:</li>
+            {/* Update: Warna oranye sedikit lebih terang di dark mode */}
+            <li className="font-bold text-orange-600 dark:text-orange-500">
+              Sistem Belajar:
+            </li>
             <li>Intensif 5 sesi per hari (Senin–Sabtu)</li>
             <li>Tryout Online mingguan</li>
             <li>Pilihan: Kelas (5-6 siswa) atau One-on-One</li>
           </ul>
           <ul className="list-disc pl-5 space-y-1">
-            <li className="font-bold text-orange-600">Fasilitas Mewah:</li>
+            <li className="font-bold text-orange-600 dark:text-orange-500">
+              Fasilitas Mewah:
+            </li>
             <li>Penginapan, Makan & Snack</li>
             <li>Free Laundry & Antar Jemput Ujian</li>
             <li>Free Biaya Pendaftaran UTBK</li>
@@ -105,13 +111,17 @@ export default function ProgramBelajarLps() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
-    <section className="container-all py-10 bg-slate-50   shadow-sm font-poppins">
+    // Update: Section background
+    <section className="container-all py-10 bg-slate-50 dark:bg-slate-900 shadow-sm font-poppins transition-colors duration-300">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-10">
-          <h2 className="font-poppins text-xl md:text-2xl font-bold text-gray-950 uppercase tracking-wide">
+          {/* Update: Title color */}
+          <h2 className="font-poppins text-xl md:text-2xl font-bold text-gray-950 dark:text-white uppercase tracking-wide">
             Program Belajar{" "}
-            <span className="text-orange-600">LPS Education</span>
+            <span className="text-orange-600 dark:text-orange-500">
+              LPS Education
+            </span>
           </h2>
           <div className="h-1 w-20 bg-orange-500 mx-auto mt-2 rounded-full" />
         </div>
@@ -121,7 +131,8 @@ export default function ProgramBelajarLps() {
           {programsData.map((program) => (
             <div
               key={program.id}
-              className="overflow-hidden bg-white rounded-2xl border border-slate-200 shadow-sm transition-all duration-300"
+              // Update: Accordion container background & border
+              className="overflow-hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-300"
             >
               <button
                 onClick={() =>
@@ -131,7 +142,8 @@ export default function ProgramBelajarLps() {
                   ${
                     activeIndex === program.id
                       ? "bg-orange-500 text-white"
-                      : "bg-white text-gray-800 hover:bg-slate-50"
+                      : // Update: Inactive state colors
+                        "bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700"
                   }
                 `}
               >
@@ -143,7 +155,8 @@ export default function ProgramBelajarLps() {
                     className={`text-xs mt-0.5 ${
                       activeIndex === program.id
                         ? "text-orange-100"
-                        : "text-gray-800"
+                        : // Update: Tagline color
+                          "text-gray-800 dark:text-slate-400"
                     }`}
                   >
                     {program.tagline}
@@ -164,7 +177,8 @@ export default function ProgramBelajarLps() {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                   >
-                    <div className="p-6 bg-white border-t  border-slate-100">
+                    {/* Update: Content area background & border */}
+                    <div className="p-6 bg-white dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                       {program.details}
                     </div>
                   </motion.div>
