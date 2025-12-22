@@ -273,6 +273,7 @@ export default async function BimbelLesPrivatePageKota(props: {
         id="lps-education-kota-ld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        strategy="beforeInteractive"
       />
 
       <ProfileLpsCity cityProp={cityPropValue} />
