@@ -6,6 +6,7 @@ import JadwalBelajarCPNS from "@/app/components/cpns/jadwalBelajarCPNS";
 import MateriLPSCPNS from "@/app/components/cpns/materiCPNS";
 import PaketBelajarCPNS from "@/app/components/cpns/paketBelajarCPNS";
 import ProgramIntensifCPNS from "@/app/components/cpns/programIntensifCPNS";
+import SuccessStoryCPNS from "@/app/components/cpns/successStory";
 
 export default function CpnsPage() {
   return (
@@ -18,6 +19,7 @@ export default function CpnsPage() {
       <PaketBelajarCPNS />
       <FasilitasSiswaCPNS />
       <JadwalBelajarCPNS />
+      <SuccessStoryCPNS />
     </>
   );
 }
