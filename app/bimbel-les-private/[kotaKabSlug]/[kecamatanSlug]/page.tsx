@@ -21,17 +21,20 @@ import Script from "next/script";
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ kotaSlug: string }>;
+  params: Promise<{ kotaKabSlug: string; kecamatanSlug: string }>;
 }): Promise<Metadata> {
-  const { kotaSlug } = await params;
+  const { kotaKabSlug, kecamatanSlug } = await params;
 
-  const nameKota = formatSlugToTitle(kotaSlug);
+  const nameKota = formatSlugToTitle(kotaKabSlug);
+  const nameKecamatan = formatSlugToTitle(kecamatanSlug);
 
-  const canonicalUrl = `${baseUrl}/bimbel-les-private/${kotaSlug}`;
+  const locationFull = `${nameKecamatan}, ${nameKota}`;
 
-  const title = `Les Privat ${nameKota} Terbaik: SD-SMA UTBK SNBT, CPNS, OSN, Komputer & Simak UI | LPS Education`;
+  const canonicalUrl = `${baseUrl}/bimbel-les-private/${kotaKabSlug}/${kecamatanSlug}`;
 
-  const description = `Pusat Les Privat ${nameKota} untuk SD, SMP, SMA, Mahasiswa & Umum. Bimbingan intensif UTBK SNBT, SIMAK UI, CPNS, OSN, TKA, Pascasarjana & Komputer. Guru Datang ke Rumah & Online.`;
+  const title = `Les Privat ${nameKecamatan} (${nameKota}) Terbaik: UTBK, CPNS, OSN & Simak UI`;
+
+  const description = `Pusat Les Privat di ${nameKecamatan}, ${nameKota}. Guru datang ke rumah & Online. Bimbingan intensif SD, SMP, SMA, Mahasiswa, UTBK SNBT, SIMAK UI, CPNS, OSN, TKA, Pascasarjana & Komputer.`;
 
   const programs = [
     "UTBK SNBT",
@@ -47,22 +50,23 @@ export async function generateMetadata({
   ];
 
   const dynamicKeywords = programs.flatMap((prog) => [
+    `Les Privat ${prog} ${nameKecamatan}`,
+    `Bimbel ${prog} ${nameKecamatan}`,
     `Les Privat ${prog} ${nameKota}`,
-    `Bimbel ${prog} ${nameKota}`,
   ]);
 
   const keywords = [
-    `LPS Education ${nameKota}`,
-    `Guru Les Privat ${nameKota}`,
-    `Guru ke Rumah ${nameKota}`,
-    `Jasa Tutors ${nameKota}`,
+    `LPS Education ${nameKecamatan}`,
+    `Guru Les Privat ${nameKecamatan}`,
+    `Guru ke Rumah ${nameKecamatan}`,
+    `Jasa Tutors ${nameKecamatan}`,
     ...dynamicKeywords,
-    `Bimbel Masuk PTN ${nameKota}`,
-    `Privat Masuk Kedokteran ${nameKota}`,
+    `Bimbel Masuk PTN ${nameKecamatan}`,
+    `Privat Masuk Kedokteran ${nameKecamatan}`,
   ];
 
-  const ogTitle = `Pusat Les Privat & Bimbel ${nameKota} Terlengkap - UTBK, CPNS & OSN`;
-  const ogDescription = `Solusi lulus ujian akademik & kompetitif ${nameKota}. Guru privat profesional untuk SD-SMA, Mahasiswa, persiapan CPNS, BUMN, dan Pascasarjana.`;
+  const ogTitle = `Les Privat ${nameKecamatan} (${nameKota}) Terlengkap - UTBK, CPNS & OSN`;
+  const ogDescription = `Solusi lulus ujian akademik & kompetitif di ${nameKecamatan}. Guru privat profesional ke rumah untuk SD-SMA, Mahasiswa, persiapan CPNS, BUMN, dan Pascasarjana.`;
   const ogImage = `${baseUrl}/images/banner.webp`;
 
   return {
@@ -93,7 +97,7 @@ export async function generateMetadata({
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `Promo Les Privat LPS Education ${nameKota}`,
+          alt: `Promo Les Privat LPS Education ${locationFull}`,
         },
       ],
       locale: "id_ID",
@@ -104,32 +108,31 @@ export async function generateMetadata({
       title: ogTitle,
       description: ogDescription,
       images: [ogImage],
-      site: "@LPS_Education", // Sesuaikan username twitter jika ada
+      site: "@LPS_Education",
     },
   };
 }
 
-export default async function BimbelLesPrivatePageKota(props: {
-  params: Promise<{ kotaSlug: string }>;
+export default async function BimbelLesPrivatePageKecamatan(props: {
+  params: Promise<{ kotaKabSlug: string; kecamatanSlug: string }>;
 }) {
-  const { kotaSlug } = await props.params;
+  const { kotaKabSlug, kecamatanSlug } = await props.params;
 
-  const formattedKota = formatSlugToTitle(kotaSlug);
-  const cityPropValue = formattedKota.toLowerCase().includes("kota anda")
-    ? undefined
-    : formattedKota;
+  const formattedKotaKab = formatSlugToTitle(kotaKabSlug);
+  const formattedKecamatan = formatSlugToTitle(kecamatanSlug);
 
-  const displayCity = cityPropValue || "Kota Anda";
+  const displayLocation = `${formattedKecamatan}, ${formattedKotaKab}`;
 
-  const canonicalUrl = `${baseUrl}/bimbel-les-private/${kotaSlug}`;
-  const title = `Les Privat ${displayCity} Terbaik: UTBK SNBT, CPNS, OSN & Simak UI | LPS Education`;
-  const desc = `Pusat Les Privat ${displayCity} untuk SD, SMP, SMA, Mahasiswa & Umum. Bimbingan intensif UTBK SNBT, SIMAK UI, CPNS, OSN, TKA, Pascasarjana & Komputer. Guru Datang ke Rumah & Online.`;
+  const cityPropValue = displayLocation;
 
-  // JSON-LD untuk SEO Rich Snippets
+  const canonicalUrl = `${baseUrl}/bimbel-les-private/${kotaKabSlug}/${kecamatanSlug}`;
+
+  const desc = `Pusat Les Privat di ${formattedKecamatan} (${formattedKotaKab}) untuk SD, SMP, SMA, Mahasiswa & Umum. Bimbingan intensif UTBK SNBT, SIMAK UI, CPNS, OSN, TKA, Pascasarjana & Komputer. Guru Datang ke Rumah & Online.`;
+  const title = `Les Privat ${formattedKecamatan} (${formattedKotaKab}) Terbaik: UTBK SNBT, CPNS & OSN`;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      // 1. Breadcrumb List
       {
         "@type": "BreadcrumbList",
         "@id": `${canonicalUrl}#breadcrumb`,
@@ -146,7 +149,7 @@ export default async function BimbelLesPrivatePageKota(props: {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@id": `${baseUrl}/bimbel-les-private`, // Asumsi ada halaman induk, jika tidak ada bisa diarahkan ke #
+              "@id": `${baseUrl}/bimbel-les-private`,
               name: "Bimbel & Les Privat",
             },
           },
@@ -154,21 +157,33 @@ export default async function BimbelLesPrivatePageKota(props: {
             "@type": "ListItem",
             position: 3,
             item: {
+              "@id": `${baseUrl}/bimbel-les-private/${kotaKabSlug}`,
+              name: `Les Privat ${formattedKotaKab}`,
+            },
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            item: {
               "@id": canonicalUrl,
-              name: `Les Privat ${displayCity}`,
+              name: `Kecamatan ${formattedKecamatan}`,
             },
           },
         ],
       },
-      // 2. EducationalOrganization / LocalBusiness
+
       {
         "@type": "EducationalOrganization",
         "@id": `${canonicalUrl}#organization`,
         name: "LPS Education",
         description: desc,
         url: canonicalUrl,
-        areaServed: displayCity,
 
+        areaServed: {
+          "@type": "AdministrativeArea",
+          name: formattedKecamatan,
+          containedIn: formattedKotaKab,
+        },
         sameAs: [
           "https://www.instagram.com/lps.privatsbmptn/",
           "https://www.tiktok.com/@lesprivatsbmptn.com?_r=1&_t=ZS-918OcGnyuIS",
@@ -186,7 +201,7 @@ export default async function BimbelLesPrivatePageKota(props: {
           availableLanguage: ["Indonesian"],
         },
       },
-      // 3. WebPage & Service
+
       {
         "@type": "WebPage",
         "@id": `${canonicalUrl}#webpage`,
@@ -198,67 +213,57 @@ export default async function BimbelLesPrivatePageKota(props: {
         about: { "@id": `${baseUrl}#organization` },
         mainEntity: {
           "@type": "Service",
-          name: `Jasa Guru Les Privat di ${displayCity}`,
+          name: `Jasa Guru Les Privat di ${formattedKecamatan}`,
           provider: { "@id": `${baseUrl}#organization` },
           serviceType: "Les Privat & Bimbingan Belajar",
-          areaServed: displayCity,
+          areaServed: formattedKecamatan,
           offers: {
             "@type": "Offer",
             priceCurrency: "IDR",
             availability: "https://schema.org/InStock",
             url: canonicalUrl,
+            description: `Paket Les Privat Lengkap di ${formattedKecamatan}`,
           },
         },
       },
-      // 4. FAQ Page
+
       {
         "@type": "FAQPage",
         "@id": `${canonicalUrl}#faq`,
         mainEntity: [
           {
             "@type": "Question",
-            name: `Program Les Privat apa saja yang tersedia di ${displayCity}?`,
+            name: `Apakah guru les privat bisa datang ke rumah di daerah ${formattedKecamatan}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "LPS Education menyediakan layanan Les Privat lengkap untuk semua jenjang: SD, SMP, SMA, Mahasiswa, hingga Pascasarjana. Program spesialis kami meliputi persiapan UTBK SNBT, SIMAK UI, CPNS & Kedinasan, Olimpiade (OSN), TKA, dan Kursus Komputer.",
+              text: `Ya, LPS Education melayani Les Privat Offline (Guru datang ke rumah) untuk area ${formattedKecamatan}, ${formattedKotaKab} dan sekitarnya. Kami juga menyediakan opsi belajar Online.`,
             },
           },
           {
             "@type": "Question",
-            name: `Apakah guru les privat bisa datang ke rumah di ${displayCity}?`,
+            name: `Program apa saja yang tersedia di Bimbel LPS ${formattedKecamatan}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Ya, kami menyediakan layanan Guru Les Privat Offline (Guru datang ke rumah) untuk wilayah ${displayCity} dan sekitarnya. Selain itu, tersedia juga layanan Les Privat Online Interaktif yang bisa diakses dari mana saja.`,
+              text:
+                "Layanan kami mencakup semua jenjang (SD, SMP, SMA, Mahasiswa) dan program persiapan khusus: UTBK SNBT, SIMAK UI, CPNS, Sekolah Kedinasan, Olimpiade (OSN), TKA Pascasarjana, dan Kursus Komputer.",
             },
           },
           {
             "@type": "Question",
-            name: "Siapa saja profil pengajar di LPS Education?",
+            name: "Apakah ada program khusus untuk persiapan tes CPNS di sini?",
             acceptedAnswer: {
               "@type": "Answer",
               text:
-                "Tim pengajar kami terdiri dari Dosen, Asisten Dosen, Guru Profesional, dan Alumni Universitas Ternama (UI, ITB, UGM, IPB, dll) yang telah melalui seleksi ketat, berpengalaman, dan ahli di bidangnya.",
+                "Tentu. Kami memiliki program intensif Les Privat CPNS dan Kedinasan bagi warga ${formattedKecamatan} yang ingin fokus mendalami materi SKD (TWK, TIU, TKP) dengan pengajar berpengalaman.",
             },
           },
           {
             "@type": "Question",
-            name:
-              "Bagaimana sistem belajar untuk persiapan UTBK SNBT dan Masuk Kedokteran?",
+            name: "Bagaimana kualifikasi tutor yang mengajar di area ini?",
             acceptedAnswer: {
               "@type": "Answer",
               text:
-                "Kami menggunakan metode belajar personal yang disesuaikan dengan kemampuan siswa. Materi fokus pada Penalaran Umum, Pengetahuan Kuantitatif, Literasi, dan Penalaran Matematika. Dilengkapi dengan Tryout progresif dan konsultasi strategi pemilihan jurusan.",
-            },
-          },
-          {
-            "@type": "Question",
-            name:
-              "Apakah ada program khusus untuk persiapan tes CPNS dan Sekolah Kedinasan?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "Tentu. Kami memiliki program khusus Les Privat CPNS dan Kedinasan yang mencakup materi Seleksi Kompetensi Dasar (SKD): TWK, TIU, dan TKP, serta bimbingan untuk tahapan tes selanjutnya.",
+                "Tutor kami adalah Alumni dan Mahasiswa berprestasi dari PTN Favorit (UI, ITB, UGM, dll) yang telah lolos seleksi ketat standar LPS Education.",
             },
           },
         ],
@@ -268,15 +273,12 @@ export default async function BimbelLesPrivatePageKota(props: {
 
   return (
     <>
-      {/* Inject JSON-LD Script */}
       <Script
-        id="lps-education-kota-ld"
+        id="lps-education-kecamatan-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        strategy="beforeInteractive"
       />
-
-      <ProfileLpsCity cityProp={cityPropValue} />
+      <ProfileLpsCity cityProp={displayLocation} />
       <SolusiSuksesMasukPTN />
       <KeunggulanLps />
       <VisiEndMisiLps />
@@ -287,7 +289,6 @@ export default async function BimbelLesPrivatePageKota(props: {
       <UnivPengajarLps />
       <AlumniLpsNew city={cityPropValue} />
       <GaleryBelajarSiswa />
-      {/* <TestimoniWaSlider /> */}
       <SuccessStory cityProp={cityPropValue} />
       <MateriUTBK />
       <GalleryAlumni cityProp={cityPropValue} />

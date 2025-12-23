@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "https://lesprivatsnbt.com",
-    siteName: "Bimbel Alfa Privat",
+    siteName: "Bimbel LPS Education",
     title:
       "Bimbel Les Privat SD SMP SMA TKA SIMAK UI OSN MAHASISWA PASCASARJANA CPNS | LPS EDUCATION✨",
     description:
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: "https://lesprivatsnbt.com/images/banner.webp",
         width: 1200,
         height: 630,
-        alt: "Les Privat Alfa Privat",
+        alt: "Les Privat LPS Education",
       },
     ],
   },
