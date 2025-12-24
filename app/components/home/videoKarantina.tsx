@@ -59,7 +59,7 @@ export default function VideoKarantina() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         strategy="beforeInteractive"
       />
-      <section className="w-full container-all font-poppins transition-colors duration-300">
+      <section className="w-full container-all font-poppins transition-colors bg-white dark:bg-slate-900 duration-300">
         <div className="mx-auto">
           {/* Header Section */}
           <div className="text-center mb-12">

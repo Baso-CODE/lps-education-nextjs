@@ -33,7 +33,7 @@ const NAV_ITEMS: MenuItem[] = [
   {
     label: "Program",
     children: [
-      { label: "UTBK SNBT", href: "/les-private/utbk" },
+      { label: "UTBK SNBT", href: "/les-private/snbt-utbk" },
       { label: "CPNS & Kedinasan", href: "/les-private/cpns" },
       { label: "SIMAK UI & KKI", href: "/les-private/simak-ui" },
       { label: "Mahasiswa", href: "/les-private/mahasiswa" },

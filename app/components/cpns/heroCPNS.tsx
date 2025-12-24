@@ -23,7 +23,7 @@ export default function HeroCPNS({ city, csNumber }: HeroCPNSProps) {
   return (
     <section className="relative overflow-hidden bg-white dark:bg-gray-900 transition-colors duration-300 font-poppins">
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-orange-100 dark:bg-orange-900/20 blur-3xl opacity-50 -z-10"></div>
-      <div className="px-[3%] md:px-[8%] mx-auto  py-16 lg:py-24 ">
+      <div className="px-[3%] md:px-[8%] mx-auto  py-20 lg:py-24 ">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* BAGIAN KIRI: Text Content */}
           <div className="flex flex-col space-y-6 text-center lg:text-left">
