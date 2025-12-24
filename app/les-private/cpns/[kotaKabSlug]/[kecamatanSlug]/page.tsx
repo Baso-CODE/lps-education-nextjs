@@ -263,7 +263,7 @@ export default async function CpnsPageKecamatan(props: {
         strategy="beforeInteractive"
       />
 
-      <HeroCPNS city={displayLocation} csNumber="6285887562039" />
+      <HeroCPNS city={displayLocation} csNumber="6285694563970" />
 
       <ProgramIntensifCPNS />
       <MateriLPSCPNS />

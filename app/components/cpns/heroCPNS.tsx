@@ -68,7 +68,7 @@ export default function HeroCPNS({ city, csNumber }: HeroCPNSProps) {
             {/* CTA Button */}
             <div className="pt-4 flex justify-center lg:justify-start">
               <Link
-                href={`https://wa.me/${csNumber}`}
+                href={`https://api.whatsapp.com/send?phone=${csNumber}&text=Halo%20Kak%20Fina,%20saya%20tertarik%20dengan%20program%20belajar%20di%20LPS%20Education.%0A%0A%F0%9F%93%96%20Les%20Privat%20SD%20SMP%20SMA%20SIMAK%20UI%20OSN%20MAHASISWA%20CPNS%20%7C%20LPS%20EDUCATION%E2%9C%A8%0Ahttps://lesprivatsnbt.com`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-8 py-3.5 text-base font-bold text-white transition-all duration-200 bg-orange-500 rounded-lg shadow-lg hover:bg-orange-600 hover:shadow-orange-500/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 dark:bg-orange-500 dark:hover:bg-orange-600"

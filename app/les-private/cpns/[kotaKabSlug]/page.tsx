@@ -265,7 +265,7 @@ export default async function CpnsPageKota(props: {
         strategy="beforeInteractive"
       />
 
-      <HeroCPNS city={displayCity} csNumber="6285887562039" />
+      <HeroCPNS city={displayCity} csNumber="6285694563970" />
       <ProgramIntensifCPNS />
       <MateriLPSCPNS />
       <BenefitLolosCPNS />

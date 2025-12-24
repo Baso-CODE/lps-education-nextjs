@@ -11,7 +11,7 @@ import SuccessStoryCPNS from "@/app/components/cpns/successStory";
 export default function CpnsPage() {
   return (
     <>
-      <HeroCPNS />
+      <HeroCPNS csNumber="6285694563970" />
       <ProgramIntensifCPNS />
       <MateriLPSCPNS />
       <BenefitLolosCPNS />

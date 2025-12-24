@@ -1,20 +1,38 @@
 import AlumniLpsNew from "@/app/components/home/alumni";
+
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
+
 import GalleryAlumni from "@/app/components/home/galleryAlumni";
+
 import ListSiswaLPS from "@/app/components/home/listSiswaLPS";
+
 import MateriUTBK from "@/app/components/home/materiUTBK";
+
 import ProfileTutor from "@/app/components/home/profileTutor";
+
 import SuccessStory from "@/app/components/home/successStory";
+
 import UnivPengajarLps from "@/app/components/home/univPengajar";
+
 import VideoKarantina from "@/app/components/home/videoKarantina";
+
 import HeroUTBK from "@/app/components/utbk-snbt/heroUTBK";
+
 import MataPelajaranLPS from "@/app/components/utbk-snbt/mataPelajaranLPS";
+
 import PerbedaanSNBPdanSNBT from "@/app/components/utbk-snbt/perbedaanSNBPUTBK";
+
 import TigaJalurMasukPTN from "@/app/components/utbk-snbt/tigaJalurMasukPTN";
+
 import { baseUrl } from "@/app/utils/config";
+
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
+
 import { Metadata } from "next";
+
 import Script from "next/script";
+
+// --- GENERATE METADATA (SEO UTBK KECAMATAN) ---
 
 export async function generateMetadata({
   params,
@@ -22,26 +40,24 @@ export async function generateMetadata({
   params: Promise<{ kotaKabSlug: string; kecamatanSlug: string }>;
 }): Promise<Metadata> {
   const { kotaKabSlug, kecamatanSlug } = await params;
-
   const nameKotaKab = formatSlugToTitle(kotaKabSlug);
   const nameKecamatan = formatSlugToTitle(kecamatanSlug);
 
-  const canonicalUrl = `${baseUrl}/les-private/cpns/${kotaKabSlug}/${kecamatanSlug}`;
+  // Gabungan nama untuk SEO Title yang kuat
 
-  const title = `Les Privat CPNS di ${nameKecamatan}, ${nameKotaKab} & Kedinasan - SKD SKB CAT | LPS Education`;
-
-  const description = `Pusat Les Privat CPNS & Sekolah Kedinasan di ${nameKecamatan}, ${nameKotaKab}. Guru datang ke rumah & Online. Bimbingan intensif SKD (TWK, TIU, TKP) & SKB CAT. Lulus CASN, STAN, IPDN.`;
+  const fullName = `${nameKecamatan}, ${nameKotaKab}`;
+  const canonicalUrl = `${baseUrl}/les-private/snbt-utbk/${kotaKabSlug}/${kecamatanSlug}`;
+  const title = `Les Privat UTBK SNBT di ${nameKecamatan}, ${nameKotaKab} - Lolos UI ITB UGM | LPS Education`;
+  const description = `Pusat Les Privat UTBK SNBT & Masuk PTN di ${nameKecamatan}, ${nameKotaKab}. Guru privat datang ke rumah. Bimbingan intensif TPS, Literasi, Penalaran Matematika.`;
 
   const programs = [
-    "CPNS",
-    "Sekolah Kedinasan",
-    "PPPK",
-    "CASN",
-    "STAN",
-    "IPDN",
-    "STIS",
-    "SKD",
-    "SKB",
+    "UTBK SNBT",
+    "SNBP",
+    "Simak UI",
+    "UTUL UGM",
+    "Kedokteran",
+    "TPS",
+    "Literasi",
   ];
 
   const dynamicKeywords = programs.flatMap((prog) => [
@@ -52,15 +68,15 @@ export async function generateMetadata({
 
   const keywords = [
     `LPS Education ${nameKecamatan}`,
-    `Guru Privat CPNS ${nameKecamatan}`,
-    `Les Privat CPNS ${nameKecamatan} ${nameKotaKab}`,
-    `Bimbingan Belajar CPNS di ${nameKecamatan}`,
+    `Guru Privat UTBK ${nameKecamatan}`,
+    `Les Privat UTBK ${nameKecamatan} ${nameKotaKab}`,
+    `Bimbel Masuk PTN di ${nameKecamatan}`,
     ...dynamicKeywords,
-    `Tryout CAT CPNS ${nameKecamatan}`,
+    `Guru Les Datang ke Rumah ${nameKecamatan}`,
   ];
 
-  const ogTitle = `Bimbel CPNS ${nameKecamatan}, ${nameKotaKab} - Lulus SKD & SKB CAT`;
-  const ogDescription = `Solusi lulus tes CPNS di ${nameKecamatan}, ${nameKotaKab}. Materi terupdate TWK, TIU, TKP. Tutor Praktisi ASN siap membimbing ke rumah.`;
+  const ogTitle = `Bimbel UTBK SNBT ${nameKecamatan}, ${nameKotaKab} - Lolos PTN Favorit`;
+  const ogDescription = `Solusi lulus UTBK SNBT 2025 di ${nameKecamatan}, ${nameKotaKab}. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.`;
   const ogImage = `${baseUrl}/images/banner.webp`;
 
   return {
@@ -81,6 +97,7 @@ export async function generateMetadata({
         "max-snippet": -1,
       },
     },
+
     openGraph: {
       title: ogTitle,
       description: ogDescription,
@@ -91,12 +108,14 @@ export async function generateMetadata({
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `Les Privat CPNS LPS Education ${nameKecamatan} ${nameKotaKab}`,
+          alt: `Les Privat UTBK LPS Education ${fullName}`,
         },
       ],
+
       locale: "id_ID",
       type: "website",
     },
+
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
@@ -108,25 +127,26 @@ export async function generateMetadata({
 }
 
 // --- MAIN PAGE COMPONENT ---
-export default async function CpnsPageKecamatan(props: {
+
+export default async function SNBTUTBKPageKecamatan(props: {
   params: Promise<{ kotaKabSlug: string; kecamatanSlug: string }>;
 }) {
   const { kotaKabSlug, kecamatanSlug } = await props.params;
-
   const formattedKotaKab = formatSlugToTitle(kotaKabSlug);
   const formattedKecamatan = formatSlugToTitle(kecamatanSlug);
 
   const displayLocation = `${formattedKecamatan}, ${formattedKotaKab}`;
+  const canonicalUrl = `${baseUrl}/les-private/snbt-utbk/${kotaKabSlug}/${kecamatanSlug}`;
+  const parentUrl = `${baseUrl}/les-private/snbt-utbk/${kotaKabSlug}`;
+  const titlePage = `Les Privat UTBK ${formattedKecamatan} (${formattedKotaKab}) Terbaik`;
+  const descPage = `Program intensif persiapan UTBK SNBT, Simak UI, dan Ujian Mandiri di wilayah ${displayLocation}. Materi lengkap dengan pengajar berpengalaman dari UI, ITB, dan UGM.`;
 
-  const canonicalUrl = `${baseUrl}/les-private/cpns/${kotaKabSlug}/${kecamatanSlug}`;
-  const parentUrl = `${baseUrl}/les-private/cpns/${kotaKabSlug}`;
-
-  const titlePage = `Les Privat CPNS ${formattedKecamatan} (${formattedKotaKab}) & Kedinasan Terbaik`;
-  const descPage = `Program intensif persiapan CPNS, PPPK, dan Sekolah Kedinasan di wilayah ${displayLocation}. Materi lengkap TWK, TIU, TKP dengan pengajar praktisi ASN.`;
+  // JSON-LD untuk SEO Rich Snippets (Schema.org)
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      // 1. Breadcrumb List (4 Level: Home > UTBK > Kota > Kecamatan)
       {
         "@type": "BreadcrumbList",
         "@id": `${canonicalUrl}#breadcrumb`,
@@ -139,33 +159,38 @@ export default async function CpnsPageKecamatan(props: {
               name: "Home",
             },
           },
+
           {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@id": `${baseUrl}/les-private/cpns`,
-              name: "Program CPNS",
+              "@id": `${baseUrl}/les-private/snbt-utbk`,
+              name: "Program UTBK & SNBT",
             },
           },
+
           {
             "@type": "ListItem",
             position: 3,
             item: {
               "@id": parentUrl, // Link ke halaman Kota Induk
-              name: `Les Privat CPNS ${formattedKotaKab}`,
+              name: `Les Privat UTBK ${formattedKotaKab}`,
             },
           },
+
           {
             "@type": "ListItem",
             position: 4,
             item: {
-              "@id": canonicalUrl, // Halaman saat ini
+              "@id": canonicalUrl,
               name: `Kec. ${formattedKecamatan}`,
             },
           },
         ],
       },
-      // 2. LocalBusiness (Area Served lebih spesifik)
+
+      // 2. EducationalOrganization / LocalBusiness
+
       {
         "@type": "EducationalOrganization",
         "@id": `${canonicalUrl}#organization`,
@@ -173,15 +198,19 @@ export default async function CpnsPageKecamatan(props: {
         description: descPage,
         url: canonicalUrl,
         areaServed: [formattedKecamatan, formattedKotaKab], // Array area
+
         sameAs: [
           "https://www.instagram.com/lps.privatsbmptn/",
+
           "https://www.tiktok.com/@lesprivatsbmptn.com?_r=1&_t=ZS-918OcGnyuIS",
         ],
+
         brand: {
           "@type": "Brand",
           name: "LPS Education",
           logo: `${baseUrl}/images/LOGO2.webp`,
         },
+
         contactPoint: {
           "@type": "ContactPoint",
           telephone: "+62-858-8756-2039",
@@ -190,7 +219,9 @@ export default async function CpnsPageKecamatan(props: {
           availableLanguage: ["Indonesian"],
         },
       },
+
       // 3. WebPage & Service
+
       {
         "@type": "WebPage",
         "@id": `${canonicalUrl}#webpage`,
@@ -202,9 +233,9 @@ export default async function CpnsPageKecamatan(props: {
         about: { "@id": `${baseUrl}#organization` },
         mainEntity: {
           "@type": "Service",
-          name: `Jasa Les Privat CPNS di ${displayLocation}`,
+          name: `Jasa Les Privat UTBK SNBT di ${displayLocation}`,
           provider: { "@id": `${baseUrl}#organization` },
-          serviceType: "Kursus Persiapan Tes CPNS & ASN",
+          serviceType: "Bimbingan Belajar Masuk PTN",
           areaServed: displayLocation,
           offers: {
             "@type": "Offer",
@@ -214,7 +245,9 @@ export default async function CpnsPageKecamatan(props: {
           },
         },
       },
+
       // 4. FAQ Page (Localized)
+
       {
         "@type": "FAQPage",
         "@id": `${canonicalUrl}#faq`,
@@ -224,33 +257,37 @@ export default async function CpnsPageKecamatan(props: {
             name: `Apakah guru les privat bisa datang ke rumah di ${formattedKecamatan}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Ya, kami melayani Les Privat Guru Datang ke Rumah untuk seluruh area ${formattedKecamatan}, ${formattedKotaKab} dan sekitarnya.`,
+
+              text: `Ya, kami menyediakan layanan Guru Les Privat Datang ke Rumah (Offline) untuk seluruh area ${formattedKecamatan}, ${formattedKotaKab} dan sekitarnya.`,
             },
           },
+
           {
             "@type": "Question",
-            name: `Apa saja materi les CPNS yang diajarkan?`,
+            name: `Apa saja materi UTBK yang diajarkan?`,
             acceptedAnswer: {
               "@type": "Answer",
               text:
-                "Materi lengkap mencakup Seleksi Kompetensi Dasar (SKD): TWK, TIU, TKP, dan persiapan Seleksi Kompetensi Bidang (SKB).",
+                "Materi fokus pada 7 Subtes UTBK SNBT terbaru, termasuk Penalaran Umum, Literasi Bahasa Indonesia & Inggris, serta Penalaran Matematika.",
             },
           },
+
           {
             "@type": "Question",
-            name: `Bagaimana sistem jadwal belajarnya?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Jadwal sangat fleksibel. Siswa di ${formattedKecamatan} dapat menentukan sendiri waktu belajar yang diinginkan (Pagi, Siang, Sore, atau Malam) termasuk akhir pekan.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Apakah program ini juga untuk masuk STAN/IPDN?",
+            name: `Siapa pengajar di ${formattedKecamatan}?`,
             acceptedAnswer: {
               "@type": "Answer",
               text:
-                "Benar. Program ini mencakup persiapan tes masuk Sekolah Kedinasan (STAN, IPDN, STIS, dll) karena materi ujiannya (SKD) sama dengan CPNS.",
+                "Tutor kami adalah Alumni dan Mahasiswa Berprestasi dari UI, ITB, UGM, dan PTN Favorit lainnya yang berdomisili atau siap mengajar di area Anda.",
+            },
+          },
+
+          {
+            "@type": "Question",
+            name: `Bagaimana jika saya ingin fokus masuk Kedokteran?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Kami memiliki program khusus Kedokteran dengan materi pendalaman sains dan strategi khusus untuk menembus passing grade tinggi Fakultas Kedokteran.`,
             },
           },
         ],
@@ -261,12 +298,12 @@ export default async function CpnsPageKecamatan(props: {
   return (
     <>
       <Script
-        id="lps-education-cpns-kecamatan-ld"
+        id="lps-education-utbk-kecamatan-ld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         strategy="beforeInteractive"
       />
-      <HeroUTBK city={displayLocation} />
+      <HeroUTBK city={displayLocation} csNumber="6285774023474" />
       <TigaJalurMasukPTN />
       <MataPelajaranLPS />
       <PerbedaanSNBPdanSNBT />
@@ -276,7 +313,8 @@ export default async function CpnsPageKecamatan(props: {
       <AlumniLpsNew />
       <GaleryBelajarSiswa />
       {/* <TestimoniWaSlider /> */}
-      <SuccessStory />
+
+      <SuccessStory cityProp={displayLocation} />
       <MateriUTBK />
       <GalleryAlumni />
       <ListSiswaLPS />

@@ -12,127 +12,63 @@ import MataPelajaranLPS from "@/app/components/utbk-snbt/mataPelajaranLPS";
 import PerbedaanSNBPdanSNBT from "@/app/components/utbk-snbt/perbedaanSNBPUTBK";
 import TigaJalurMasukPTN from "@/app/components/utbk-snbt/tigaJalurMasukPTN";
 import { baseUrl } from "@/app/utils/config";
-import { formatSlugToTitle } from "@/app/utils/formatSlugName";
 import { Metadata } from "next";
 import Script from "next/script";
 
-// --- GENERATE METADATA (SEO UTBK KECAMATAN) ---
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ kotaKabSlug: string; kecamatanSlug: string }>;
-}): Promise<Metadata> {
-  const { kotaKabSlug, kecamatanSlug } = await params;
-
-  const nameKotaKab = formatSlugToTitle(kotaKabSlug);
-  const nameKecamatan = formatSlugToTitle(kecamatanSlug);
-
-  // Gabungan nama untuk SEO Title yang kuat
-  const fullName = `${nameKecamatan}, ${nameKotaKab}`;
-
-  const canonicalUrl = `${baseUrl}/les-private/snbt-utbk/${kotaKabSlug}/${kecamatanSlug}`;
-
-  const title = `Les Privat UTBK SNBT di ${nameKecamatan}, ${nameKotaKab} - Lolos UI ITB UGM | LPS Education`;
-
-  const description = `Pusat Les Privat UTBK SNBT & Masuk PTN di ${nameKecamatan}, ${nameKotaKab}. Guru privat datang ke rumah. Bimbingan intensif TPS, Literasi, Penalaran Matematika.`;
-
-  const programs = [
-    "UTBK SNBT",
-    "SNBP",
-    "Simak UI",
-    "UTUL UGM",
-    "Kedokteran",
-    "TPS",
-    "Literasi",
-  ];
-
-  const dynamicKeywords = programs.flatMap((prog) => [
-    `Les Privat ${prog} ${nameKecamatan}`,
-    `Bimbel ${prog} ${nameKecamatan}`,
-    `Les Privat ${prog} ${nameKotaKab}`,
-  ]);
-
-  const keywords = [
-    `LPS Education ${nameKecamatan}`,
-    `Guru Privat UTBK ${nameKecamatan}`,
-    `Les Privat UTBK ${nameKecamatan} ${nameKotaKab}`,
-    `Bimbel Masuk PTN di ${nameKecamatan}`,
-    ...dynamicKeywords,
-    `Guru Les Datang ke Rumah ${nameKecamatan}`,
-  ];
-
-  const ogTitle = `Bimbel UTBK SNBT ${nameKecamatan}, ${nameKotaKab} - Lolos PTN Favorit`;
-  const ogDescription = `Solusi lulus UTBK SNBT 2025 di ${nameKecamatan}, ${nameKotaKab}. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.`;
-  const ogImage = `${baseUrl}/images/banner.webp`;
-
-  return {
-    title,
-    description,
-    keywords,
-    metadataBase: new URL(baseUrl),
-    alternates: { canonical: canonicalUrl },
-    robots: {
-      index: true,
-      follow: true,
-      nocache: false,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
+export const metadata: Metadata = {
+  title: "Les Privat UTBK SNBT Terbaik & Bimbel Masuk PTN - LPS Education",
+  description:
+    "Pusat Les Privat UTBK SNBT & Masuk PTN Terbaik. Bimbingan intensif TPS, Literasi, Penalaran Matematika. Guru Alumni UI, ITB, UGM siap datang ke rumah & Online seluruh Indonesia.",
+  keywords: [
+    "LPS Education",
+    "Les Privat UTBK",
+    "Bimbel SNBT Terbaik",
+    "Les Privat Masuk PTN",
+    "Privat Masuk Kedokteran",
+    "Guru Les Privat ke Rumah",
+    "Bimbel Simak UI",
+    "Les Privat UTUL UGM",
+    "Tryout UTBK SNBT",
+  ],
+  alternates: {
+    canonical: `${baseUrl}/les-private/snbt-utbk`,
+  },
+  openGraph: {
+    title: "Bimbel & Les Privat UTBK SNBT Terbaik - Lolos PTN Favorit",
+    description:
+      "Solusi lulus UTBK SNBT 2025. Materi terupdate TPS & Literasi. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.",
+    url: `${baseUrl}/les-private/snbt-utbk`,
+    siteName: "LPS Education",
+    locale: "id_ID",
+    type: "website",
+    images: [
+      {
+        url: `${baseUrl}/images/banner.webp`,
+        width: 1200,
+        height: 630,
+        alt: "Program Les Privat UTBK LPS Education",
       },
-    },
-    openGraph: {
-      title: ogTitle,
-      description: ogDescription,
-      url: canonicalUrl,
-      siteName: "LPS Education",
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: `Les Privat UTBK LPS Education ${fullName}`,
-        },
-      ],
-      locale: "id_ID",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: ogTitle,
-      description: ogDescription,
-      images: [ogImage],
-      site: "@LPS_Education",
-    },
-  };
-}
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bimbel & Les Privat UTBK SNBT Terbaik - Lolos PTN Favorit",
+    description:
+      "Solusi lulus UTBK SNBT 2025. Materi terupdate TPS & Literasi. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.",
+    images: [`${baseUrl}/images/banner.webp`],
+    site: "@LPS_Education",
+  },
+};
 
 // --- MAIN PAGE COMPONENT ---
-export default async function SNBTUTBKPageKecamatan(props: {
-  params: Promise<{ kotaKabSlug: string; kecamatanSlug: string }>;
-}) {
-  const { kotaKabSlug, kecamatanSlug } = await props.params;
+export default function SNBTUTBKPage() {
+  const canonicalUrl = `${baseUrl}/les-private/snbt-utbk`;
 
-  const formattedKotaKab = formatSlugToTitle(kotaKabSlug);
-  const formattedKecamatan = formatSlugToTitle(kecamatanSlug);
-
-  // Display Location: "Kecamatan, Kota"
-  // Contoh: "Cilandak, Jakarta Selatan"
-  const displayLocation = `${formattedKecamatan}, ${formattedKotaKab}`;
-
-  const canonicalUrl = `${baseUrl}/les-private/snbt-utbk/${kotaKabSlug}/${kecamatanSlug}`;
-  const parentUrl = `${baseUrl}/les-private/snbt-utbk/${kotaKabSlug}`;
-
-  const titlePage = `Les Privat UTBK ${formattedKecamatan} (${formattedKotaKab}) Terbaik`;
-  const descPage = `Program intensif persiapan UTBK SNBT, Simak UI, dan Ujian Mandiri di wilayah ${displayLocation}. Materi lengkap dengan pengajar berpengalaman dari UI, ITB, dan UGM.`;
-
-  // JSON-LD untuk SEO Rich Snippets (Schema.org)
+  // JSON-LD untuk SEO Rich Snippets (Schema.org) - Versi Nasional
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      // 1. Breadcrumb List (4 Level: Home > UTBK > Kota > Kecamatan)
+      // 1. Breadcrumb List (Home > UTBK)
       {
         "@type": "BreadcrumbList",
         "@id": `${canonicalUrl}#breadcrumb`,
@@ -149,37 +85,22 @@ export default async function SNBTUTBKPageKecamatan(props: {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@id": `${baseUrl}/les-private/snbt-utbk`,
-              name: "Program UTBK & SNBT",
-            },
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            item: {
-              "@id": parentUrl, // Link ke halaman Kota Induk
-              name: `Les Privat UTBK ${formattedKotaKab}`,
-            },
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            item: {
               "@id": canonicalUrl,
-              name: `Kec. ${formattedKecamatan}`,
+              name: "Program UTBK & SNBT",
             },
           },
         ],
       },
 
-      // 2. EducationalOrganization / LocalBusiness
+      // 2. EducationalOrganization
       {
         "@type": "EducationalOrganization",
         "@id": `${canonicalUrl}#organization`,
         name: "LPS Education",
-        description: descPage,
+        description:
+          "Pusat Les Privat UTBK SNBT & Masuk PTN Terbaik. Guru Alumni UI, ITB, UGM siap datang ke rumah & Online seluruh Indonesia.",
         url: canonicalUrl,
-        areaServed: [formattedKecamatan, formattedKotaKab], // Array area
+        areaServed: "Indonesia", // Jangkauan Nasional
         sameAs: [
           "https://www.instagram.com/lps.privatsbmptn/",
           "https://www.tiktok.com/@lesprivatsbmptn.com?_r=1&_t=ZS-918OcGnyuIS",
@@ -191,29 +112,29 @@ export default async function SNBTUTBKPageKecamatan(props: {
         },
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+62-858-8756-2039",
+          telephone: "+62-821-3409-3567",
           contactType: "Customer Service",
           areaServed: "ID",
           availableLanguage: ["Indonesian"],
         },
       },
 
-      // 3. WebPage & Service
       {
         "@type": "WebPage",
         "@id": `${canonicalUrl}#webpage`,
         url: canonicalUrl,
-        name: titlePage,
+        name: "Les Privat UTBK SNBT Terbaik & Bimbel Masuk PTN",
         inLanguage: "id-ID",
-        description: descPage,
+        description:
+          "Program intensif persiapan UTBK SNBT, Simak UI, dan Ujian Mandiri. Materi lengkap dengan pengajar berpengalaman dari UI, ITB, dan UGM.",
         isPartOf: { "@id": baseUrl },
         about: { "@id": `${baseUrl}#organization` },
         mainEntity: {
           "@type": "Service",
-          name: `Jasa Les Privat UTBK SNBT di ${displayLocation}`,
+          name: "Jasa Les Privat UTBK SNBT Nasional",
           provider: { "@id": `${baseUrl}#organization` },
           serviceType: "Bimbingan Belajar Masuk PTN",
-          areaServed: displayLocation,
+          areaServed: "Indonesia",
           offers: {
             "@type": "Offer",
             priceCurrency: "IDR",
@@ -223,43 +144,46 @@ export default async function SNBTUTBKPageKecamatan(props: {
         },
       },
 
-      // 4. FAQ Page (Localized)
+      // 4. FAQ Page (Pertanyaan Umum)
       {
         "@type": "FAQPage",
         "@id": `${canonicalUrl}#faq`,
         mainEntity: [
           {
             "@type": "Question",
-            name: `Apakah guru les privat bisa datang ke rumah di ${formattedKecamatan}?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Ya, kami menyediakan layanan Guru Les Privat Datang ke Rumah (Offline) untuk seluruh area ${formattedKecamatan}, ${formattedKotaKab} dan sekitarnya.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: `Apa saja materi UTBK yang diajarkan?`,
+            name:
+              "Apakah LPS Education melayani Les Privat UTBK ke seluruh Indonesia?",
             acceptedAnswer: {
               "@type": "Answer",
               text:
-                "Materi fokus pada 7 Subtes UTBK SNBT terbaru, termasuk Penalaran Umum, Literasi Bahasa Indonesia & Inggris, serta Penalaran Matematika.",
+                "Ya, kami melayani Les Privat Guru Datang ke Rumah (Offline) untuk area Jabodetabek dan kota-kota besar lainnya, serta layanan Les Privat Online Interaktif yang menjangkau seluruh wilayah Indonesia.",
             },
           },
           {
             "@type": "Question",
-            name: `Siapa pengajar di ${formattedKecamatan}?`,
+            name: "Apa saja materi yang diajarkan?",
             acceptedAnswer: {
               "@type": "Answer",
               text:
-                "Tutor kami adalah Alumni dan Mahasiswa Berprestasi dari UI, ITB, UGM, dan PTN Favorit lainnya yang berdomisili atau siap mengajar di area Anda.",
+                "Materi mencakup 7 Subtes UTBK SNBT terbaru (Penalaran Umum, Kuantitatif, PPU, PBM, Literasi Indo/Inggris, Penalaran Matematika) serta materi Ujian Mandiri (Simak UI/UTUL UGM).",
             },
           },
           {
             "@type": "Question",
-            name: `Bagaimana jika saya ingin fokus masuk Kedokteran?`,
+            name: "Siapa profil pengajarnya?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Kami memiliki program khusus Kedokteran dengan materi pendalaman sains dan strategi khusus untuk menembus passing grade tinggi Fakultas Kedokteran.`,
+              text:
+                "Pengajar kami adalah Alumni dan Mahasiswa Berprestasi dari Universitas Top (UI, ITB, UGM, ITS, Unpad) yang telah melalui seleksi ketat.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Apakah ada jaminan kelulusan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text:
+                "Kami memberikan garansi kualitas pengajar (bisa ganti jika tidak cocok) dan program intensif yang terbukti meningkatkan peluang kelulusan siswa secara signifikan.",
             },
           },
         ],
@@ -270,15 +194,13 @@ export default async function SNBTUTBKPageKecamatan(props: {
   return (
     <>
       <Script
-        id="lps-education-utbk-kecamatan-ld"
+        id="lps-education-utbk-main-ld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         strategy="beforeInteractive"
       />
 
-      {/* Hero menerima lokasi spesifik: "Kecamatan, Kota" */}
-      <HeroUTBK city={displayLocation} />
-
+      <HeroUTBK csNumber="6285774023474" />
       <TigaJalurMasukPTN />
       <MataPelajaranLPS />
       <PerbedaanSNBPdanSNBT />
@@ -288,9 +210,7 @@ export default async function SNBTUTBKPageKecamatan(props: {
       <AlumniLpsNew />
       <GaleryBelajarSiswa />
       {/* <TestimoniWaSlider /> */}
-
-      <SuccessStory cityProp={displayLocation} />
-
+      <SuccessStory />
       <MateriUTBK />
       <GalleryAlumni />
       <ListSiswaLPS />

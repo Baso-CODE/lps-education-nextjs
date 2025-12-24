@@ -4,6 +4,7 @@ import "./globals.css";
 import Footer from "./components/footer";
 import Navbar from "./components/navbar";
 import { Providers } from "./providers";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -75,6 +76,7 @@ export default function RootLayout({
           <Footer />
         </Providers>
       </body>
+      <GoogleAnalytics gaId="G-K27TVRN2R1" />
     </html>
   );
 }

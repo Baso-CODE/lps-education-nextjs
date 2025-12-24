@@ -182,7 +182,7 @@ export default async function UtbkPageKota(props: {
         },
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+62-858-8756-2039",
+          telephone: "+62-821-3409-3567",
           contactType: "Customer Service",
           areaServed: "ID",
           availableLanguage: ["Indonesian"],
@@ -276,7 +276,7 @@ export default async function UtbkPageKota(props: {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         strategy="beforeInteractive"
       />
-      <HeroUTBK city={displayCity} />
+      <HeroUTBK city={displayCity} csNumber="6285774023474" />
       <TigaJalurMasukPTN />
       <MataPelajaranLPS />
       <PerbedaanSNBPdanSNBT />
