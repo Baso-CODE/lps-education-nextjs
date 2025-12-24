@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://lesprivatsnbt.com/sitemap-wilayah-index.xml",
+    sitemap: "https://lesprivatsnbt.com/sitemap-index.xml",
   };
 }
