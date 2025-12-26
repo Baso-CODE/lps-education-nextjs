@@ -41,10 +41,10 @@ export default function MateriLPSCPNS() {
           <span className="text-orange-500 dark:text-orange-400 font-semibold tracking-wider uppercase text-sm mb-2 block">
             Materi Pembelajaran
           </span>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-slate-100 leading-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-slate-100 leading-tight">
             Materi Ujian SKD CPNS & Sekolah Kedinasan
           </h2>
-          <p className="mt-4  text-slate-600 dark:text-slate-400 max-w-4xl mx-auto">
+          <p className="mt-4  text-slate-700 dark:text-slate-400 max-w-4xl mx-auto text-md md:text-base">
             Pelajari tiga pilar utama materi yang diujikan dalam Seleksi
             Kompetensi Dasar (SKD) dengan kurikulum terupdate dari LPS
             Education.
@@ -64,11 +64,11 @@ export default function MateriLPSCPNS() {
               </div>
 
               {/* Content */}
-              <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-3 group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-300">
+              <h3 className="text-base md:text-lg font-bold text-slate-800 dark:text-white mb-3 group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-300">
                 {item.title}
               </h3>
 
-              <p className="text-md md:text-base leading-relaxed text-slate-600 dark:text-slate-400">
+              <p className="text-sm md:text-[0.95rem] leading-relaxed text-slate-700 dark:text-slate-400">
                 {item.description}
               </p>
 

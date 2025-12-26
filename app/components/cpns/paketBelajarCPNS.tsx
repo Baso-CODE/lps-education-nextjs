@@ -43,14 +43,14 @@ export default function PaketBelajarCPNS() {
       <div className="container-all mx-auto ">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
             Pilihan{" "}
             <span className="text-orange-500 dark:text-orange-400">
               Paket Belajar CPNS
             </span>{" "}
             Terbaik
           </h2>
-          <p className="text-base text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-md md:text-base text-slate-700 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">
             Program intensif dengan kurikulum terstruktur dan pengajar praktisi.
             Pilih paket sesi yang sesuai dengan target belajar Anda untuk
             memaksimalkan peluang lolos seleksi CPNS tahun ini.

@@ -12,13 +12,13 @@ export default function TigaJalurMasukPTN() {
       <div className="container-all mx-auto ">
         {/* --- 1. HEADER SECTION --- */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight leading-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight leading-tight">
             Tiga Jalur Resmi Masuk <br className="hidden md:block" />
             <span className="text-orange-500 dark:text-orange-400">
               Perguruan Tinggi Negeri (PTN)
             </span>
           </h2>
-          <p className="text-md md:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-md md:text-base text-slate-800 dark:text-slate-400 leading-relaxed">
             Kenali jalur seleksi sejak dini agar strategi masuk PTN impian Anda
             lebih terarah, efektif, dan peluang lolos semakin besar.
           </p>
@@ -37,14 +37,14 @@ export default function TigaJalurMasukPTN() {
             <p className="text-sm font-semibold text-orange-500 dark:text-orange-400 uppercase tracking-wider mb-4">
               Seleksi Berbasis Prestasi
             </p>
-            <p className="text-slate-600 text-md dark:text-slate-300 leading-relaxed mb-4">
+            <p className="text-slate-700 md:text-sm text-md dark:text-slate-300 leading-normal mb-4">
               Jalur undangan yang menilai prestasi akademik (raport) dan
               non-akademik. Sangat cocok bagi siswa yang konsisten berprestasi
               di sekolah.
             </p>
             {/* Info TKA 2026 */}
             <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-lg border-l-4 border-orange-500">
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-slate-700 dark:text-slate-400">
                 <span className="font-bold text-slate-800 dark:text-slate-200">
                   Info Terbaru:
                 </span>{" "}
@@ -69,12 +69,12 @@ export default function TigaJalurMasukPTN() {
             <p className="text-sm font-semibold text-orange-500 dark:text-orange-400 uppercase tracking-wider mb-4">
               Seleksi Berbasis Tes (UTBK)
             </p>
-            <p className="text-slate-600 text-md dark:text-slate-300 leading-relaxed mb-4">
+            <p className="text-slate-700 md:text-sm text-md dark:text-slate-300 leading-normal mb-4">
               Jalur seleksi melalui Ujian Tulis Berbasis Komputer (UTBK).
               Merupakan jalur dengan kuota terbesar dan persaingan paling
               kompetitif.
             </p>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-400">
               <li className="flex items-start">
                 <CheckCircleIcon className="w-4 h-4 text-orange-500 mr-2 mt-0.5" />
                 Materi TPS & Literasi
@@ -97,7 +97,7 @@ export default function TigaJalurMasukPTN() {
             <p className="text-sm font-semibold text-orange-500 dark:text-orange-400 uppercase tracking-wider mb-4">
               Jalur Khusus Kampus
             </p>
-            <p className="text-slate-600 text-md dark:text-slate-300 leading-relaxed">
+            <p className="text-slate-700 md:text-sm text-md dark:text-slate-300 leading-normal">
               Diselenggarakan secara independen oleh masing-masing PTN. Kriteria
               penilaian, materi ujian, dan jadwal berbeda antar universitas.
             </p>
@@ -120,7 +120,7 @@ export default function TigaJalurMasukPTN() {
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
               Tentang <span className="text-orange-500">LPS Education</span>
             </h3>
-            <p className="text-base text-slate-600 dark:text-slate-300 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-base text-slate-700 dark:text-slate-300 max-w-4xl mx-auto leading-relaxed">
               LPS Education adalah lembaga profesional penyedia jasa guru les
               privat dan bimbingan belajar yang telah berpengalaman lebih dari
               satu dekade. Kami telah melayani ribuan siswa di berbagai kota
@@ -149,7 +149,7 @@ export default function TigaJalurMasukPTN() {
 
           {/* Program Extension */}
           <div className="max-w-4xl mx-auto">
-            <p className="text-md text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-md text-slate-700 dark:text-slate-300 leading-relaxed">
               Selain fokus pada{" "}
               <span className="font-bold text-orange-500">
                 Persiapan SNBT & Masuk PTN

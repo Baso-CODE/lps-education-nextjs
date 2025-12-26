@@ -68,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+     <html lang="id">
       <body className={`${poppins.variable} ${playfair.variable} antialiased`}>
         <Providers>
           <Navbar />

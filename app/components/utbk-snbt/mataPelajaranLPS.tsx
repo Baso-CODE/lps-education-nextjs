@@ -109,13 +109,13 @@ export default function MataPelajaranLPS() {
           <span className="inline-block py-1 px-3 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-xs font-bold tracking-widest uppercase mb-4 shadow-sm">
             Curriculum Overview
           </span>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight leading-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight leading-tight">
             Cakupan Mata Pelajaran & <br />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-500 to-amber-500">
               Program Akademik LPS Education
             </span>
           </h2>
-          <p className="text-md md:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-md md:text-base text-slate-800 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
             Solusi belajar komprehensif dari tingkat dasar, persiapan UTBK,
             hingga tes internasional. Kami siap mendukung ambisi akademik Anda.
           </p>
@@ -129,7 +129,7 @@ export default function MataPelajaranLPS() {
                 {/* Category Title */}
                 <div className="flex items-center space-x-2 pb-2 border-b border-slate-200 dark:border-slate-700/50">
                   <category.icon className="w-5 h-5 text-orange-500 dark:text-orange-400" />
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-400">
                     {category.name}
                   </h3>
                 </div>

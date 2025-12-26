@@ -58,14 +58,14 @@ export default function BenefitLolosCPNS() {
       <div className="container-all mx-auto ">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-slate-100 mb-4 tracking-tight leading-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-slate-100 mb-4 tracking-tight leading-tight">
             Raih{" "}
             <span className="text-orange-500 dark:text-orange-400">
               Keuntungan Besar
             </span>{" "}
             Menjadi PNS!
           </h2>
-          <p className="text-base text-slate-600 dark:text-slate-400 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-md md:text-base text-slate-700 dark:text-slate-400 max-w-4xl mx-auto leading-relaxed">
             Menjadi Pegawai Negeri Sipil (PNS) bukan sekadar pekerjaan, ini
             adalah karir dengan beragam jaminan dan kesempatan emas. Berikut
             adalah keuntungan yang menanti Anda.
@@ -92,11 +92,11 @@ export default function BenefitLolosCPNS() {
               </div>
 
               {/* Content */}
-              <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-3 group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors">
+              <h3 className="text-base font-bold text-slate-800 dark:text-slate-100 mb-3 group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors">
                 {item.title}
               </h3>
 
-              <p className="text-md md:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-sm md:text-[15px] text-slate-700 dark:text-slate-400 leading-relaxed">
                 {item.description}
               </p>
             </div>

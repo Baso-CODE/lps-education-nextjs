@@ -20,13 +20,13 @@ export default function ProgramIntensifCPNS() {
               <span className="inline-block py-1 px-3 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-sm font-semibold tracking-wide">
                 Program Unggulan
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-slate-100 leading-tight">
+              <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 leading-tight">
                 Program Intensif{" "}
                 <span className="text-orange-500">Les Privat CPNS</span>
               </h2>
             </div>
 
-            <p className="text-md md:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm md:text-md text-slate-800 dark:text-slate-400 leading-relaxed">
               Program Intensif ini didesain khusus bagi peserta yang serius
               ingin menembus seleksi CPNS. Kami menyediakan metode belajar
               fleksibel, baik secara{" "}
@@ -38,7 +38,7 @@ export default function ProgramIntensifCPNS() {
               , untuk memastikan Anda siap menghadapi persaingan yang ketat.
             </p>
 
-            <p className="text-md md:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm md:text-md text-slate-800 dark:text-slate-400 leading-relaxed">
               Persiapan tidak hanya soal akademik. Kami juga membimbing siswa
               memastikan kelengkapan administrasi pendaftaran agar tidak gugur
               sebelum bertanding. Bagi peserta yang lolos tahap SKD, program
@@ -75,7 +75,7 @@ export default function ProgramIntensifCPNS() {
               ].map((item, index) => (
                 <li key={index} className="flex items-center space-x-3">
                   <CheckCircleIcon className="w-5 h-5 text-orange-500" />
-                  <span className="text-slate-700 dark:text-slate-200 font-medium">
+                  <span className="text-slate-800 dark:text-slate-200 text-sm md:text-md font-medium">
                     {item}
                   </span>
                 </li>

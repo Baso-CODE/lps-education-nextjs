@@ -32,7 +32,7 @@ export default function SolusiSuksesMasukPTN() {
     <section className="w-full py-[10vh] overflow-hidden text-center bg-transparent dark:bg-slate-900 transition-colors duration-300 font-poppins">
       <div className="container mx-auto px-4">
         {/* Title Section */}
-        <h2 className="text-[1.2rem] md:text-[1.4rem] font-bold mb-10 leading-snug text-slate-800 dark:text-white">
+        <h2 className="text-xl md:text-2xl font-bold mb-10 leading-snug text-slate-900 dark:text-white">
           Solusi Sukses Masuk PTN –{" "}
           <span className="text-[#ff6500] dark:text-orange-500">
             Guru Les Privat ONLINE
@@ -67,7 +67,7 @@ export default function SolusiSuksesMasukPTN() {
               {/* Card Description */}
               <p
                 // Ganti inline style color dengan class Tailwind
-                className="text-sm md:text-[0.9rem] leading-relaxed text-left font-normal text-gray-600 dark:text-slate-300"
+                className="text-sm md:text-[0.9rem] leading-relaxed text-left font-normal text-gray-900 dark:text-slate-300"
               >
                 {item.desc}
               </p>

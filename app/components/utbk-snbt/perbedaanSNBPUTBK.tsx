@@ -9,7 +9,7 @@ export default function PerbedaanSNBPdanSNBT() {
           <span className="inline-block py-1 px-3 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold tracking-widest uppercase mb-4 shadow-sm">
             Info Seleksi PTN
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight leading-tight">
+          <h2 className="text-xl md:text-[1.65rem] font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight leading-tight">
             Perbedaan Jalur Masuk <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-cyan-500">
               SNBP
@@ -19,7 +19,7 @@ export default function PerbedaanSNBPdanSNBT() {
               SNBT
             </span>
           </h2>
-          <p className="text-md md:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-sm md:text-base text-slate-700 dark:text-slate-400 leading-relaxed">
             Pahami karakteristik setiap jalur seleksi agar strategi masuk PTN
             impian Anda lebih terarah, efektif, dan peluang lolos semakin besar.
           </p>
@@ -61,7 +61,7 @@ export default function PerbedaanSNBPdanSNBT() {
                   <span className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold mr-3 mt-0.5">
                     {idx + 1}
                   </span>
-                  <span className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
+                  <span className="text-slate-650 dark:text-slate-300 leading-relaxed text-sm md:text-base">
                     {item}
                   </span>
                 </li>
@@ -103,7 +103,7 @@ export default function PerbedaanSNBPdanSNBT() {
                   <span className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-xs font-bold mr-3 mt-0.5">
                     {idx + 1}
                   </span>
-                  <span className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
+                  <span className="text-slate-650 dark:text-slate-300 leading-relaxed text-sm md:text-base">
                     {item}
                   </span>
                 </li>

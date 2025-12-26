@@ -5,14 +5,14 @@ export default function ListSiswaLPS() {
     <section className="py-16 md:py-20 font-poppins bg-white dark:bg-slate-900 transition-colors duration-300">
       <div className="container-all mx-auto">
         <div className="mb-8 md:mb-10">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white uppercase tracking-tight font-poppins mb-3">
+          <h2 className=" text-xl md:text-2xl font-bold text-slate-900 dark:text-white uppercase tracking-tight font-poppins mb-3">
             Alumni{" "}
             <span className="text-orange-600 dark:text-orange-500">
               LPS Education
             </span>
           </h2>
 
-          <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base max-w-4xl leading-relaxed">
+          <p className="text-slate-800 dark:text-slate-300 text-sm md:text-base max-w-4xl leading-relaxed">
             Terbukti membantu siswa lolos{" "}
             <span className="font-bold text-orange-600 dark:text-orange-500">
               Kedokteran dan PTN Favorit
@@ -51,15 +51,15 @@ export default function ListSiswaLPS() {
                       {index + 1}
                     </td>
 
-                    <td className="px-4 py-2 font-semibold group-hover:text-slate-900 dark:group-hover:text-white">
+                    <td className="px-4 py-2 text-sm md:text-md  group-hover:text-slate-900 dark:group-hover:text-white">
                       {student.name}
                     </td>
 
-                    <td className="px-4 py-2 text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300">
+                    <td className="px-4 py-2 text-slate-500 text-sm md:text-md dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300">
                       {student.school}
                     </td>
                     <td className="px-4 py-2">
-                      <span className="inline-block px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-xs md:text-sm font-bold">
+                      <span className="inline-block px-3 text-sm md:text-md py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300   font-semibold">
                         {student.major}
                       </span>
                     </td>

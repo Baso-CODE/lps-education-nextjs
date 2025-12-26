@@ -22,7 +22,7 @@ export default function SuccessStory({ cityProp }: SuccessStoryProps) {
   ];
 
   return (
-    <section className="py-[5vh] bg-white dark:bg-slate-900 container-all transition-colors duration-300">
+    <section className="py-[5vh] bg-white dark:bg-slate-900 container-all transition-colors duration-300 font-poppins">
       <div className="mx-auto">
         {/* Header Section */}
         <div className="flex items-center justify-between gap-8 mb-6 md:mb-10">
@@ -30,7 +30,7 @@ export default function SuccessStory({ cityProp }: SuccessStoryProps) {
             <h2 className="text-[1.2rem] lg:text-[1.4rem] font-bold uppercase text-slate-800 font-poppins tracking-tight dark:text-white">
               Success Story
             </h2>
-            <p className="hidden md:block max-w-[75%] text-slate-800 dark:text-gray-100 font-poppins text-md leading-relaxed">
+            <p className="hidden md:block max-w-[75%] text-slate-800 dark:text-gray-100 font-poppins text-md  ">
               Temukan kisah inspiratif para alumni{" "}
               <span className="text-orange-500 font-bold">LPS Education</span>{" "}
               yang telah mencapai impian mereka di kampus-kampus ternama.

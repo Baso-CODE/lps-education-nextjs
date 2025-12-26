@@ -72,12 +72,12 @@ export default function SuccessStoryCPNS({
       <div className="container-all mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* KOLOM KIRI: Text Content */}
-          <div className="flex flex-col space-y-6 text-center lg:text-left order-2 lg:order-1">
+          <div className="flex flex-col space-y-6 text-center lg:text-left order-1 lg:order-1">
             <div className="space-y-2">
               <span className="inline-block py-1 px-3 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-sm font-semibold tracking-wide">
                 Testimoni Alumni
               </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">
                 Success Stories{" "}
                 <span className="text-orange-500 dark:text-orange-400">
                   CPNS & Kedinasan
@@ -85,14 +85,14 @@ export default function SuccessStoryCPNS({
               </h2>
             </div>
 
-            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-md md:text-[0.95rem] text-slate-700 dark:text-slate-300 leading-relaxed">
               LPS Education telah membantu banyak siswa dalam meraih kesuksesan
               dan merancang program untuk memberikan dampak positif dan
               signifikan dalam perkembangan akademik dan pribadi setiap siswa
               melalui pendekatan pendidikan yang inovatif.
             </p>
 
-            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-md md:text-[0.95rem] text-slate-700 dark:text-slate-300 leading-relaxed">
               Dari bimbingan intensif hingga program pengembangan keterampilan,
               Success Story kami menunjukkan komitmen kami terhadap pendidikan
               yang berkualitas dan hasil yang nyata bagi setiap peserta didik.
@@ -108,7 +108,7 @@ export default function SuccessStoryCPNS({
           </div>
 
           {/* KOLOM KANAN: Swiper Cards */}
-          <div className="w-full max-w-sm mx-auto lg:max-w-md order-1 lg:order-2">
+          <div className="w-full max-w-sm mx-auto lg:max-w-md order-2 lg:order-2">
             {stories.length > 0 ? (
               <Swiper
                 effect={"cards"}

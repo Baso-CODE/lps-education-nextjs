@@ -75,14 +75,14 @@ export default function CpnsStages() {
       <div className="container-all mx-auto ">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
             Tahapan Menuju{" "}
             <span className="text-orange-500 dark:text-orange-400">
               PNS Impian
             </span>{" "}
             Anda
           </h2>
-          <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+          <p className="text-base text-slate-700 dark:text-slate-400 max-w-2xl mx-auto">
             Dari pendaftaran hingga resmi dilantik, kami memandu Anda memahami
             setiap langkah krusial dalam seleksi CPNS.
           </p>
@@ -120,7 +120,7 @@ export default function CpnsStages() {
                 <h3 className="text-md font-bold text-slate-900 dark:text-white mb-3 group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
                   {stage.title}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-700 dark:text-slate-400 leading-relaxed">
                   {stage.description}
                 </p>
               </div>

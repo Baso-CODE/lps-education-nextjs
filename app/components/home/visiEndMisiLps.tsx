@@ -41,7 +41,7 @@ export default function VisiEndMisiLps() {
     <section className="w-full py-[6vh] overflow-hidden container-all font-poppins transition-colors dark:bg-slate-900 duration-300">
       <div className="mx-auto">
         <div className="flex flex-row items-center justify-center gap-4 mb-12">
-          <h2 className="font-poppins text-xl md:text-2xl font-bold uppercase tracking-tight text-gray-950 dark:text-white transition-colors duration-300">
+          <h2 className="font-poppins text-xl md:text-2xl font-bold uppercase tracking-tight text-gray-900 dark:text-white transition-colors duration-300">
             Visi dan Misi LPS Education
           </h2>
           <div className="relative w-10 h-10 md:w-16 md:h-16">
@@ -55,7 +55,6 @@ export default function VisiEndMisiLps() {
           </div>
         </div>
 
-        {/* Card Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {dataVisiMisi.map((item) => (
             <div
@@ -79,7 +78,6 @@ export default function VisiEndMisiLps() {
                 }
               `}
             >
-              {/* Icon Section */}
               <div className="flex flex-col items-center lg:items-center md:items-start mb-4">
                 <div className="relative w-16 h-16 mb-4 bg-white rounded-full p-2 dark:bg-slate-200">
                   <Image
@@ -91,14 +89,12 @@ export default function VisiEndMisiLps() {
                   />
                 </div>
 
-                <h3 className="text-xl font-bold text-orange-600 dark:text-orange-500">
+                <h3 className="text-lg font-bold text-orange-600 dark:text-orange-500">
                   {item.title}
                 </h3>
               </div>
 
-              {/* Content Section */}
-              {/* Update: Warna teks isi menyesuaikan dark mode */}
-              <p className="text-[0.95rem] leading-relaxed text-slate-600 dark:text-slate-300 text-center md:text-left lg:text-center">
+              <p className="text-[0.9rem] leading-relaxed text-slate-700 dark:text-slate-300 text-center md:text-left lg:text-center">
                 {item.content}
               </p>
             </div>

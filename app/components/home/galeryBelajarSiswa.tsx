@@ -41,12 +41,12 @@ export default function GaleryBelajarSiswa({
   };
 
   return (
-    <section className="py-16 bg-white dark:bg-slate-900 container-all">
+    <section className="py-16 bg-white dark:bg-slate-900 container-all font-poppins">
       <div className="text-center mb-10">
-        <h2 className="font-poppins text-xl md:text-2xl font-bold text-slate-800 uppercase dark:text-white mb-4 tracking-tight">
+        <h2 className="font-poppins text-xl md:text-2xl font-bold text-slate-900 uppercase dark:text-white mb-4 tracking-tight">
           {title || "Gallery Belajar Siswa LPS Education"}
         </h2>
-        <p className=" text-slate-600 dark:text-gray-200 text-sm md:text-base leading-relaxed max-w-5xl mx-auto">
+        <p className=" text-slate-700 dark:text-gray-200 text-sm md:text-base  max-w-5xl mx-auto">
           {description ||
             `Di LPS Education, kami percaya bahwa proses belajar yang interaktif dan didampingi oleh mentor berkualitas adalah kunci kesuksesan siswa dalam meraih capaian dan target belajar, Melalui galeri ini, kami memperlihatkan momen-momen berharga di mana siswa kami terlibat dalam pembelajaran yang penuh semangat dan bimbingan intensif dari para tutor terbaik.`}
         </p>

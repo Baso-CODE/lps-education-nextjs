@@ -31,19 +31,18 @@ export default function KeunggulanLps() {
         </h2>
 
         {/* List dengan Grid Layout */}
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 text-left">
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-2 md:gap-y-4 text-left">
           {keunggulanItems.map((item, index) => (
             <li
               key={index}
-              // Update: Hover background dan border menyesuaikan dark mode
-              className="group flex items-start gap-3 p-3 rounded-xl transition-all duration-300 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md border border-transparent hover:border-slate-100 dark:hover:border-slate-700"
+              className="group flex items-start gap-3 p-3 rounded-xl transition-all duration-300 hover:bg-white dark:hover:bg-slate-800 hover:shadow-lg shadow-md border border-transparent hover:border-slate-100 dark:hover:border-slate-700"
             >
               <div className="shrink-0 mt-0.5">
                 <CheckCircleIcon className="w-6 h-6 text-green-500 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3" />
               </div>
 
               {/* Update: Warna teks item (default dan hover) menyesuaikan dark mode */}
-              <span className="text-[0.9rem] md:text-[0.95rem] leading-relaxed text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-300">
+              <span className="text-[0.9rem] md:text-[0.95rem] leading-relaxed text-slate-800 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-300">
                 {item}
               </span>
             </li>

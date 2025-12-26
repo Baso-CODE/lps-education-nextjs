@@ -28,14 +28,14 @@ export default function ProfileTutor({ city: cityProp }: ProfileTutorProps) {
     <section className="py-20 bg-white dark:bg-slate-900 overflow-hidden container-all transition-colors duration-300">
       <div className="mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12 font-poppins">
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-800 dark:text-white uppercase tracking-tight mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-slate-800 dark:text-white uppercase tracking-tight mb-4">
             Profil Tutor{" "}
             <span className="text-orange-600 dark:text-orange-500">
               LPS Education
             </span>
           </h2>
 
-          <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed">
+          <p className="text-slate-700 dark:text-slate-300 text-md md:text-base ">
             Tim pengajar kami terdiri dari profesional berpengalaman, termasuk
             dosen, asisten dosen, dan alumni dari{" "}
             <strong className="text-slate-800 dark:text-slate-200">

@@ -63,13 +63,13 @@ export default function JadwalBelajarCPNS() {
       <div className="container-all mx-auto ">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
+          <h2 className="text-xl md:text23xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
             Jadwal Belajar{" "}
             <span className="text-orange-500 dark:text-orange-400">
               Les Privat CPNS
             </span>
           </h2>
-          <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-slate-800 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
             Kami memahami kesibukan Anda. LPS Education menawarkan fleksibilitas
             penuh agar persiapan tes CPNS tidak mengganggu rutinitas harian
             Anda.
@@ -91,7 +91,7 @@ export default function JadwalBelajarCPNS() {
               </div>
 
               {/* Text Content */}
-              <p className="text-base text-slate-700 dark:text-slate-300 font-medium leading-relaxed group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+              <p className="text-md md:text-[0.95rem] text-slate-800 dark:text-slate-300  group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
                 {item.text}
               </p>
             </div>

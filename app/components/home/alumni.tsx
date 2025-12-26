@@ -24,14 +24,14 @@ export default function AlumniLpsNew({ city }: { city?: string }) {
       <div className="mx-auto">
         <div className="text-center mb-16">
           {/* Update: Judul (slate-800 -> dark:text-white) */}
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-800 dark:text-white uppercase mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white uppercase mb-4">
             Ikuti jejak{" "}
             <span className="text-orange-600 dark:text-orange-500">
               Alumni LPS
             </span>
           </h2>
           {/* Update: Deskripsi (slate-600 -> dark:text-slate-300) */}
-          <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base max-w-3xl mx-auto leading-relaxed italic">
+          <p className="text-slate-700 dark:text-slate-300 text-sm md:text-base max-w-3xl mx-auto leading-relaxed italic">
             &quot;Your Learning Partner for Success&quot; — kami berupaya
             menjadi partner terbaik membantu siswa masuk PTN Favorit.
           </p>
@@ -41,8 +41,6 @@ export default function AlumniLpsNew({ city }: { city?: string }) {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-10 mb-16">
           {currentItems.map((alumni) => (
             <div key={alumni.id} className="group flex flex-col items-center">
-              {/* Container Utama */}
-              {/* Update: Card Border (border-orange-500 -> dark:border-orange-600) */}
               <div className="relative w-full aspect-3/3 rounded-2xl overflow-hidden border-b-4 border-orange-500 dark:border-orange-600 bg-white dark:bg-slate-800 transition-transform duration-300 group-hover:-translate-y-2 shadow-md dark:shadow-orange-900/10">
                 <Image
                   src={alumni.link_image}

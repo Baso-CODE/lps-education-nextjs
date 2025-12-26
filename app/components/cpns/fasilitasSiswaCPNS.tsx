@@ -20,21 +20,21 @@ export default function FasilitasSiswaCPNS() {
       <div className="container-all mx-auto ">
         {/* Header Section */}
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
             Kemudahan yang Diperoleh Siswa <br className="hidden md:block" />
             <span className="text-orange-500 dark:text-orange-400">
               LPS Education
             </span>{" "}
             – Les Privat CPNS
           </h2>
-          <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+          <p className="text-md  text-slate-700 dark:text-slate-400 max-w-2xl mx-auto">
             Kami berkomitmen memberikan fasilitas terbaik untuk menunjang
             kelancaran dan efektivitas proses belajar Anda menuju kursi ASN.
           </p>
         </div>
 
         {/* Grid List Facilities */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 lg:gap-4">
           {facilities.map((item, index) => (
             <div
               key={index}
@@ -46,7 +46,7 @@ export default function FasilitasSiswaCPNS() {
               </div>
 
               {/* Text Content */}
-              <p className="text-base font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+              <p className="text-md  text-slate-700 dark:text-slate-200 ">
                 {item}
               </p>
             </div>

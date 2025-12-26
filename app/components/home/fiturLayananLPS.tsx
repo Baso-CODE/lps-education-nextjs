@@ -66,7 +66,7 @@ const fiturData = [
 export default function FiturDanLayanan() {
   return (
     // Update: Background section
-    <section className="py-20 bg-white dark:bg-slate-900 overflow-hidden container-all font-poppins transition-colors duration-300">
+    <section className="py-20 bg-white dark:bg-slate-900 overflow-hidden container-all  transition-colors duration-300 font-poppins">
       <div className="space-y-24 md:space-y-32">
         {fiturData.map((fitur, index) => (
           <motion.div
@@ -96,11 +96,11 @@ export default function FiturDanLayanan() {
             {/* Bagian Konten */}
             <div className="w-full md:w-1/2 text-left">
               {/* Update: Title color */}
-              <h2 className="text-2xl md:text-3xl font-extrabold text-orange-600 dark:text-orange-500 mb-4">
+              <h2 className="text-[1.3rem] md:text-2xl font-bold text-orange-600 dark:text-orange-500 mb-4">
                 {fitur.title}
               </h2>
               {/* Update: Description color */}
-              <p className="text-slate-600 dark:text-slate-300 text-base mb-8 leading-relaxed">
+              <p className="text-slate-800 dark:text-slate-300 text-base mb-8 leading-relaxed">
                 {fitur.description}
               </p>
 
@@ -118,7 +118,7 @@ export default function FiturDanLayanan() {
                       <CheckIcon className="w-3.5 h-3.5 text-green-600 dark:text-green-400 group-hover:text-white" />
                     </div>
                     {/* Update: List item text color */}
-                    <span className="text-slate-700 dark:text-slate-200 text-base font-medium">
+                    <span className="text-slate-700 dark:text-slate-200 text-md md:text-base font-medium">
                       {item}
                     </span>
                   </li>

@@ -63,13 +63,13 @@ export default function VideoKarantina() {
         <div className="mx-auto">
           {/* Header Section */}
           <div className="text-center mb-12">
-            <h2 className="font-poppins text-xl md:text-3xl font-bold text-slate-800 dark:text-white uppercase tracking-tight mb-4">
+            <h2 className="font-poppins text-xl md:text-2xl font-bold text-slate-800 dark:text-white uppercase tracking-tight mb-4">
               Belajar Menjadi Lebih Seru Bersama{" "}
               <span className="text-orange-600 dark:text-orange-500">
                 LPS Education
               </span>
             </h2>
-            <p className="font-poppins text-slate-600 dark:text-slate-300 text-sm md:text-base max-w-3xl mx-auto leading-relaxed">
+            <p className="font-poppins text-slate-700 dark:text-slate-300 text-md md:text-base max-w-3xl mx-auto leading-normal">
               Saksikan bagaimana program{" "}
               <strong>Les Privat & Bimbel OSN</strong> membantu siswa di seluruh
               Indonesia meraih prestasi terbaik! Dua video berikut menampilkan
