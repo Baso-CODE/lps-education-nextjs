@@ -10,7 +10,6 @@ import ProfileTutor from "./components/home/profileTutor";
 import ProgramBelajarLps from "./components/home/programBelajarLps";
 import SolusiSuksesMasukPTN from "./components/home/solusiSuksesMasukPTN";
 import SuccessStory from "./components/home/successStory";
-import TestimoniWaSlider from "./components/home/testimoniWaSlider";
 import UnivPengajarLps from "./components/home/univPengajar";
 import VideoKarantina from "./components/home/videoKarantina";
 import VisiEndMisiLps from "./components/home/visiEndMisiLps";
