@@ -91,7 +91,7 @@ export default function HeroSIMAKUI({
               <Link
                 href={`https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20tertarik%20konsultasi%20Program%20Privat%20SIMAK%20UI%20${
                   city ? "di " + city : ""
-                }`}
+                }%E2%9C%A8%0Ahttps://lesprivatsnbt.com`}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-500 rounded-xl shadow-lg shadow-orange-500/25 hover:bg-orange-600 hover:shadow-orange-500/40 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30"
               >

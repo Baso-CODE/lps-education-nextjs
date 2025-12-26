@@ -82,7 +82,7 @@ export default function HeroUTBK({
               <Link
                 href={`https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20tertarik%20konsultasi%20program%20Les%20Privat%20UTBK%20di%20${
                   city || "daerah%20saya"
-                }`}
+                }%E2%9C%A8%0Ahttps://lesprivatsnbt.com`}
                 target="_blank"
                 className="group inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-orange-500 rounded-xl shadow-lg hover:bg-orange-600 hover:shadow-orange-500/30 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 dark:bg-orange-500 dark:hover:bg-orange-600"
               >
