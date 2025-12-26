@@ -207,7 +207,7 @@ export default function SimakUIPage() {
         strategy="beforeInteractive"
       />
 
-      <HeroSIMAKUI csNumber="6285887562039" />
+      <HeroSIMAKUI csNumber="6281311778441" />
 
       <TesDanFaktaSIMAKUI />
       <FasilitasSimakUI />

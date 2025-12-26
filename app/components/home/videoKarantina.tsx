@@ -15,7 +15,7 @@ const videoData = [
         materi, tryout rutin, dan bimbingan dari mentor berpengalaman.
       </>
     ),
-    uploadDate: "2025-07-29",
+    uploadDate: "2025-07-29T08:00:00+07:00",
   },
   {
     id: "hJ8F0h2PMXw",
@@ -31,7 +31,7 @@ const videoData = [
         <strong>PTN favorit</strong> dengan pembelajaran yang menyenangkan.
       </>
     ),
-    uploadDate: "2025-08-21",
+    uploadDate: "2025-08-21T08:00:00+07:00",
   },
 ];
 
