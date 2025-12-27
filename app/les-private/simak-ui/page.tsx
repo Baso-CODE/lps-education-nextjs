@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/images/banner.webp`,
+        url: `${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.png`,
         width: 1200,
         height: 630,
         alt: "Program Les Privat SIMAK UI LPS Education",

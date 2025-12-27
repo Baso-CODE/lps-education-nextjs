@@ -77,7 +77,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel UTBK SNBT ${nameKecamatan}, ${nameKotaKab} - Lolos PTN Favorit`;
   const ogDescription = `Solusi lulus UTBK SNBT 2025 di ${nameKecamatan}, ${nameKotaKab}. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.`;
-  const ogImage = `${baseUrl}/images/banner.webp`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-UTBK-SNBT-mobile.png`;
 
   return {
     title,

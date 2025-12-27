@@ -66,7 +66,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel & Les Privat SIMAK UI ${nameKotaKab} - Jaminan Kualitas`;
   const ogDescription = `Solusi lulus SIMAK UI 2025 di ${nameKotaKab}. Program S1, KKI, S2 & Spesialis. Tutor Anak UI asli siap membimbing Anda.`;
-  const ogImage = `${baseUrl}/images/banner.webp`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.png`;
 
   return {
     title,

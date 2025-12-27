@@ -58,7 +58,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel & Les Privat CPNS ${nameKotaKab} - Lulus SKD & SKB CAT`;
   const ogDescription = `Solusi lulus tes CPNS & Kedinasan di ${nameKotaKab}. Materi terupdate TWK, TIU, TKP. Tutor Praktisi ASN/PNS siap membimbing dari nol hingga lolos.`;
-  const ogImage = `${baseUrl}/images/banner.webp`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-CPNS-mobile.png`;
 
   return {
     title,
