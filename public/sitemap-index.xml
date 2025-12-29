@@ -210,4 +210,20 @@
     <loc>https://lesprivatsnbt.com/sitemap-sd-smp-sma-kecamatan.xml</loc>
     <lastmod>2025-12-23T09:51:55.799Z</lastmod>
   </sitemap>
+
+
+  
+  <!-- pascasarjana -->
+  <sitemap>
+    <loc>https://lesprivatsnbt.com/sitemap-pascasarjana-index.xml</loc>
+    <lastmod>2025-12-23T09:51:55.799Z</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://lesprivatsnbt.com/sitemap-pascasarjana-kotakab.xml</loc>
+    <lastmod>2025-12-23T09:51:55.799Z</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://lesprivatsnbt.com/sitemap-pascasarjana-kecamatan.xml</loc>
+    <lastmod>2025-12-23T09:51:55.799Z</lastmod>
+  </sitemap>
 </sitemapindex>
