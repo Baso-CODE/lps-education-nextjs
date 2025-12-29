@@ -42,7 +42,7 @@ export default function KeunggulanLps() {
               </div>
 
               {/* Update: Warna teks item (default dan hover) menyesuaikan dark mode */}
-              <span className="text-[0.9rem] md:text-[0.95rem] leading-relaxed text-slate-800 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-300">
+              <span className="text-sm md:text-[0.9rem] leading-relaxed text-slate-800 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-300">
                 {item}
               </span>
             </li>

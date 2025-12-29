@@ -37,7 +37,7 @@ const NAV_ITEMS: MenuItem[] = [
       { label: "CPNS & Kedinasan", href: "/les-private/cpns" },
       { label: "SIMAK UI & KKI", href: "/les-private/simak-ui" },
       { label: "Mahasiswa", href: "/les-private/mahasiswa" },
-      { label: "SD SMP SMA", href: "/les-private/sekolah" },
+      { label: "SD SMP SMA", href: "/les-private/sd-smp-sma" },
       { label: "Pascasarjana", href: "/les-private/pascasarjana" },
       { label: "OSN ISMO IMO", href: "/les-private/olimpiade" },
       { label: "TKA", href: "/les-private/tka" },
