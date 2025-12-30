@@ -226,4 +226,20 @@
     <loc>https://lesprivatsnbt.com/sitemap-pascasarjana-kecamatan.xml</loc>
     <lastmod>2025-12-23T09:51:55.799Z</lastmod>
   </sitemap>
+
+
+
+  <!-- olimpiade -->
+  <sitemap>
+    <loc>https://lesprivatsnbt.com/sitemap-olimpiade-index.xml</loc>
+    <lastmod>2025-12-23T09:51:55.799Z</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://lesprivatsnbt.com/sitemap-olimpiade-kotakab.xml</loc>
+    <lastmod>2025-12-23T09:51:55.799Z</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://lesprivatsnbt.com/sitemap-olimpiade-kecamatan.xml</loc>
+    <lastmod>2025-12-23T09:51:55.799Z</lastmod>
+  </sitemap>
 </sitemapindex>

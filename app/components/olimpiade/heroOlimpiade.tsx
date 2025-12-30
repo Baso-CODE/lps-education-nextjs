@@ -46,7 +46,7 @@ export default function HeroOSN({
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight mb-6">
-              Raih Medali Emas di <br /> {locationText}{" "}
+              Raih Medali Emas <br /> {locationText}{" "}
               <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-amber-500">
                 Olimpiade Sains Nasional
               </span>
