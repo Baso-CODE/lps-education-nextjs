@@ -40,7 +40,7 @@ const NAV_ITEMS: MenuItem[] = [
       { label: "SD SMP SMA", href: "/les-private/sd-smp-sma" },
       { label: "Pascasarjana", href: "/les-private/pascasarjana" },
       { label: "OSN ISMO IMO", href: "/les-private/olimpiade" },
-      { label: "TKA", href: "/les-private/tka" },
+      { label: "TKA", href: "/les-private/tes-kemampuan-akademik-tka" },
     ],
   },
   { label: "About Us", href: "/about-us" },
