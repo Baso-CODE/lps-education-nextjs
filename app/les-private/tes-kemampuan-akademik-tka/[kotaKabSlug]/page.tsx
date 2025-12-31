@@ -1,22 +1,25 @@
 import AlumniLpsNew from "@/app/components/home/alumni";
+import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
 import GalleryAlumni from "@/app/components/home/galleryAlumni";
+import KeunggulanLps from "@/app/components/home/keunggulanLps";
 import ListSiswaLPS from "@/app/components/home/listSiswaLPS";
 import MateriUTBK from "@/app/components/home/materiUTBK";
 import ProfileTutor from "@/app/components/home/profileTutor";
+import ProgramBelajarLps from "@/app/components/home/programBelajarLps";
 import SuccessStory from "@/app/components/home/successStory";
 import UnivPengajarLps from "@/app/components/home/univPengajar";
 import VideoKarantina from "@/app/components/home/videoKarantina";
-import HeroUTBK from "@/app/components/utbk-snbt/heroUTBK";
-import MataPelajaranLPS from "@/app/components/utbk-snbt/mataPelajaranLPS";
-import PerbedaanSNBPdanSNBT from "@/app/components/utbk-snbt/perbedaanSNBPUTBK";
-import TigaJalurMasukPTN from "@/app/components/utbk-snbt/tigaJalurMasukPTN";
+import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
+import HeroTKA from "@/app/components/tka/heroTKA";
+import ProgramTKA from "@/app/components/tka/programTKA";
+import StudentChallengeTKA from "@/app/components/tka/tantanganSiswaTKA";
 import { baseUrl } from "@/app/utils/config";
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
 import { Metadata } from "next";
 import Script from "next/script";
 
-// --- GENERATE METADATA (SEO UTBK) ---
+// --- GENERATE METADATA (SEO TKA - Tes Kemampuan Akademik) ---
 export async function generateMetadata({
   params,
 }: {
@@ -26,24 +29,29 @@ export async function generateMetadata({
 
   const nameKotaKab = formatSlugToTitle(kotaKabSlug);
 
-  // Sesuaikan slug URL ke jalur UTBK
-  const canonicalUrl = `${baseUrl}/les-private/snbt-utbk/${kotaKabSlug}`;
+  // URL Canonical sesuai folder TKA
+  const canonicalUrl = `${baseUrl}/les-private/tes-kemampuan-akademik-tka/${kotaKabSlug}`;
 
-  const title = `Les Privat UTBK SNBT di ${nameKotaKab} Terbaik - Lolos UI ITB UGM | LPS Education`;
+  // Title: Fokus pada TKA, Kenaikan Kelas, & Seleksi Akademik
+  const title = `Les Privat TKA (Tes Kemampuan Akademik) di ${nameKotaKab} Terbaik | LPS Education`;
 
-  const description = `Pusat Les Privat UTBK SNBT & Masuk PTN di ${nameKotaKab}. Bimbingan intensif TPS, Literasi, Penalaran Matematika. Guru dari UI, ITB, UGM datang ke rumah & Online.`;
+  // Description: Menjelaskan solusi TKA
+  const description = `Pusat Les Privat Tes Kemampuan Akademik (TKA) di ${nameKotaKab}. Bimbingan intensif Matematika, Sains, & Bahasa untuk Ujian Sekolah atau Seleksi Akademik. Guru datang ke rumah.`;
 
+  // Keywords khusus TKA & Akademik Sekolah
   const programs = [
-    "UTBK SNBT",
-    "SNBP",
-    "Simak UI",
-    "UTUL UGM",
-    "Ujian Mandiri",
-    "Kedokteran",
-    "IUP",
-    "TPS",
-    "Literasi",
-    "Penalaran Matematika",
+    "Tes Kemampuan Akademik",
+    "TKA",
+    "Tes Potensi Akademik",
+    "TPA",
+    "Matematika Lanjutan",
+    "Fisika",
+    "Kimia",
+    "Biologi",
+    "Ekonomi",
+    "Geografi",
+    "Sosiologi",
+    "Sejarah",
   ];
 
   const dynamicKeywords = programs.flatMap((prog) => [
@@ -53,18 +61,19 @@ export async function generateMetadata({
 
   const keywords = [
     `LPS Education ${nameKotaKab}`,
-    `Guru Privat UTBK ${nameKotaKab}`,
-    `Bimbingan Belajar SNBT ${nameKotaKab}`,
-    `Les Privat Masuk PTN ${nameKotaKab}`,
-    `Privat Masuk Kedokteran ${nameKotaKab}`,
+    `Guru Privat TKA ${nameKotaKab}`,
+    `Persiapan Tes Akademik ${nameKotaKab}`,
+    `Les Privat Mata Pelajaran Sekolah ${nameKotaKab}`,
+    `Bimbingan Belajar TKA ${nameKotaKab}`,
     ...dynamicKeywords,
-    `Tryout UTBK SNBT ${nameKotaKab}`,
     `Guru Les Datang ke Rumah ${nameKotaKab}`,
+    `Privat Online TKA ${nameKotaKab}`,
   ];
 
-  const ogTitle = `Bimbel & Les Privat UTBK SNBT ${nameKotaKab} - Lolos PTN Favorit`;
-  const ogDescription = `Solusi lulus UTBK SNBT 2025 di ${nameKotaKab}. Materi terupdate TPS & Literasi. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-UTBK-SNBT-mobile.png`;
+  const ogTitle = `Les Privat TKA (Tes Kemampuan Akademik) ${nameKotaKab} - LPS Education`;
+  const ogDescription = `Solusi sukses hadapi Tes Kemampuan Akademik (TKA) di ${nameKotaKab}. Materi lengkap (Saintek/Soshum/Bahasa). Tutor berpengalaman siap ke rumah.`;
+  // Pastikan image sesuai (jika belum ada khusus TKA, gunakan default program sekolah)
+  const ogImage = `${baseUrl}/images/program/program-LPS-TKA-mobile.png`;
 
   return {
     title,
@@ -94,7 +103,7 @@ export async function generateMetadata({
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `Program Les Privat UTBK LPS Education ${nameKotaKab}`,
+          alt: `Program Les Privat TKA LPS Education ${nameKotaKab}`,
         },
       ],
       locale: "id_ID",
@@ -110,7 +119,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function UtbkPageKota(props: {
+// --- MAIN PAGE COMPONENT ---
+export default async function TKAPageKota(props: {
   params: Promise<{ kotaKabSlug: string }>;
 }) {
   const { kotaKabSlug } = await props.params;
@@ -122,10 +132,11 @@ export default async function UtbkPageKota(props: {
 
   const displayCity = cityPropValue || "Kota Anda";
 
-  const canonicalUrl = `${baseUrl}/les-private/snbt-utbk/${kotaKabSlug}`;
+  const canonicalUrl = `${baseUrl}/les-private/tes-kemampuan-akademik-tka/${kotaKabSlug}`;
 
-  const title = `Les Privat UTBK ${displayCity} & Masuk PTN Terbaik: TPS, Literasi & Penalaran | LPS Education`;
-  const desc = `Program intensif persiapan UTBK SNBT, Simak UI, dan Ujian Mandiri di ${displayCity}. Materi lengkap dengan pengajar berpengalaman dari UI, ITB, dan UGM.`;
+  // Content Variables
+  const titlePage = `Les Privat TKA ${displayCity} - Persiapan Tes Kemampuan Akademik Terbaik`;
+  const descPage = `Program bimbingan intensif TKA (Tes Kemampuan Akademik) di ${displayCity}. Menguasai materi pelajaran inti (Matematika, IPA, IPS, Bahasa) untuk sukses ujian sekolah dan seleksi akademik.`;
 
   // JSON-LD untuk SEO Rich Snippets (Schema.org)
   const jsonLd = {
@@ -148,8 +159,8 @@ export default async function UtbkPageKota(props: {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@id": `${baseUrl}/les-private/snbt-utbk`,
-              name: "Program UTBK & SNBT",
+              "@id": `${baseUrl}/les-private/tes-kemampuan-akademik-tka`,
+              name: "Program TKA",
             },
           },
           {
@@ -157,7 +168,7 @@ export default async function UtbkPageKota(props: {
             position: 3,
             item: {
               "@id": canonicalUrl,
-              name: `Les Privat UTBK ${displayCity}`,
+              name: `Les Privat TKA ${displayCity}`,
             },
           },
         ],
@@ -168,7 +179,7 @@ export default async function UtbkPageKota(props: {
         "@type": "EducationalOrganization",
         "@id": `${canonicalUrl}#organization`,
         name: "LPS Education",
-        description: desc,
+        description: descPage,
         url: canonicalUrl,
         areaServed: displayCity,
         sameAs: [
@@ -182,7 +193,7 @@ export default async function UtbkPageKota(props: {
         },
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+62-821-3409-3567",
+          telephone: "+62-858-8756-2039",
           contactType: "Customer Service",
           areaServed: "ID",
           availableLanguage: ["Indonesian"],
@@ -194,16 +205,16 @@ export default async function UtbkPageKota(props: {
         "@type": "WebPage",
         "@id": `${canonicalUrl}#webpage`,
         url: canonicalUrl,
-        name: title,
+        name: titlePage,
         inLanguage: "id-ID",
-        description: desc,
+        description: descPage,
         isPartOf: { "@id": baseUrl },
         about: { "@id": `${baseUrl}#organization` },
         mainEntity: {
           "@type": "Service",
-          name: `Jasa Les Privat UTBK SNBT di ${displayCity}`,
+          name: `Jasa Les Privat TKA di ${displayCity}`,
           provider: { "@id": `${baseUrl}#organization` },
-          serviceType: "Bimbingan Belajar Masuk PTN",
+          serviceType: "Bimbingan Tes Kemampuan Akademik",
           areaServed: displayCity,
           offers: {
             "@type": "Offer",
@@ -214,53 +225,41 @@ export default async function UtbkPageKota(props: {
         },
       },
 
-      // 4. FAQ Page (Relevan dengan UTBK)
+      // 4. FAQ Page (Relevan dengan TKA)
       {
         "@type": "FAQPage",
         "@id": `${canonicalUrl}#faq`,
         mainEntity: [
           {
             "@type": "Question",
-            name: `Apa saja materi yang diajarkan di Les Privat UTBK ${displayCity}?`,
+            name: `Apa itu Program Les Privat TKA di LPS Education?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Materi fokus pada 7 Subtes UTBK SNBT terbaru: Penalaran Umum, Pengetahuan Kuantitatif, PPU, PBM, Literasi Bahasa Indonesia, Literasi Bahasa Inggris, dan Penalaran Matematika.",
+              text: "Program ini dirancang khusus untuk mendalami materi Tes Kemampuan Akademik (Matematika, Fisika, Kimia, Biologi, Ekonomi, Geografi, dll) guna persiapan ujian sekolah atau seleksi lanjutan.",
             },
           },
           {
             "@type": "Question",
-            name: `Siapa pengajar program UTBK di LPS Education?`,
+            name: `Apakah bisa memilih mata pelajaran tertentu saja?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tim pengajar kami adalah Alumni dan Mahasiswa Berprestasi dari PTN Terbaik (UI, ITB, UGM, ITS, Unpad) yang berpengalaman mengajar materi UTBK.",
+              text: "Ya, sistem kami fleksibel. Anda bisa memilih fokus pada mata pelajaran yang dirasa sulit atau ingin dimaksimalkan nilainya (misal: hanya Matematika dan Fisika).",
             },
           },
           {
             "@type": "Question",
-            name:
-              "Apakah program ini mencakup persiapan Ujian Mandiri (Simak UI/UTUL)?",
+            name: "Siapa pengajar untuk program TKA?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, selain fokus SNBT, kami juga memberikan materi pendalaman untuk Ujian Mandiri PTN Favorit seperti Simak UI, UTUL UGM, dan SMUP Unpad.",
+              text: "Tutor kami adalah lulusan dan mahasiswa dari universitas ternama (UI, ITB, UGM) yang menguasai materi akademik secara mendalam dan teknik pengajaran yang efektif.",
             },
           },
           {
             "@type": "Question",
-            name: `Bagaimana metode belajarnya?`,
+            name: `Apakah guru bisa datang ke rumah di ${displayCity}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Kami menyediakan layanan Guru Datang ke Rumah (Offline) di wilayah ${displayCity} dan sekitarnya, serta layanan Privat Online Interaktif 1-on-1. Jadwal fleksibel sesuai kebutuhan siswa.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: `Apakah ada Tryout UTBK?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Tentu. Siswa akan mendapatkan fasilitas Tryout UTBK Berkala berbasis komputer (mirip sistem asli) untuk mengukur progress dan kesiapan ujian.`,
+              text: `Ya, kami melayani Les Privat Guru Datang ke Rumah (Offline) di wilayah ${displayCity}, serta opsi Privat Online Interaktif untuk jangkauan lebih luas.`,
             },
           },
         ],
@@ -271,24 +270,25 @@ export default async function UtbkPageKota(props: {
   return (
     <>
       <Script
-        id="lps-education-utbk-kota-ld"
+        id="lps-education-tka-kota-ld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         strategy="beforeInteractive"
       />
-      <HeroUTBK city={displayCity} csNumber="6285774023474" />
-      <TigaJalurMasukPTN />
-      <MataPelajaranLPS />
-      <PerbedaanSNBPdanSNBT />
+      <HeroTKA />
+      <StudentChallengeTKA />
+      <ProgramTKA />
+      <KeunggulanLps />
+      <VisiEndMisiLps />
+      <ProgramBelajarLps />
+      <FiturDanLayanan />
       <VideoKarantina />
       <ProfileTutor />
       <UnivPengajarLps />
       <AlumniLpsNew />
       <GaleryBelajarSiswa />
-      {/* <TestimoniWaSlider /> */}
-      <SuccessStory cityProp={displayCity} />
-      <MateriUTBK />
-      <GalleryAlumni />
+      <SuccessStory />
+      <MateriUTBK /> <GalleryAlumni />
       <ListSiswaLPS />
     </>
   );
