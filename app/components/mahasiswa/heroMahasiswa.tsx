@@ -1,15 +1,14 @@
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 import {
   AcademicCapIcon,
-  BeakerIcon,
-  ClockIcon,
-  ChatBubbleLeftRightIcon,
-  BookOpenIcon,
-  CheckBadgeIcon,
   ArrowLongRightIcon,
+  BeakerIcon,
+  BookOpenIcon,
+  ChatBubbleLeftRightIcon,
+  CheckBadgeIcon,
+  ClockIcon,
 } from "@heroicons/react/24/solid";
+import Image from "next/image";
+import Link from "next/link";
 
 interface HeroMahasiswaProps {
   city?: string;
@@ -38,7 +37,7 @@ export default function HeroMahasiswa({
       <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-150 h-150 bg-slate-100 dark:bg-slate-900 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-125 h-125 bg-orange-50 dark:bg-orange-900/10 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
 
-      <div className="container-all mx-auto py-16 lg:py-24 relative z-10 mt-5 md:mt-0">
+      <div className="container-all mx-auto py-16 lg:py-24 relative z-10 mt-5 md:mt-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-6 items-center">
           {/* --- LEFT COLUMN: TEXT CONTENT --- */}
           <div className="flex flex-col space-y-8 order-2 lg:order-1 text-center lg:text-left">
@@ -96,16 +95,14 @@ export default function HeroMahasiswa({
                   city ? "di " + city : ""
                 }`}
                 target="_blank"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-600 rounded-lg shadow-lg hover:bg-orange-700 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-600 rounded-lg shadow-lg hover:bg-orange-700 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30">
                 <ChatBubbleLeftRightIcon className="w-5 h-5 mr-2" />
                 Konsultasi Akademik
               </Link>
 
               <Link
                 href="#mata-kuliah"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 bg-transparent border border-slate-300 dark:border-slate-700 rounded-lg hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 bg-slate-50 dark:bg-slate-900"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 bg-transparent border border-slate-300 dark:border-slate-700 rounded-lg hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 bg-slate-50 dark:bg-slate-900">
                 Lihat Mata Kuliah
                 <ArrowLongRightIcon className="w-5 h-5 ml-2" />
               </Link>
@@ -123,14 +120,13 @@ export default function HeroMahasiswa({
             {/* Image Container */}
             <div className="relative w-full max-w-lg aspect-4/5 md:aspect-square lg:aspect-4/5 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
               <Image
-                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                src="/images/hero/Mahasiswa.webp"
                 alt={`Les Privat Mahasiswa ${
                   city ? "di " + city : ""
                 } - Pendampingan Kuliah`}
                 fill
                 priority
                 className="object-cover hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
 
               {/* Overlay Gradient for Text Readability if needed */}

@@ -1,15 +1,14 @@
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 import {
   AcademicCapIcon,
-  UserGroupIcon,
-  ClockIcon,
-  CheckBadgeIcon,
-  ChatBubbleLeftRightIcon,
   ArrowLongRightIcon,
+  ChatBubbleLeftRightIcon,
+  CheckBadgeIcon,
+  ClockIcon,
   ShieldCheckIcon,
+  UserGroupIcon,
 } from "@heroicons/react/24/solid";
+import Image from "next/image";
+import Link from "next/link";
 
 interface HeroSDSmpSmaProps {
   city?: string;
@@ -32,11 +31,11 @@ export default function HeroSDSmpSma({
   ];
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300 min-h-[90vh] flex items-center font-poppins">
+    <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300 min- font-poppins">
       <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-200 h-200 bg-orange-100 dark:bg-orange-900/10 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-150 h-150 bg-blue-50 dark:bg-slate-900/50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
 
-      <div className="container-all mx-auto py-12 lg:py-20 mt-8 md:mt-5 relative z-10">
+      <div className="container-all mx-auto py-12 lg:py-20 mt-8 md:mt-10 relative ">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12  items-center">
           {/* --- KIRI: KONTEN TEKS --- */}
           <div className="flex flex-col space-y-6 order-2 lg:order-1 text-center lg:text-left">
@@ -78,8 +77,7 @@ export default function HeroSDSmpSma({
               {features.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center space-x-3 bg-white/60 dark:bg-slate-900/60 p-2 rounded-lg backdrop-blur-sm border border-slate-100 dark:border-slate-800/50"
-                >
+                  className="flex items-center space-x-3 bg-white/60 dark:bg-slate-900/60 p-2 rounded-lg backdrop-blur-sm border border-slate-100 dark:border-slate-800/50">
                   <div className="shrink-0">
                     <CheckBadgeIcon className="w-5 h-5 text-orange-500 dark:text-orange-400" />
                   </div>
@@ -97,16 +95,14 @@ export default function HeroSDSmpSma({
                   city ? "di " + city : ""
                 }`}
                 target="_blank"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30">
                 <ChatBubbleLeftRightIcon className="w-5 h-5 mr-2" />
                 Konsultasi Gratis
               </Link>
 
               <Link
                 href="#program-pilihan"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 hover:shadow-md"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 hover:shadow-md">
                 Lihat Program
                 <ArrowLongRightIcon className="w-5 h-5 ml-2" />
               </Link>
@@ -123,16 +119,15 @@ export default function HeroSDSmpSma({
           {/* --- KANAN: VISUAL & IMAGE --- */}
           <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
             {/* Main Image Container */}
-            <div className="relative w-full max-w-lg aspect-4/5 md:aspect-square lg:aspect-4/5 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 bg-slate-200 dark:bg-slate-800">
+            <div className="relative w-full max-w-xl aspect-4/5 md:aspect-square lg:aspect-5/5 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 bg-slate-200 dark:bg-slate-800">
               <Image
-                src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                src="/images/hero/SD_SMP_SMA.webp"
                 alt={`Les Privat SD SMP SMA ${
                   city ? "di " + city : ""
                 } - LPS Education`}
                 fill
                 priority
                 className="object-cover hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
 
               {/* Overlay Gradient halus di bawah gambar agar teks floating terbaca */}

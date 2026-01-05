@@ -22,13 +22,13 @@ export default function HeroPascasarjana({
   ];
 
   return (
-    <section className="relative w-full overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins">
+    <section className="relative w-full overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins ">
       {/* --- BACKGROUND DECORATION --- */}
       {/* Subtle Gradient Blobs - memberikan kesan modern tanpa merusak readability */}
       <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-150 h-150 bg-orange-50 dark:bg-orange-900/10 rounded-full blur-[100px] pointer-events-none opacity-60"></div>
       <div className="absolute bottom-0 left-0 translate-y-24 -translate-x-24 w-150 h-150 bg-slate-100 dark:bg-slate-900/30 rounded-full blur-[80px] pointer-events-none"></div>
 
-      <div className="container-all mx-auto  py-20 lg:py-28 relative z-10">
+      <div className="container-all mx-auto  mt-8 py-20 lg:py-28 relative">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
           {/* --- LEFT COLUMN: TEXT CONTENT --- */}
           <div className="flex flex-col justify-center order-2 lg:order-1">
@@ -73,16 +73,14 @@ export default function HeroPascasarjana({
               <Link
                 href={`https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20tertarik%20konsultasi%20Program%20Pascasarjana`}
                 target="_blank"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-600 hover:bg-orange-700 rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 hover:-translate-y-0.5"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-600 hover:bg-orange-700 rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 hover:-translate-y-0.5">
                 Konsultasi Program
                 <ArrowRightIcon className="w-5 h-5 ml-2" />
               </Link>
 
               <Link
                 href="#kurikulum-pascasarjana"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 transition-colors"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 transition-colors">
                 Lihat Kurikulum
               </Link>
             </div>
@@ -98,25 +96,24 @@ export default function HeroPascasarjana({
             {/* Image Wrapper dengan styling unik (Rounded + Border) */}
             <div className="relative z-10 rounded-4xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 aspect-4/5 lg:aspect-square">
               <Image
-                src="https://images.unsplash.com/photo-1544161515-4ab6ce6db48c?q=80&w=1000&auto=format&fit=crop"
+                src="/images/hero/Pascasarjana.webp"
                 alt="Bimbingan Tesis dan Disertasi Mahasiswa S2 S3"
                 fill
                 priority
                 className="object-cover hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 768px) 100vw, 50vw"
               />
 
               {/* Overlay Gradient untuk kesan "Deep" */}
               <div className="absolute inset-0 bg-linear-to-t from-slate-900/80 via-transparent to-transparent opacity-60"></div>
 
               {/* Floating Card: Research Focus */}
-              <div className="absolute bottom-8 left-8 right-8 p-5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-xl shadow-lg border-l-4 border-orange-500">
+              <div className="absolute bottom-4 left-8 right-8 p-4 w-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-xl shadow-lg border-l-4 border-orange-500">
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-orange-50 dark:bg-orange-900/30 rounded-lg text-orange-600 dark:text-orange-400">
                     <DocumentTextIcon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-md font-bold text-slate-900 dark:text-white">
                       Research & Publication
                     </h3>
                     <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-snug">

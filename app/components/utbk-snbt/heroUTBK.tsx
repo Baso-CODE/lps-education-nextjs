@@ -27,13 +27,13 @@ export default function HeroUTBK({
   ];
 
   return (
-    <section className="relative overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins">
+    <section className="relative overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins ">
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-125 h-125 bg-orange-100 dark:bg-orange-900/20 rounded-full blur-[100px] opacity-60"></div>
         <div className="absolute bottom-[-10%] right-[-10%] w-125 h-125 bg-blue-50 dark:bg-slate-900/50 rounded-full blur-[100px] opacity-60"></div>
       </div>
 
-      <div className="container-all mx-auto  py-16 lg:py-24">
+      <div className="container-all mx-auto mt-8  py-16 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* --- BAGIAN KIRI: KONTEN TEKS --- */}
           <div className="flex flex-col space-y-8 text-center lg:text-left order-2 lg:order-1">
@@ -84,8 +84,7 @@ export default function HeroUTBK({
                   city || "daerah%20saya"
                 }%E2%9C%A8%0Ahttps://lesprivatsnbt.com`}
                 target="_blank"
-                className="group inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-orange-500 rounded-xl shadow-lg hover:bg-orange-600 hover:shadow-orange-500/30 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 dark:bg-orange-500 dark:hover:bg-orange-600"
-              >
+                className="group inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-orange-500 rounded-xl shadow-lg hover:bg-orange-600 hover:shadow-orange-500/30 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 dark:bg-orange-500 dark:hover:bg-orange-600">
                 <ChatBubbleLeftRightIcon className="w-5 h-5 mr-2 animate-pulse" />
                 Konsultasi Gratis Sekarang
               </Link>
@@ -93,8 +92,7 @@ export default function HeroUTBK({
               {/* Secondary Button */}
               <Link
                 href="#program-pilihan"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 transition-all duration-200 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 hover:text-orange-600 hover:border-orange-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 transition-all duration-200 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 hover:text-orange-600 hover:border-orange-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700">
                 Pelajari Program
                 <ArrowRightIcon className="w-4 h-4 ml-2" />
               </Link>
@@ -108,16 +106,15 @@ export default function HeroUTBK({
 
           {/* --- BAGIAN KANAN: VISUAL / GAMBAR --- */}
           <div className="relative order-1 lg:order-2">
-            <div className="relative w-full aspect-4/3 md:aspect-square lg:aspect-4/5 max-w-lg mx-auto lg:ml-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 group">
+            <div className="relative w-full aspect-4/5 md:aspect-square lg:aspect-4/5 max-w-xl mx-auto lg:ml-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 group">
               <Image
-                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                src="/images/hero/UTBK_SNBT.webp"
                 alt={`Siswa belajar Les Privat UTBK ${
                   city ? "di " + city : ""
                 } persiapan masuk PTN`}
                 fill
                 priority
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
 
               {/* Overlay Gradient Halus di bawah gambar */}

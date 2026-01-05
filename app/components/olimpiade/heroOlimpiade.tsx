@@ -1,13 +1,12 @@
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 import {
-  TrophyIcon,
-  BeakerIcon,
   AcademicCapIcon,
   ArrowRightIcon,
+  BeakerIcon,
   CheckBadgeIcon,
+  TrophyIcon,
 } from "@heroicons/react/24/solid";
+import Image from "next/image";
+import Link from "next/link";
 
 interface HeroOSNProps {
   csNumber?: string;
@@ -34,7 +33,7 @@ export default function HeroOSN({
       <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-125 h-125 bg-orange-100 dark:bg-orange-900/20 rounded-full blur-[80px] opacity-60 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-1/4 w-100 h-100 bg-amber-50 dark:bg-amber-900/10 rounded-full blur-[60px] opacity-50 pointer-events-none"></div>
 
-      <div className="container-all mx-auto  py-20 lg:py-28 relative z-10">
+      <div className="container-all mx-auto mt-8 py-20 lg:py-28 relative ">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* --- KOLOM KIRI: KONTEN TEKS --- */}
           <div className="flex flex-col justify-center order-2 lg:order-1">
@@ -75,16 +74,14 @@ export default function HeroOSN({
               <Link
                 href={`https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20tertarik%20Program%20Persiapan%20OSN`}
                 target="_blank"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-600 to-orange-500 rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/50 hover:-translate-y-1"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-600 to-orange-500 rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/50 hover:-translate-y-1">
                 Konsultasi Program OSN
                 <ArrowRightIcon className="w-5 h-5 ml-2" />
               </Link>
 
               <Link
                 href="#kurikulum-osn"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 transition-all"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 transition-all">
                 Lihat Silabus Materi
               </Link>
             </div>
@@ -93,16 +90,15 @@ export default function HeroOSN({
           {/* --- KOLOM KANAN: VISUAL (DIPERBAIKI) --- */}
           <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
             {/* WRAPPER UTAMA (Relative): Menjadi acuan posisi, TAPI TIDAK overflow hidden */}
-            <div className="relative w-full max-w-lg aspect-4/5 md:aspect-square lg:aspect-4/5">
+            <div className="relative w-full max-w-xl aspect-4/5 md:aspect-square lg:aspect-4/5">
               {/* 1. CONTAINER GAMBAR SAJA (Overflow Hidden & Rounded ada di sini) */}
               <div className="absolute inset-0 rounded-4xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 bg-slate-100 dark:bg-slate-900 z-10">
                 <Image
-                  src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                  src="/images/hero/OSN_ISMO_IMO.webp"
                   alt="Bimbingan Persiapan OSN"
                   fill
                   priority
                   className="object-cover hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-slate-900/60 via-transparent to-transparent opacity-60"></div>
               </div>
@@ -135,8 +131,7 @@ export default function HeroOSN({
                       (mapel, i) => (
                         <span
                           key={i}
-                          className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-300"
-                        >
+                          className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-300">
                           {mapel}
                         </span>
                       )
@@ -150,16 +145,14 @@ export default function HeroOSN({
                 <svg
                   className="w-full h-full"
                   fill="currentColor"
-                  viewBox="0 0 100 100"
-                >
+                  viewBox="0 0 100 100">
                   <pattern
                     id="grid-dots"
                     x="0"
                     y="0"
                     width="20"
                     height="20"
-                    patternUnits="userSpaceOnUse"
-                  >
+                    patternUnits="userSpaceOnUse">
                     <circle cx="2" cy="2" r="2" />
                   </pattern>
                   <rect width="100" height="100" fill="url(#grid-dots)" />

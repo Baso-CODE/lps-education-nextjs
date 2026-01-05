@@ -1,16 +1,15 @@
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 import {
   AcademicCapIcon,
-  CheckCircleIcon,
   ArrowRightIcon,
-  ChatBubbleLeftRightIcon,
-  SparklesIcon,
   BookOpenIcon,
-  UserGroupIcon,
+  ChatBubbleLeftRightIcon,
+  CheckCircleIcon,
+  SparklesIcon,
   TrophyIcon,
+  UserGroupIcon,
 } from "@heroicons/react/24/solid";
+import Image from "next/image";
+import Link from "next/link";
 
 interface HeroSIMAKUIProps {
   city?: string;
@@ -36,7 +35,7 @@ export default function HeroSIMAKUI({
       <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-orange-400/20 rounded-full blur-[100px] pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-yellow-500/10 dark:bg-yellow-500/5 rounded-full blur-[100px] pointer-events-none"></div>
 
-      <div className="container-all mx-auto  py-16 lg:py-24 relative z-10">
+      <div className="container-all mx-auto mt-8 py-16 lg:py-24 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* --- BAGIAN KIRI: KONTEN TEKS --- */}
           <div className="flex flex-col space-y-8 order-2 lg:order-1 text-center lg:text-left">
@@ -74,8 +73,7 @@ export default function HeroSIMAKUI({
               {features.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center space-x-3 bg-white dark:bg-slate-900/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm"
-                >
+                  className="flex items-center space-x-3 bg-white dark:bg-slate-900/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
                   <div className="shrink-0 w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
                     <item.icon className="w-5 h-5" />
                   </div>
@@ -93,16 +91,14 @@ export default function HeroSIMAKUI({
                   city ? "di " + city : ""
                 }%E2%9C%A8%0Ahttps://lesprivatsnbt.com`}
                 target="_blank"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-500 rounded-xl shadow-lg shadow-orange-500/25 hover:bg-orange-600 hover:shadow-orange-500/40 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-500 rounded-xl shadow-lg shadow-orange-500/25 hover:bg-orange-600 hover:shadow-orange-500/40 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30">
                 <ChatBubbleLeftRightIcon className="w-5 h-5 mr-2" />
                 Konsultasi Gratis
               </Link>
 
               <Link
                 href="#kurikulum-simak"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 bg-transparent border-2 border-slate-200 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400"
-              >
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 bg-transparent border-2 border-slate-200 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400">
                 Lihat Kurikulum
                 <ArrowRightIcon className="w-4 h-4 ml-2" />
               </Link>
@@ -122,14 +118,13 @@ export default function HeroSIMAKUI({
             {/* Main Image Wrapper */}
             <div className="relative w-full max-w-md lg:max-w-full aspect-4/5 lg:aspect-square rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white dark:border-slate-800">
               <Image
-                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                src="/images/hero/SIMAK_UI.webp"
                 alt={`Siswa belajar persiapan SIMAK UI ${
                   city ? "di " + city : ""
                 }`}
                 fill
                 priority
                 className="object-cover hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
 
               {/* Overlay Gradient */}
