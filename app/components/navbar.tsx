@@ -59,7 +59,7 @@ export default function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   const [, startTransition] = useTransition();
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -108,8 +108,7 @@ export default function Navbar() {
         scrolled
           ? "bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm border-b border-slate-200/50 dark:border-slate-800/50 py-2"
           : "bg-transparent py-4"
-      }`}
-    >
+      }`}>
       <div className="px-[3%] mx-auto  md:px-[10%]">
         <div className="flex items-center justify-between">
           {/* --- LOGO AREA --- */}
@@ -156,8 +155,7 @@ export default function Navbar() {
                           }
                         `}
                         aria-expanded={activeDropdown === item.label}
-                        aria-haspopup="true"
-                      >
+                        aria-haspopup="true">
                         {item.label}
                         <ChevronDownIcon
                           className={`w-4 h-4 transition-transform duration-200 ${
@@ -176,16 +174,14 @@ export default function Navbar() {
                               : "opacity-0 scale-95 invisible"
                           }
                         `}
-                        role="menu"
-                      >
+                        role="menu">
                         <div className="grid grid-cols-1 gap-1">
                           {item.children.map((subItem) => (
                             <Link
                               key={subItem.label}
                               href={subItem.href}
                               className="block px-4 py-3 text-sm text-slate-600 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-700 hover:text-orange-600 dark:hover:text-orange-400 rounded-lg transition-colors font-medium"
-                              role="menuitem"
-                            >
+                              role="menuitem">
                               {subItem.label}
                             </Link>
                           ))}
@@ -196,8 +192,7 @@ export default function Navbar() {
                     // Regular Link
                     <Link
                       href={item.href || "#"}
-                      className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors px-2 py-1"
-                    >
+                      className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors px-2 py-1">
                       {item.label}
                     </Link>
                   )}
@@ -208,14 +203,11 @@ export default function Navbar() {
             {/* Dark Mode Toggle */}
             <button
               // Gunakan resolvedTheme untuk logika switch
-              onClick={() =>
-                setTheme(resolvedTheme === "dark" ? "light" : "dark")
-              }
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
-              aria-label="Toggle Dark Mode"
-            >
+              aria-label="Toggle Dark Mode">
               {theme ? (
-                resolvedTheme === "dark" ? (
+                theme === "dark" ? (
                   <SunIcon className="w-5 h-5" />
                 ) : (
                   <MoonIcon className="w-5 h-5" />
@@ -228,8 +220,7 @@ export default function Navbar() {
             {/* CTA Button */}
             <Link
               href="/register"
-              className="px-5 py-2.5 text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-full transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transform hover:-translate-y-0.5"
-            >
+              className="px-5 py-2.5 text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-full transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transform hover:-translate-y-0.5">
               Daftar Sekarang
             </Link>
           </div>
@@ -238,8 +229,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4 lg:hidden">
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
+              className="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
               {theme ? (
                 theme === "dark" ? (
                   <SunIcon className="w-6 h-6" />
@@ -253,8 +243,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 -mr-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"
               aria-label="Open Menu"
-              aria-expanded={mobileMenuOpen}
-            >
+              aria-expanded={mobileMenuOpen}>
               {mobileMenuOpen ? (
                 <XMarkIcon className="w-7 h-7" />
               ) : (
@@ -269,21 +258,18 @@ export default function Navbar() {
       <div
         className={`lg:hidden absolute top-full left-0 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden transition-all duration-300 ease-in-out ${
           mobileMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
+        }`}>
         <div className="px-4  pb-6 space-y-2">
           {NAV_ITEMS.map((item) => (
             <div
               key={item.label}
-              className="border-b border-slate-100 dark:border-slate-800 last:border-none"
-            >
+              className="border-b border-slate-100 dark:border-slate-800 last:border-none">
               {item.children ? (
                 // Mobile Accordion
                 <div>
                   <button
                     onClick={() => toggleDropdown(item.label)}
-                    className="flex items-center justify-between w-full py-3 text-base font-semibold text-slate-700 dark:text-slate-200"
-                  >
+                    className="flex items-center justify-between w-full py-3 text-base font-semibold text-slate-700 dark:text-slate-200">
                     {item.label}
                     <ChevronDownIcon
                       className={`w-5 h-5 transition-transform ${
@@ -296,14 +282,12 @@ export default function Navbar() {
                       activeDropdown === item.label
                         ? "max-h-96 mb-3"
                         : "max-h-0"
-                    }`}
-                  >
+                    }`}>
                     {item.children.map((subItem) => (
                       <Link
                         key={subItem.label}
                         href={subItem.href}
-                        className="block py-2 text-sm text-slate-500 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400"
-                      >
+                        className="block py-2 text-sm text-slate-500 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400">
                         {subItem.label}
                       </Link>
                     ))}
@@ -313,8 +297,7 @@ export default function Navbar() {
                 // Mobile Link
                 <Link
                   href={item.href || "#"}
-                  className="block py-3 text-base font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-600"
-                >
+                  className="block py-3 text-base font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-600">
                   {item.label}
                 </Link>
               )}
@@ -324,8 +307,7 @@ export default function Navbar() {
           <div className="pt-4">
             <Link
               href="/register"
-              className="block w-full py-3 text-center text-white bg-orange-600 rounded-lg font-bold shadow-md active:scale-95 transition-transform"
-            >
+              className="block w-full py-3 text-center text-white bg-orange-600 rounded-lg font-bold shadow-md active:scale-95 transition-transform">
               Daftar Sekarang
             </Link>
           </div>

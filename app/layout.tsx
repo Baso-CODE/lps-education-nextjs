@@ -1,10 +1,10 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
 import { Playfair_Display, Poppins } from "next/font/google";
 import Footer from "./components/footer";
 import Navbar from "./components/navbar";
 import "./globals.css";
-import { Providers } from "./providers";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -68,13 +68,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="scroll-smooth">
+    <html lang="id" className="scroll-smooth" suppressHydrationWarning>
       <body className={`${poppins.variable} ${playfair.variable} antialiased`}>
-        <Providers>
+        <ThemeProvider attribute="class" enableSystem defaultTheme="system">
           <Navbar />
           {children}
           <Footer />
-        </Providers>
+        </ThemeProvider>
       </body>
       <GoogleAnalytics gaId="G-K27TVRN2R1" />
     </html>
