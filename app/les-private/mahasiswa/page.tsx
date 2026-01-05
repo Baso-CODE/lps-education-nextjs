@@ -161,8 +161,7 @@ export default function MahasiswaPage() {
             name: "Apakah LPS Education melayani bimbingan Skripsi & Tesis?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami menyediakan layanan bimbingan Skripsi & Tesis lengkap, mulai dari penentuan judul, proposal, olah data statistik (SPSS/Eviews/Python), hingga revisi bab.",
+              text: "Ya, kami menyediakan layanan bimbingan Skripsi & Tesis lengkap, mulai dari penentuan judul, proposal, olah data statistik (SPSS/Eviews/Python), hingga revisi bab.",
             },
           },
           {
@@ -170,8 +169,7 @@ export default function MahasiswaPage() {
             name: "Mata kuliah apa saja yang bisa dibimbing?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami melayani hampir semua mata kuliah dari berbagai jurusan: Teknik (Kalkulus, Fisika), Ekonomi (Akuntansi, Manajemen), Kedokteran, hingga Ilmu Komputer (Coding/Programming).",
+              text: "Kami melayani hampir semua mata kuliah dari berbagai jurusan: Teknik (Kalkulus, Fisika), Ekonomi (Akuntansi, Manajemen), Kedokteran, hingga Ilmu Komputer (Coding/Programming).",
             },
           },
           {
@@ -179,8 +177,7 @@ export default function MahasiswaPage() {
             name: "Siapa pengajar untuk program mahasiswa?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tutor kami adalah Dosen, Asisten Dosen, dan Praktisi lulusan S2/S3 dari universitas ternama (UI, ITB, UGM) yang kompeten di bidangnya.",
+              text: "Tutor kami adalah Dosen, Asisten Dosen, dan Praktisi lulusan S2/S3 dari universitas ternama (UI, ITB, UGM) yang kompeten di bidangnya.",
             },
           },
           {
@@ -188,8 +185,7 @@ export default function MahasiswaPage() {
             name: "Apakah bisa les privat online untuk mahasiswa luar kota?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Sangat bisa. Kami menyediakan layanan Les Privat Online Interaktif via Zoom/Google Meet yang efektif menjangkau mahasiswa di seluruh Indonesia dan luar negeri.",
+              text: "Sangat bisa. Kami menyediakan layanan Les Privat Online Interaktif via Zoom/Google Meet yang efektif menjangkau mahasiswa di seluruh Indonesia dan luar negeri.",
             },
           },
         ],
@@ -208,7 +204,7 @@ export default function MahasiswaPage() {
 
       <HeroMahasiswa csNumber="6285887562039" />
       <InfoProgramMahasiswa />
-      <LayananLPSMahasiswa />
+      <LayananLPSMahasiswa csNumber="6285887562039" />
       <PaketBelajarMahasiswa />
 
       <VisiEndMisiLps />

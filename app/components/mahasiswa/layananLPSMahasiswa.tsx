@@ -10,7 +10,10 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
-
+interface LayananMahasiswaProps {
+  city?: string;
+  csNumber?: string;
+}
 // --- DATA MATA KULIAH ---
 const courses = [
   // Sains & Teknik Dasar
@@ -40,9 +43,14 @@ const courses = [
   { name: "Anatomi & Histologi", icon: UserGroupIcon },
 ];
 
-export default function LayananLPSMahasiswa() {
+export default function LayananLPSMahasiswa({
+  city,
+  csNumber = "6285887562039",
+}: LayananMahasiswaProps) {
   return (
-    <section className="relative py-20  bg-white dark:bg-slate-950 transition-colors duration-300 overflow-hidden font-poppins">
+    <section
+      className="relative py-20  bg-white dark:bg-slate-950 transition-colors duration-300 overflow-hidden font-poppins"
+      id="mata-kuliah">
       {/* --- BACKGROUND DECORATION (Subtle Orange Glow) --- */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl pointer-events-none">
         <div className="absolute top-20 right-0 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl"></div>
@@ -78,8 +86,7 @@ export default function LayananLPSMahasiswa() {
           {courses.map((course, index) => (
             <div
               key={index}
-              className="group relative flex items-center p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-lg hover:shadow-orange-500/10 hover:border-orange-400 dark:hover:border-orange-500 transition-all duration-300 cursor-default"
-            >
+              className="group relative flex items-center p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-lg hover:shadow-orange-500/10 hover:border-orange-400 dark:hover:border-orange-500 transition-all duration-300 cursor-default">
               {/* Icon Container */}
               <div className="shrink-0 mr-4">
                 <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-slate-700 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-colors duration-300">
@@ -121,9 +128,10 @@ export default function LayananLPSMahasiswa() {
             </p>
 
             <Link
-              href="/konsultasi"
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:to-orange-500 transform hover:-translate-y-0.5"
-            >
+              href={`https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20mahasiswa%20ingin%20konsultasi%20les%20privat%20${
+                city ? "di " + city : ""
+              }`}
+              className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:to-orange-500 transform hover:-translate-y-0.5">
               Konsultasi Mata Kuliah
             </Link>
           </div>

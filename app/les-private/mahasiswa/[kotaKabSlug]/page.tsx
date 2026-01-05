@@ -227,8 +227,7 @@ export default async function MahasiswaPageKota(props: {
             name: `Mata kuliah apa saja yang bisa dibimbing di ${displayCity}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami melayani hampir semua mata kuliah dasar dan jurusan, seperti: Kalkulus, Fisika Dasar, Kimia, Akuntansi, Statistika, Mekanika Teknik, Algoritma Pemrograman, Kedokteran Dasar, dan lain-lain.",
+              text: "Kami melayani hampir semua mata kuliah dasar dan jurusan, seperti: Kalkulus, Fisika Dasar, Kimia, Akuntansi, Statistika, Mekanika Teknik, Algoritma Pemrograman, Kedokteran Dasar, dan lain-lain.",
             },
           },
           {
@@ -244,8 +243,7 @@ export default async function MahasiswaPageKota(props: {
             name: "Siapa tutor yang akan mengajar?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tutor kami adalah Dosen, Asisten Dosen, Praktisi, dan Alumni S2/S3 dari universitas ternama (UI, ITB, UGM) dengan IPK tinggi dan pengalaman mengajar di tingkat universitas.",
+              text: "Tutor kami adalah Dosen, Asisten Dosen, Praktisi, dan Alumni S2/S3 dari universitas ternama (UI, ITB, UGM) dengan IPK tinggi dan pengalaman mengajar di tingkat universitas.",
             },
           },
           {
@@ -270,8 +268,8 @@ export default async function MahasiswaPageKota(props: {
         strategy="beforeInteractive"
       />
       <HeroMahasiswa city={displayCity} csNumber="6285887562039" />
-      <InfoProgramMahasiswa />
-      <LayananLPSMahasiswa />
+      <InfoProgramMahasiswa city={displayCity} />
+      <LayananLPSMahasiswa city={displayCity} />
       <PaketBelajarMahasiswa />
       <VisiEndMisiLps />
       <ProgramBelajarLps />

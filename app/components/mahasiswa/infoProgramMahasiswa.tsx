@@ -1,11 +1,10 @@
-import React from "react";
-import Link from "next/link";
 import {
   AcademicCapIcon,
   BookOpenIcon,
-  ClockIcon,
   ChartBarIcon,
+  ClockIcon,
 } from "@heroicons/react/24/outline";
+import Link from "next/link";
 
 interface InfoProgramMahasiswaProps {
   city?: string;
@@ -26,26 +25,22 @@ export default function InfoProgramMahasiswa({
   const features = [
     {
       title: "Pendampingan Mata Kuliah",
-      desc:
-        "Bimbingan intensif untuk mata kuliah dasar hingga lanjutan. Pahami materi sulit seperti Kalkulus, Akuntansi, Fisika Dasar, hingga Coding dengan lebih mudah.",
+      desc: "Bimbingan intensif untuk mata kuliah dasar hingga lanjutan. Pahami materi sulit seperti Kalkulus, Akuntansi, Fisika Dasar, hingga Coding dengan lebih mudah.",
       icon: BookOpenIcon,
     },
     {
       title: "Tutor & Praktisi Ahli",
-      desc:
-        "Belajar langsung dari Dosen, Asisten Dosen, dan Alumni UI/PTN Favorit dengan IPK Cumlaude yang berpengalaman mengajar kurikulum universitas.",
+      desc: "Belajar langsung dari Dosen, Asisten Dosen, dan Alumni UI/PTN Favorit dengan IPK Cumlaude yang berpengalaman mengajar kurikulum universitas.",
       icon: AcademicCapIcon,
     },
     {
       title: "Target Akademik Terukur",
-      desc:
-        "Fokus pada peningkatan Indeks Prestasi (IP), persiapan maksimal menghadapi UTS & UAS, serta pendampingan penyusunan Skripsi/Tesis hingga lulus.",
+      desc: "Fokus pada peningkatan Indeks Prestasi (IP), persiapan maksimal menghadapi UTS & UAS, serta pendampingan penyusunan Skripsi/Tesis hingga lulus.",
       icon: ChartBarIcon,
     },
     {
       title: "Jadwal Sangat Fleksibel",
-      desc:
-        "Sistem belajar Privat (1-on-1) yang menyesuaikan kesibukan kuliah Anda. Tersedia mode Guru Datang ke Rumah (Offline) maupun Online Interaktif.",
+      desc: "Sistem belajar Privat (1-on-1) yang menyesuaikan kesibukan kuliah Anda. Tersedia mode Guru Datang ke Rumah (Offline) maupun Online Interaktif.",
       icon: ClockIcon,
     },
   ];
@@ -72,12 +67,11 @@ export default function InfoProgramMahasiswa({
           {features.map((feature, index) => (
             <div
               key={index}
-              className="group bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-            >
+              className="group bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors duration-300">
                 <feature.icon className="w-6 h-6 text-blue-600 dark:text-blue-400 group-hover:text-white transition-colors duration-300" />
               </div>
-              <h3 className="text-lg font-bold text-slate-700 dark:text-white mb-3">
+              <h3 className="text-base font-bold text-slate-700 dark:text-white mb-3">
                 {feature.title}
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -91,14 +85,12 @@ export default function InfoProgramMahasiswa({
         <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/konsultasi"
-            className="w-full sm:w-auto px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-orange-500/30 text-center"
-          >
+            className="w-full sm:w-auto px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-orange-500/30 text-center">
             Konsultasi Gratis
           </Link>
           <Link
             href="/daftar"
-            className="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 text-slate-700 dark:text-white border border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 font-semibold rounded-xl transition-all duration-300 text-center"
-          >
+            className="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 text-slate-700 dark:text-white border border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 font-semibold rounded-xl transition-all duration-300 text-center">
             Daftar Sekarang
           </Link>
         </div>

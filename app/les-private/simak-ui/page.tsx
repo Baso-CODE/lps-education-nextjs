@@ -12,6 +12,7 @@ import VideoKarantina from "@/app/components/home/videoKarantina";
 import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
 import FasilitasSimakUI from "@/app/components/simakui/fasilitasSimakUI";
 import HeroSIMAKUI from "@/app/components/simakui/heroSimakUI";
+import KurikulumSimakUI from "@/app/components/simakui/kurikulumSimakUI";
 import PaketBelajarSimakUI from "@/app/components/simakui/paketBelajarSimakUI";
 import TesDanFaktaSIMAKUI from "@/app/components/simakui/testDanFaktaSimakUI";
 import { baseUrl } from "@/app/utils/config";
@@ -158,12 +159,10 @@ export default function SimakUIPage() {
         mainEntity: [
           {
             "@type": "Question",
-            name:
-              "Apakah LPS Education melayani persiapan SIMAK UI KKI (Kelas Internasional)?",
+            name: "Apakah LPS Education melayani persiapan SIMAK UI KKI (Kelas Internasional)?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami memiliki program khusus untuk SIMAK UI KKI dengan materi SJT, Mathematics for Natural/Social Science, dan persiapan TOEFL/IELTS.",
+              text: "Ya, kami memiliki program khusus untuk SIMAK UI KKI dengan materi SJT, Mathematics for Natural/Social Science, dan persiapan TOEFL/IELTS.",
             },
           },
           {
@@ -171,8 +170,7 @@ export default function SimakUIPage() {
             name: "Apakah ada program untuk SIMAK UI Pascasarjana & Spesialis?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tentu. Kami menyediakan bimbingan untuk TPA (Tes Potensi Akademik) dan Bahasa Inggris yang menjadi materi utama seleksi Pascasarjana (S2/S3) dan Spesialis/Profesi.",
+              text: "Tentu. Kami menyediakan bimbingan untuk TPA (Tes Potensi Akademik) dan Bahasa Inggris yang menjadi materi utama seleksi Pascasarjana (S2/S3) dan Spesialis/Profesi.",
             },
           },
           {
@@ -180,8 +178,7 @@ export default function SimakUIPage() {
             name: "Siapa pengajar program SIMAK UI ini?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Pengajar kami adalah Alumni dan Mahasiswa Berprestasi Universitas Indonesia (UI) yang telah terseleksi ketat dan berpengalaman mengajar materi SIMAK.",
+              text: "Pengajar kami adalah Alumni dan Mahasiswa Berprestasi Universitas Indonesia (UI) yang telah terseleksi ketat dan berpengalaman mengajar materi SIMAK.",
             },
           },
           {
@@ -189,8 +186,7 @@ export default function SimakUIPage() {
             name: "Apakah melayani siswa di luar Jabodetabek?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami melayani seluruh Indonesia melalui sistem Les Privat Online Interaktif 1-on-1 yang efektif, serta layanan Guru ke Rumah untuk area Jabodetabek.",
+              text: "Ya, kami melayani seluruh Indonesia melalui sistem Les Privat Online Interaktif 1-on-1 yang efektif, serta layanan Guru ke Rumah untuk area Jabodetabek.",
             },
           },
         ],
@@ -210,6 +206,7 @@ export default function SimakUIPage() {
       <HeroSIMAKUI csNumber="6281311778441" />
 
       <TesDanFaktaSIMAKUI />
+      <KurikulumSimakUI />
       <FasilitasSimakUI />
       <PaketBelajarSimakUI />
 

@@ -91,7 +91,7 @@ export default function HeroUTBK({
 
               {/* Secondary Button */}
               <Link
-                href="#program-pilihan"
+                href="#pelajaran-utbk"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 transition-all duration-200 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 hover:text-orange-600 hover:border-orange-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700">
                 Pelajari Program
                 <ArrowRightIcon className="w-4 h-4 ml-2" />

@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -50,7 +49,7 @@ export default function PaketBelajarSimakUI() {
             </span>{" "}
             Terbaik
           </h2>
-          <p className="text-md md:text-[0.95rem] text-slate-700 dark:text-slate-400 max-w-6xl mx-auto leading-relaxed">
+          <p className="text-sm md:text-[0.95rem] text-slate-700 dark:text-slate-400 max-w-6xl mx-auto leading-relaxed">
             PAKET didasarkan pada jumlah sesi yang akan diambil oleh siswa.
             Siswa dapat memilih komposisi sesi berdasarkan pada prioritas Ujian
             Masuk PTN yang akan diambil. Apakah fokus pada Simak UI saja, atau
@@ -65,8 +64,7 @@ export default function PaketBelajarSimakUI() {
           {packages.map((pkg, index) => (
             <div
               key={index}
-              className="group flex flex-col items-center p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-            >
+              className="group flex flex-col items-center p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
               {/* Icon Paket */}
               <div className="relative w-24 h-24 mb-6 transition-transform duration-300 group-hover:scale-110">
                 <Image
@@ -97,8 +95,7 @@ export default function PaketBelajarSimakUI() {
                   href={`${WA_BASE_URL}${pkg.waSuffix}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full text-center py-3.5 px-6 rounded-xl text-white font-bold text-sm bg-orange-500 hover:bg-orange-600 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/40 transform transition-all duration-200 active:scale-95 dark:bg-orange-500 dark:hover:bg-orange-600"
-                >
+                  className="block w-full text-center py-3.5 px-6 rounded-xl text-white font-bold text-sm bg-orange-500 hover:bg-orange-600 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/40 transform transition-all duration-200 active:scale-95 dark:bg-orange-500 dark:hover:bg-orange-600">
                   Daftar Sekarang
                 </Link>
                 <p className="mt-3 text-xs text-center text-slate-400 dark:text-slate-500">

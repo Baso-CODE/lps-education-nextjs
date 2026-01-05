@@ -248,8 +248,7 @@ export default async function MahasiswaPageKecamatan(props: {
             name: `Apakah menyediakan bimbingan Skripsi/Tesis?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami memiliki program khusus pendampingan Skripsi/Tesis mulai dari pencarian judul, penyusunan proposal, olah data statistik (SPSS, Eviews, dll), hingga revisi bab pembahasan.",
+              text: "Ya, kami memiliki program khusus pendampingan Skripsi/Tesis mulai dari pencarian judul, penyusunan proposal, olah data statistik (SPSS, Eviews, dll), hingga revisi bab pembahasan.",
             },
           },
           {
@@ -257,8 +256,7 @@ export default async function MahasiswaPageKecamatan(props: {
             name: `Mata kuliah apa saja yang bisa dibimbing?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami melayani hampir semua mata kuliah dasar dan jurusan, seperti: Kalkulus, Fisika Dasar, Kimia, Akuntansi, Statistika, Mekanika Teknik, Algoritma Pemrograman, Kedokteran Dasar, dan lain-lain.",
+              text: "Kami melayani hampir semua mata kuliah dasar dan jurusan, seperti: Kalkulus, Fisika Dasar, Kimia, Akuntansi, Statistika, Mekanika Teknik, Algoritma Pemrograman, Kedokteran Dasar, dan lain-lain.",
             },
           },
           {
@@ -283,8 +281,8 @@ export default async function MahasiswaPageKecamatan(props: {
         strategy="beforeInteractive"
       />
       <HeroMahasiswa city={displayLocation} csNumber="6285887562039" />
-      <InfoProgramMahasiswa />
-      <LayananLPSMahasiswa />
+      <InfoProgramMahasiswa city={displayLocation} />
+      <LayananLPSMahasiswa city={displayLocation} />
       <PaketBelajarMahasiswa />
       <VisiEndMisiLps />
       <ProgramBelajarLps />

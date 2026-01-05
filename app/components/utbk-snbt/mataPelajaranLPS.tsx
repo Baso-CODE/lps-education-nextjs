@@ -1,12 +1,12 @@
-import React from "react";
 import {
-  SparklesIcon,
   AcademicCapIcon,
-  LanguageIcon,
   BeakerIcon,
-  CpuChipIcon,
   ClipboardDocumentCheckIcon,
+  CpuChipIcon,
+  LanguageIcon,
+  SparklesIcon,
 } from "@heroicons/react/24/outline";
+import React from "react";
 
 interface CategoryGroup {
   name: string;
@@ -93,7 +93,9 @@ const subjectCategories: CategoryGroup[] = [
 
 export default function MataPelajaranLPS() {
   return (
-    <section className="relative py-24 overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300 font-poppins">
+    <section
+      className="relative py-24 overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300 font-poppins"
+      id="pelajaran-utbk">
       {/* --- 0. FUTURISTIC BACKGROUND DECORATION --- */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         {/* Subtle Grid Pattern */}
@@ -139,8 +141,7 @@ export default function MataPelajaranLPS() {
                   {category.items.map((subject, subIdx) => (
                     <div
                       key={subIdx}
-                      className="group relative px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 hover:border-orange-400 dark:hover:border-orange-500 hover:shadow-[0_0_15px_rgba(249,115,22,0.15)] transition-all duration-300 cursor-default"
-                    >
+                      className="group relative px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 hover:border-orange-400 dark:hover:border-orange-500 hover:shadow-[0_0_15px_rgba(249,115,22,0.15)] transition-all duration-300 cursor-default">
                       <span className="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
                         {subject}
                       </span>

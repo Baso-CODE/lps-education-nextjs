@@ -1,15 +1,15 @@
-import React from "react";
 import {
-  ChatBubbleBottomCenterTextIcon,
-  CalculatorIcon,
-  LightBulbIcon,
-  PuzzlePieceIcon,
   BookOpenIcon,
+  CalculatorIcon,
   ChartBarIcon,
-  InformationCircleIcon,
+  ChatBubbleBottomCenterTextIcon,
   CheckCircleIcon,
   ExclamationTriangleIcon,
+  InformationCircleIcon,
+  LightBulbIcon,
+  PuzzlePieceIcon,
 } from "@heroicons/react/24/outline";
+import React from "react";
 
 // --- DATA TYPES ---
 interface TestItem {
@@ -26,66 +26,54 @@ interface FactItem {
 const testTypes: TestItem[] = [
   {
     title: "Kemampuan Verbal",
-    desc:
-      "Mengukur kemampuan bahasa, sinonim, antonim, analogi, dan pemahaman wacana kompleks.",
+    desc: "Mengukur kemampuan bahasa, sinonim, antonim, analogi, dan pemahaman wacana kompleks.",
     icon: ChatBubbleBottomCenterTextIcon,
   },
   {
     title: "Kemampuan Numerik",
-    desc:
-      "Menguji logika berhitung, deret angka, aritmatika, dan pemecahan masalah kuantitatif.",
+    desc: "Menguji logika berhitung, deret angka, aritmatika, dan pemecahan masalah kuantitatif.",
     icon: CalculatorIcon,
   },
   {
     title: "Kemampuan Logika",
-    desc:
-      "Menilai kemampuan penalaran logis, silogisme, dan analisis argumen secara kritis.",
+    desc: "Menilai kemampuan penalaran logis, silogisme, dan analisis argumen secara kritis.",
     icon: LightBulbIcon,
   },
   {
     title: "Kemampuan Spasial",
-    desc:
-      "Mengukur daya imajinasi ruang, rotasi bentuk, dan pola gambar abstrak.",
+    desc: "Mengukur daya imajinasi ruang, rotasi bentuk, dan pola gambar abstrak.",
     icon: PuzzlePieceIcon,
   },
   {
     title: "Matematika Dasar & IPA",
-    desc:
-      "Soal matematika level lanjut serta mata pelajaran sains (Fisika, Kimia, Biologi) untuk Saintek.",
+    desc: "Soal matematika level lanjut serta mata pelajaran sains (Fisika, Kimia, Biologi) untuk Saintek.",
     icon: ChartBarIcon,
   },
   {
     title: "Literasi & Ekonomi/Sosial",
-    desc:
-      "Pemahaman bacaan mendalam serta mata pelajaran Soshum (Sejarah, Geografi, Ekonomi, Sosiologi).",
+    desc: "Pemahaman bacaan mendalam serta mata pelajaran Soshum (Sejarah, Geografi, Ekonomi, Sosiologi).",
     icon: BookOpenIcon,
   },
 ];
 
 const facts: FactItem[] = [
   {
-    text:
-      "SIMAK UI adalah jalur mandiri resmi Universitas Indonesia untuk jenjang Vokasi hingga S1.",
+    text: "SIMAK UI adalah jalur mandiri resmi Universitas Indonesia untuk jenjang Vokasi hingga S1.",
   },
   {
-    text:
-      "Materi ujian berbeda & lebih kompleks dibanding UTBK SNBT (terdapat mata pelajaran spesifik).",
+    text: "Materi ujian berbeda & lebih kompleks dibanding UTBK SNBT (terdapat mata pelajaran spesifik).",
   },
   {
-    text:
-      "Tingkat persaingan sangat tinggi dengan kuota penerimaan yang terbatas (sekitar 50%).",
+    text: "Tingkat persaingan sangat tinggi dengan kuota penerimaan yang terbatas (sekitar 50%).",
   },
   {
-    text:
-      "Sistem penilaian seringkali menggunakan sistem 'Minus' (Benar +4, Salah -1) — *Cek aturan terbaru tahun berjalan.",
+    text: "Sistem penilaian seringkali menggunakan sistem 'Minus' (Benar +4, Salah -1) — *Cek aturan terbaru tahun berjalan.",
   },
   {
-    text:
-      "Skor SIMAK UI bersifat kompetitif dan menjadi penentu utama kelulusan (bukan nilai rapor).",
+    text: "Skor SIMAK UI bersifat kompetitif dan menjadi penentu utama kelulusan (bukan nilai rapor).",
   },
   {
-    text:
-      "Membutuhkan strategi 'memilih soal' yang tepat, bukan sekadar mengerjakan semua soal.",
+    text: "Membutuhkan strategi 'memilih soal' yang tepat, bukan sekadar mengerjakan semua soal.",
   },
 ];
 
@@ -120,8 +108,7 @@ export default function TesDanFaktaSIMAKUI() {
             {testTypes.map((item, index) => (
               <div
                 key={index}
-                className="group p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-orange-300 dark:hover:border-orange-500/50 hover:shadow-md transition-all duration-300"
-              >
+                className="group p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-orange-300 dark:hover:border-orange-500/50 hover:shadow-md transition-all duration-300">
                 <div className="w-12 h-12 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 flex items-center justify-center text-orange-500 mb-4 group-hover:scale-110 transition-transform duration-300">
                   <item.icon className="w-6 h-6" />
                 </div>
@@ -138,7 +125,7 @@ export default function TesDanFaktaSIMAKUI() {
 
         {/* --- 3. INFO BOX: FAKTA PENTING (BAGIAN B) --- */}
         <div className="relative rounded-3xl overflow-hidden bg-slate-50 dark:bg-slate-900 border-l-4 border-orange-500 shadow-sm">
-          <div className="p-8 md:p-10 lg:p-12">
+          <div className="p-6 md:p-8 lg:p-12">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8">
               <div className="mb-4 md:mb-0">
                 <div className="flex items-center space-x-2 text-orange-600 dark:text-orange-400 font-bold uppercase tracking-wider text-xs mb-2">
@@ -158,11 +145,11 @@ export default function TesDanFaktaSIMAKUI() {
             </div>
 
             {/* List Fakta Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-6">
               {facts.map((fact, idx) => (
                 <div key={idx} className="flex items-start">
                   <CheckCircleIcon className="w-6 h-6 text-green-500 shrink-0 mr-3 mt-0.5" />
-                  <p className="text-md md:text-[0.95rem] text-slate-700 dark:text-slate-300 leading-relaxed ">
+                  <p className="text-sm md:text-[0.95rem] text-slate-700 dark:text-slate-300 leading-relaxed ">
                     {fact.text}
                   </p>
                 </div>
