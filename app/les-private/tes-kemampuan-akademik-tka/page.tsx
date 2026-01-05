@@ -12,6 +12,7 @@ import UnivPengajarLps from "@/app/components/home/univPengajar";
 import VideoKarantina from "@/app/components/home/videoKarantina";
 import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
 import HeroTKA from "@/app/components/tka/heroTKA";
+import KurikulumTKA from "@/app/components/tka/kurikulumTKA";
 import ProgramTKA from "@/app/components/tka/programTKA";
 import StudentChallengeTKA from "@/app/components/tka/tantanganSiswaTKA";
 import { baseUrl } from "@/app/utils/config";
@@ -204,6 +205,7 @@ export default function TKAPage() {
       />
       <HeroTKA />
       <StudentChallengeTKA />
+      <KurikulumTKA />
       <ProgramTKA />
 
       <KeunggulanLps />

@@ -13,6 +13,7 @@ import VideoKarantina from "@/app/components/home/videoKarantina";
 import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
 import FasilitasPascaSarjana from "@/app/components/pascasarjana/fasilitasPascasarjana";
 import HeroPascasarjana from "@/app/components/pascasarjana/heroPascasarjana";
+import KurikulumPascasarjana from "@/app/components/pascasarjana/kurikulumPascasarjana";
 import PaketBelajarPascasarjana from "@/app/components/pascasarjana/paketBelajarPascasarjana";
 import ProgramIntensifPascasarjana from "@/app/components/pascasarjana/programIntensifPascasarjana";
 import { baseUrl } from "@/app/utils/config";
@@ -283,6 +284,7 @@ export default async function PascasarjanaPageKecamatan(props: {
       <HeroPascasarjana csNumber="6285887562039" />
       <FasilitasPascaSarjana />
       <ProgramIntensifPascasarjana />
+      <KurikulumPascasarjana />
       <PaketBelajarPascasarjana />
 
       <KeunggulanLps />

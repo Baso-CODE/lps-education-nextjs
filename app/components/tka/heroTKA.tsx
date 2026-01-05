@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export default function HeroTKA() {
   return (
-    <section className="relative w-full min- bg-slate-50 dark:bg-slate-950 transition-colors duration-300 overflow-hidden font-poppins">
+    <section className="relative w-full  bg-slate-50 dark:bg-slate-950 transition-colors duration-300 overflow-hidden font-poppins">
       {/* --- BACKGROUND EFFECTS --- */}
       {/* 1. Base Gradient */}
       <div className="absolute inset-0 bg-linear-to-br from-orange-50 via-white to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 opacity-100 transition-colors duration-300" />
@@ -20,7 +20,7 @@ export default function HeroTKA() {
       <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-orange-400/20 dark:bg-orange-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-blue-400/10 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container-all mx-auto  py-20 lg:py-24 w-full relative z-10">
+      <div className="container-all mx-auto  py-20 lg:py-24 mt-8 w-full relative ">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* --- KONTEN KIRI (Primary Content) --- */}
           <div className="flex flex-col justify-center space-y-8 text-center lg:text-left">
@@ -84,7 +84,7 @@ export default function HeroTKA() {
               </Link>
 
               <Link
-                href="/kurikulum"
+                href="#kurikulum-tka"
                 className="inline-flex justify-center items-center px-5 py-3 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50/50 dark:hover:bg-slate-700 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-200 dark:focus:ring-offset-slate-900">
                 Lihat Kurikulum
               </Link>

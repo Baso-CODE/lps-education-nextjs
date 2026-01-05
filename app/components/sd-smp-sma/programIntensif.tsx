@@ -1,11 +1,10 @@
-import React from "react";
-import Image from "next/image";
 import {
   AcademicCapIcon,
-  UserGroupIcon,
   ClockIcon,
   SparklesIcon,
+  UserGroupIcon,
 } from "@heroicons/react/24/outline";
+import Image from "next/image";
 
 export default function ProgramIntensifSDSMPSMA() {
   return (
@@ -18,10 +17,9 @@ export default function ProgramIntensifSDSMPSMA() {
           <div className="relative order-2 lg:order-1">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 aspect-4/5 lg:aspect-square">
               <Image
-                src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                src="/images/hero/Program_Intensif_SD_SMP_SMA.webp"
                 alt="Siswa belajar les privat SD SMP SMA"
                 fill
-                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-linear-to-t from-slate-900/60 to-transparent"></div>
@@ -43,16 +41,14 @@ export default function ProgramIntensifSDSMPSMA() {
               <svg
                 className="w-full h-full"
                 fill="currentColor"
-                viewBox="0 0 100 100"
-              >
+                viewBox="0 0 100 100">
                 <pattern
                   id="dots"
                   x="0"
                   y="0"
                   width="20"
                   height="20"
-                  patternUnits="userSpaceOnUse"
-                >
+                  patternUnits="userSpaceOnUse">
                   <circle cx="2" cy="2" r="2" />
                 </pattern>
                 <rect width="100" height="100" fill="url(#dots)" />

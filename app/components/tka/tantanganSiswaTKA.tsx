@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 
 export default function StudentChallengeTKA() {
@@ -67,7 +66,7 @@ export default function StudentChallengeTKA() {
             </h2>
 
             {/* Intro Paragraph (Empathy) */}
-            <p className="text-sm md:text-md lg:text-base  text-slate-600 dark:text-slate-400 leading-relaxed mb-10 border-l-4 border-orange-200 dark:border-orange-900 pl-4">
+            <p className="text-sm md:text-md lg:text-base  text-slate-600 dark:text-slate-400 leading-relaxed mb-10 border-l-4 border-orange-200 dark:border-orange-900 ">
               Banyak siswa merasa TKA jauh lebih menantang dibandingkan ujian
               sekolah biasa. Perubahan pola soal dan standar penilaian membuat
               sebagian besar siswa merasa belum siap secara strategi maupun
