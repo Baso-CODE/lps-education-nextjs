@@ -64,7 +64,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel & Les Privat UTBK SNBT ${nameKotaKab} - Lolos PTN Favorit`;
   const ogDescription = `Solusi lulus UTBK SNBT 2025 di ${nameKotaKab}. Materi terupdate TPS & Literasi. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-UTBK-SNBT-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-UTBK-SNBT-mobile.webp`;
 
   return {
     title,
@@ -224,8 +224,7 @@ export default async function UtbkPageKota(props: {
             name: `Apa saja materi yang diajarkan di Les Privat UTBK ${displayCity}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Materi fokus pada 7 Subtes UTBK SNBT terbaru: Penalaran Umum, Pengetahuan Kuantitatif, PPU, PBM, Literasi Bahasa Indonesia, Literasi Bahasa Inggris, dan Penalaran Matematika.",
+              text: "Materi fokus pada 7 Subtes UTBK SNBT terbaru: Penalaran Umum, Pengetahuan Kuantitatif, PPU, PBM, Literasi Bahasa Indonesia, Literasi Bahasa Inggris, dan Penalaran Matematika.",
             },
           },
           {
@@ -233,18 +232,15 @@ export default async function UtbkPageKota(props: {
             name: `Siapa pengajar program UTBK di LPS Education?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tim pengajar kami adalah Alumni dan Mahasiswa Berprestasi dari PTN Terbaik (UI, ITB, UGM, ITS, Unpad) yang berpengalaman mengajar materi UTBK.",
+              text: "Tim pengajar kami adalah Alumni dan Mahasiswa Berprestasi dari PTN Terbaik (UI, ITB, UGM, ITS, Unpad) yang berpengalaman mengajar materi UTBK.",
             },
           },
           {
             "@type": "Question",
-            name:
-              "Apakah program ini mencakup persiapan Ujian Mandiri (Simak UI/UTUL)?",
+            name: "Apakah program ini mencakup persiapan Ujian Mandiri (Simak UI/UTUL)?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, selain fokus SNBT, kami juga memberikan materi pendalaman untuk Ujian Mandiri PTN Favorit seperti Simak UI, UTUL UGM, dan SMUP Unpad.",
+              text: "Ya, selain fokus SNBT, kami juga memberikan materi pendalaman untuk Ujian Mandiri PTN Favorit seperti Simak UI, UTUL UGM, dan SMUP Unpad.",
             },
           },
           {

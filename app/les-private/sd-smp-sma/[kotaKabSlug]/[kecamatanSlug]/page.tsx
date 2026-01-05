@@ -15,6 +15,7 @@ import FasilitasSDSMPSMA from "@/app/components/sd-smp-sma/fasilitasSDSMPSMA";
 import HeroSDSmpSma from "@/app/components/sd-smp-sma/heroSDSMPSMA";
 import PaketBelajarSDSMPSMA from "@/app/components/sd-smp-sma/paketBelajarSDSMPSMA";
 import ProgramIntensifSDSMPSMA from "@/app/components/sd-smp-sma/programIntensif";
+import ProgramPilihan from "@/app/components/sd-smp-sma/programPilihan";
 import { baseUrl } from "@/app/utils/config";
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
 import { Metadata } from "next";
@@ -74,7 +75,7 @@ export async function generateMetadata({
 
   const ogTitle = `Les Privat SD SMP SMA ${nameKecamatan}, ${nameKotaKab} - Guru Profesional`;
   const ogDescription = `Solusi tingkatkan nilai rapor anak di ${nameKecamatan}. Guru sabar & berpengalaman. Jadwal fleksibel sesuai kebutuhan siswa.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-SD-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-SD-mobile.webp`;
 
   return {
     title,
@@ -252,8 +253,7 @@ export default async function SDSMPSMAPageKecamatan(props: {
             name: `Mata pelajaran apa saja yang diajarkan?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami melayani semua mata pelajaran sekolah (Matematika, IPA, IPS, Bahasa Inggris, Bahasa Indonesia) untuk kurikulum Nasional (K13/Merdeka) maupun Internasional (Cambridge/IB).",
+              text: "Kami melayani semua mata pelajaran sekolah (Matematika, IPA, IPS, Bahasa Inggris, Bahasa Indonesia) untuk kurikulum Nasional (K13/Merdeka) maupun Internasional (Cambridge/IB).",
             },
           },
           {
@@ -261,8 +261,7 @@ export default async function SDSMPSMAPageKecamatan(props: {
             name: "Siapa pengajar yang akan datang?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Pengajar kami adalah mahasiswa dan alumni dari universitas terkemuka (UI, ITB, UGM, UNJ) yang berdomisili atau siap mengajar di area ${formattedKecamatan}.",
+              text: "Pengajar kami adalah mahasiswa dan alumni dari universitas terkemuka (UI, ITB, UGM, UNJ) yang berdomisili atau siap mengajar di area ${formattedKecamatan}.",
             },
           },
           {
@@ -289,6 +288,7 @@ export default async function SDSMPSMAPageKecamatan(props: {
 
       <HeroSDSmpSma city={displayLocation} csNumber="6285887562039" />
       <FasilitasSDSMPSMA />
+      <ProgramPilihan />
       <ProgramIntensifSDSMPSMA />
       <PaketBelajarSDSMPSMA />
 

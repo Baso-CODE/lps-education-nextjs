@@ -66,7 +66,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel & Les Privat SIMAK UI ${nameKotaKab} - Jaminan Kualitas`;
   const ogDescription = `Solusi lulus SIMAK UI 2025 di ${nameKotaKab}. Program S1, KKI, S2 & Spesialis. Tutor Anak UI asli siap membimbing Anda.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.webp`;
 
   return {
     title,
@@ -226,8 +226,7 @@ export default async function SimakUiPageKota(props: {
             name: `Program SIMAK UI apa saja yang tersedia di ${displayCity}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "LPS Education menyediakan program lengkap untuk SIMAK UI S1 (Reguler & Paralel), SIMAK UI KKI (Kelas Internasional), SIMAK UI Pascasarjana (S2/S3), Profesi, dan Spesialis (PPDS).",
+              text: "LPS Education menyediakan program lengkap untuk SIMAK UI S1 (Reguler & Paralel), SIMAK UI KKI (Kelas Internasional), SIMAK UI Pascasarjana (S2/S3), Profesi, dan Spesialis (PPDS).",
             },
           },
           {
@@ -235,8 +234,7 @@ export default async function SimakUiPageKota(props: {
             name: `Apa materi yang dipelajari untuk persiapan SIMAK UI?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Materi disesuaikan dengan jalur. Untuk S1: Kemampuan Dasar (Matdas, B.Indo, B.Inggris), Kemampuan IPA/IPS, dan Pengukuran Kemampuan Akademik. Untuk KKI: SJT, Math for Natural/Social Science, dan TOEFL preparation.",
+              text: "Materi disesuaikan dengan jalur. Untuk S1: Kemampuan Dasar (Matdas, B.Indo, B.Inggris), Kemampuan IPA/IPS, dan Pengukuran Kemampuan Akademik. Untuk KKI: SJT, Math for Natural/Social Science, dan TOEFL preparation.",
             },
           },
           {
@@ -244,8 +242,7 @@ export default async function SimakUiPageKota(props: {
             name: "Siapa pengajar program SIMAK UI ini?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tim pengajar kami mayoritas adalah Alumni Universitas Indonesia (UI) dan Mahasiswa Berprestasi UI yang sangat memahami pola soal dan strategi lolos seleksi masuk UI.",
+              text: "Tim pengajar kami mayoritas adalah Alumni Universitas Indonesia (UI) dan Mahasiswa Berprestasi UI yang sangat memahami pola soal dan strategi lolos seleksi masuk UI.",
             },
           },
           {

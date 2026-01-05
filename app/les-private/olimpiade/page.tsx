@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/images/program/program-LPS-OLIMPIADE-mobile.png`, // Pastikan image relevan
+        url: `${baseUrl}/images/program/program-LPS-OLIMPIADE-mobile.webp`, // Pastikan image relevan
         width: 1200,
         height: 630,
         alt: "Program Les Privat Olimpiade LPS Education",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     title: "Les Privat Olimpiade OSN, IMO, JISMO Terbaik",
     description:
       "Raih medali emas kompetisi sains nasional & internasional. Kurikulum khusus olimpiade.",
-    images: [`${baseUrl}/images/program/program-LPS-OLIMPIADE-mobile.png`],
+    images: [`${baseUrl}/images/program/program-LPS-OLIMPIADE-mobile.webp`],
     site: "@LPS_Education",
   },
 };
@@ -162,8 +162,7 @@ export default function OlimpiadePage() {
             name: "Kompetisi apa saja yang dibimbing oleh LPS Education?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami membimbing persiapan untuk OSN (Nasional), serta kompetisi internasional seperti IMO, ISMO, JISMO, SASMO, AMO, dan kompetisi sains bergengsi lainnya.",
+              text: "Kami membimbing persiapan untuk OSN (Nasional), serta kompetisi internasional seperti IMO, ISMO, JISMO, SASMO, AMO, dan kompetisi sains bergengsi lainnya.",
             },
           },
           {
@@ -171,8 +170,7 @@ export default function OlimpiadePage() {
             name: "Siapa yang menjadi mentor/pengajar?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Siswa akan dibimbing langsung oleh Mentor yang merupakan Alumni Medalis OSN/Internasional serta Mahasiswa/Alumni berprestasi dari UI, ITB, dan UGM.",
+              text: "Siswa akan dibimbing langsung oleh Mentor yang merupakan Alumni Medalis OSN/Internasional serta Mahasiswa/Alumni berprestasi dari UI, ITB, dan UGM.",
             },
           },
           {
@@ -180,8 +178,7 @@ export default function OlimpiadePage() {
             name: "Apakah melayani siswa di luar Jabodetabek?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami melayani seluruh Indonesia melalui sistem Les Privat Online Interaktif yang efektif, serta layanan Guru ke Rumah (Home Visit) untuk area Jabodetabek.",
+              text: "Ya, kami melayani seluruh Indonesia melalui sistem Les Privat Online Interaktif yang efektif, serta layanan Guru ke Rumah (Home Visit) untuk area Jabodetabek.",
             },
           },
           {
@@ -189,8 +186,7 @@ export default function OlimpiadePage() {
             name: "Apakah ada tes awal untuk siswa?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami melakukan asesmen awal (mapping) untuk mengetahui potensi dan level kemampuan siswa agar materi yang diberikan tepat sasaran.",
+              text: "Ya, kami melakukan asesmen awal (mapping) untuk mengetahui potensi dan level kemampuan siswa agar materi yang diberikan tepat sasaran.",
             },
           },
         ],

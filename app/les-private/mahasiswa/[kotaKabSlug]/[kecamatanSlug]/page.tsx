@@ -72,7 +72,7 @@ export async function generateMetadata({
 
   const ogTitle = `Les Privat Mahasiswa ${nameKecamatan}, ${nameKotaKab} - Solusi IPK & Skripsi`;
   const ogDescription = `Butuh bantuan mata kuliah sulit atau skripsi macet di ${nameKecamatan}? LPS Education siap membantu dengan tutor ahli S2/S3.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-MAHASISWA-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-MAHASISWA-mobile.webp`;
 
   return {
     title,

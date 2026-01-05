@@ -15,6 +15,7 @@ import FasilitasSDSMPSMA from "@/app/components/sd-smp-sma/fasilitasSDSMPSMA";
 import HeroSDSmpSma from "@/app/components/sd-smp-sma/heroSDSMPSMA";
 import PaketBelajarSDSMPSMA from "@/app/components/sd-smp-sma/paketBelajarSDSMPSMA";
 import ProgramIntensifSDSMPSMA from "@/app/components/sd-smp-sma/programIntensif";
+import ProgramPilihan from "@/app/components/sd-smp-sma/programPilihan";
 import { baseUrl } from "@/app/utils/config";
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
 import { Metadata } from "next";
@@ -71,7 +72,7 @@ export async function generateMetadata({
 
   const ogTitle = `Les Privat SD SMP SMA ${nameKotaKab} - Guru Profesional ke Rumah`;
   const ogDescription = `Solusi tingkatkan nilai rapor anak di ${nameKotaKab}. Guru sabar & berpengalaman. Jadwal fleksibel sesuai kebutuhan siswa.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-SD-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-SD-mobile.webp`;
 
   return {
     title,
@@ -241,8 +242,7 @@ export default async function SDSMPSMAPageKota(props: {
             name: `Mata pelajaran apa saja yang diajarkan?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami melayani semua mata pelajaran sekolah (Matematika, IPA, IPS, Bahasa Inggris, Bahasa Indonesia) untuk kurikulum Nasional (K13/Merdeka) maupun Internasional (Cambridge/IB).",
+              text: "Kami melayani semua mata pelajaran sekolah (Matematika, IPA, IPS, Bahasa Inggris, Bahasa Indonesia) untuk kurikulum Nasional (K13/Merdeka) maupun Internasional (Cambridge/IB).",
             },
           },
           {
@@ -250,8 +250,7 @@ export default async function SDSMPSMAPageKota(props: {
             name: "Siapa profil pengajarnya?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Pengajar kami adalah Alumni dan Mahasiswa dari universitas terkemuka (UI, ITB, UGM, UNJ, dll) yang telah melalui seleksi ketat, sabar, dan berpengalaman menangani siswa sekolah.",
+              text: "Pengajar kami adalah Alumni dan Mahasiswa dari universitas terkemuka (UI, ITB, UGM, UNJ, dll) yang telah melalui seleksi ketat, sabar, dan berpengalaman menangani siswa sekolah.",
             },
           },
           {
@@ -278,6 +277,7 @@ export default async function SDSMPSMAPageKota(props: {
 
       <HeroSDSmpSma city={displayCity} csNumber="6285887562039" />
       <FasilitasSDSMPSMA />
+      <ProgramPilihan />
       <ProgramIntensifSDSMPSMA />
       <PaketBelajarSDSMPSMA />
 

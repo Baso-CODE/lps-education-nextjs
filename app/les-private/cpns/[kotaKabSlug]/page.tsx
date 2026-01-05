@@ -58,7 +58,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel & Les Privat CPNS ${nameKotaKab} - Lulus SKD & SKB CAT`;
   const ogDescription = `Solusi lulus tes CPNS & Kedinasan di ${nameKotaKab}. Materi terupdate TWK, TIU, TKP. Tutor Praktisi ASN/PNS siap membimbing dari nol hingga lolos.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-CPNS-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-CPNS-mobile.webp`;
 
   return {
     title,
@@ -213,8 +213,7 @@ export default async function CpnsPageKota(props: {
             name: `Apa saja materi yang diajarkan di Les Privat CPNS ${displayCity}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Materi fokus pada Seleksi Kompetensi Dasar (SKD) yang meliputi Tes Wawasan Kebangsaan (TWK), Tes Intelegensi Umum (TIU), dan Tes Karakteristik Pribadi (TKP). Serta persiapan Seleksi Kompetensi Bidang (SKB) sesuai formasi.",
+              text: "Materi fokus pada Seleksi Kompetensi Dasar (SKD) yang meliputi Tes Wawasan Kebangsaan (TWK), Tes Intelegensi Umum (TIU), dan Tes Karakteristik Pribadi (TKP). Serta persiapan Seleksi Kompetensi Bidang (SKB) sesuai formasi.",
             },
           },
           {
@@ -230,8 +229,7 @@ export default async function CpnsPageKota(props: {
             name: "Apakah program ini cocok untuk persiapan Sekolah Kedinasan?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Sangat cocok. Materi SKD CPNS adalah materi yang sama yang diujikan untuk masuk Sekolah Kedinasan seperti PKN STAN, IPDN, STIS, STIN, dan Poltekim/Poltekip.",
+              text: "Sangat cocok. Materi SKD CPNS adalah materi yang sama yang diujikan untuk masuk Sekolah Kedinasan seperti PKN STAN, IPDN, STIS, STIN, dan Poltekim/Poltekip.",
             },
           },
           {
@@ -239,8 +237,7 @@ export default async function CpnsPageKota(props: {
             name: "Siapa pengajar program CPNS ini?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Pengajar kami adalah praktisi Akademik, ASN/PNS yang telah lolos seleksi, serta alumni Sekolah Kedinasan yang memahami pola soal dan strategi pengerjaan cepat.",
+              text: "Pengajar kami adalah praktisi Akademik, ASN/PNS yang telah lolos seleksi, serta alumni Sekolah Kedinasan yang memahami pola soal dan strategi pengerjaan cepat.",
             },
           },
           {

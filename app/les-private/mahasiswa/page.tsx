@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/images/program/program-LPS-MAHASISWA-mobile.png`, // Pastikan image relevan ada
+        url: `${baseUrl}/images/program/program-LPS-MAHASISWA-mobile.webp`, // Pastikan image relevan ada
         width: 1200,
         height: 630,
         alt: "Program Les Privat Mahasiswa LPS Education",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     title: "Les Privat Mahasiswa & Bimbingan Skripsi Terbaik",
     description:
       "Solusi akademik mahasiswa S1/S2. Bimbingan mata kuliah, Skripsi, Tesis, dan Olah Data.",
-    images: [`${baseUrl}/images/program/program-LPS-MAHASISWA-mobile.png`],
+    images: [`${baseUrl}/images/program/program-LPS-MAHASISWA-mobile.webp`],
     site: "@LPS_Education",
   },
 };

@@ -73,7 +73,7 @@ export async function generateMetadata({
   const ogTitle = `Les Privat TKA (Tes Kemampuan Akademik) ${nameKotaKab} - LPS Education`;
   const ogDescription = `Solusi sukses hadapi Tes Kemampuan Akademik (TKA) di ${nameKotaKab}. Materi lengkap (Saintek/Soshum/Bahasa). Tutor berpengalaman siap ke rumah.`;
   // Pastikan image sesuai (jika belum ada khusus TKA, gunakan default program sekolah)
-  const ogImage = `${baseUrl}/images/program/program-LPS-TKA-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-TKA-mobile.webp`;
 
   return {
     title,

@@ -72,7 +72,7 @@ export async function generateMetadata({
   const ogTitle = `Bimbel Olimpiade OSN & Internasional ${nameKotaKab} - LPS Education`;
   const ogDescription = `Raih medali emas OSN, IMO, ISMO, JISMO bersama mentor berpengalaman di ${nameKotaKab}. Kurikulum khusus kompetisi sains & matematika.`;
 
-  const ogImage = `${baseUrl}/images/program/program-LPS-OLIMPIADE-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-OLIMPIADE-mobile.webp`;
 
   return {
     title,
@@ -240,8 +240,7 @@ export default async function OlimpiadePageKotaKab(props: {
             name: `Siapa mentor yang akan melatih siswa?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Siswa akan dibimbing oleh mentor berpengalaman yang merupakan Alumni Medalis OSN/Internasional serta Mahasiswa/Alumni dari UI, ITB, UGM dengan spesialisasi sains.",
+              text: "Siswa akan dibimbing oleh mentor berpengalaman yang merupakan Alumni Medalis OSN/Internasional serta Mahasiswa/Alumni dari UI, ITB, UGM dengan spesialisasi sains.",
             },
           },
           {
@@ -249,8 +248,7 @@ export default async function OlimpiadePageKotaKab(props: {
             name: "Apakah ada seleksi awal sebelum mengikuti program?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami melakukan asesmen awal (mapping) untuk mengetahui level kemampuan siswa dan merancang kurikulum yang sesuai target kompetisi.",
+              text: "Ya, kami melakukan asesmen awal (mapping) untuk mengetahui level kemampuan siswa dan merancang kurikulum yang sesuai target kompetisi.",
             },
           },
           {

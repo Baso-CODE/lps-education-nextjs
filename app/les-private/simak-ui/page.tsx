@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.png`,
+        url: `${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.webp`,
         width: 1200,
         height: 630,
         alt: "Program Les Privat SIMAK UI LPS Education",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     title: "Les Privat SIMAK UI Terbaik - Lolos Jaket Kuning",
     description:
       "Solusi lulus SIMAK UI 2025. Program S1, KKI, S2 & Spesialis. Tutor Anak UI asli siap membimbing Anda.",
-    images: [`${baseUrl}/images/banner-simak.webp`],
+    images: [`${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.webp`],
     site: "@LPS_Education",
   },
 };

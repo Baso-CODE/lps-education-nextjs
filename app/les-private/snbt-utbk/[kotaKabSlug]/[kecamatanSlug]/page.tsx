@@ -1,35 +1,19 @@
 import AlumniLpsNew from "@/app/components/home/alumni";
-
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
-
 import GalleryAlumni from "@/app/components/home/galleryAlumni";
-
 import ListSiswaLPS from "@/app/components/home/listSiswaLPS";
-
 import MateriUTBK from "@/app/components/home/materiUTBK";
-
 import ProfileTutor from "@/app/components/home/profileTutor";
-
 import SuccessStory from "@/app/components/home/successStory";
-
 import UnivPengajarLps from "@/app/components/home/univPengajar";
-
 import VideoKarantina from "@/app/components/home/videoKarantina";
-
 import HeroUTBK from "@/app/components/utbk-snbt/heroUTBK";
-
 import MataPelajaranLPS from "@/app/components/utbk-snbt/mataPelajaranLPS";
-
 import PerbedaanSNBPdanSNBT from "@/app/components/utbk-snbt/perbedaanSNBPUTBK";
-
 import TigaJalurMasukPTN from "@/app/components/utbk-snbt/tigaJalurMasukPTN";
-
 import { baseUrl } from "@/app/utils/config";
-
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
-
 import { Metadata } from "next";
-
 import Script from "next/script";
 
 // --- GENERATE METADATA (SEO UTBK KECAMATAN) ---
@@ -77,7 +61,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel UTBK SNBT ${nameKecamatan}, ${nameKotaKab} - Lolos PTN Favorit`;
   const ogDescription = `Solusi lulus UTBK SNBT 2025 di ${nameKecamatan}, ${nameKotaKab}. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-UTBK-SNBT-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-UTBK-SNBT-mobile.webp`;
 
   return {
     title,
@@ -267,8 +251,7 @@ export default async function SNBTUTBKPageKecamatan(props: {
             name: `Apa saja materi UTBK yang diajarkan?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Materi fokus pada 7 Subtes UTBK SNBT terbaru, termasuk Penalaran Umum, Literasi Bahasa Indonesia & Inggris, serta Penalaran Matematika.",
+              text: "Materi fokus pada 7 Subtes UTBK SNBT terbaru, termasuk Penalaran Umum, Literasi Bahasa Indonesia & Inggris, serta Penalaran Matematika.",
             },
           },
 
@@ -277,8 +260,7 @@ export default async function SNBTUTBKPageKecamatan(props: {
             name: `Siapa pengajar di ${formattedKecamatan}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tutor kami adalah Alumni dan Mahasiswa Berprestasi dari UI, ITB, UGM, dan PTN Favorit lainnya yang berdomisili atau siap mengajar di area Anda.",
+              text: "Tutor kami adalah Alumni dan Mahasiswa Berprestasi dari UI, ITB, UGM, dan PTN Favorit lainnya yang berdomisili atau siap mengajar di area Anda.",
             },
           },
 

@@ -57,7 +57,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel CPNS ${nameKecamatan}, ${nameKotaKab} - Lulus SKD & SKB CAT`;
   const ogDescription = `Solusi lulus tes CPNS di ${nameKecamatan}, ${nameKotaKab}. Materi terupdate TWK, TIU, TKP. Tutor Praktisi ASN siap membimbing ke rumah.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-CPNS-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-CPNS-mobile.webp`;
 
   return {
     title,
@@ -228,8 +228,7 @@ export default async function CpnsPageKecamatan(props: {
             name: `Apa saja materi les CPNS yang diajarkan?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Materi lengkap mencakup Seleksi Kompetensi Dasar (SKD): TWK, TIU, TKP, dan persiapan Seleksi Kompetensi Bidang (SKB).",
+              text: "Materi lengkap mencakup Seleksi Kompetensi Dasar (SKD): TWK, TIU, TKP, dan persiapan Seleksi Kompetensi Bidang (SKB).",
             },
           },
           {
@@ -245,8 +244,7 @@ export default async function CpnsPageKecamatan(props: {
             name: "Apakah program ini juga untuk masuk STAN/IPDN?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Benar. Program ini mencakup persiapan tes masuk Sekolah Kedinasan (STAN, IPDN, STIS, dll) karena materi ujiannya (SKD) sama dengan CPNS.",
+              text: "Benar. Program ini mencakup persiapan tes masuk Sekolah Kedinasan (STAN, IPDN, STIS, dll) karena materi ujiannya (SKD) sama dengan CPNS.",
             },
           },
         ],

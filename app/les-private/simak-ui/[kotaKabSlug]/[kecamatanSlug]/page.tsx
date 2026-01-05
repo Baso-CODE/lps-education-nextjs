@@ -69,7 +69,7 @@ export async function generateMetadata({
 
   const ogTitle = `Bimbel & Les Privat SIMAK UI ${nameKecamatan}, ${nameKotaKab} - Jaminan Kualitas`;
   const ogDescription = `Solusi lulus SIMAK UI 2025 di ${nameKecamatan}. Program S1, KKI, S2 & Spesialis. Tutor Anak UI asli siap membimbing ke rumah.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-SIMAK-UI-KKI-mobile.webp`;
 
   return {
     title,
@@ -243,8 +243,7 @@ export default async function SimakUiPageKecamatan(props: {
             name: `Apakah tersedia program untuk SIMAK UI Kelas Internasional (KKI)?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tentu. Kami memiliki tim pengajar khusus (bilingual) untuk persiapan SIMAK KKI dengan materi SJT, Math for Natural/Social Sciences, dan TOEFL/IELTS.",
+              text: "Tentu. Kami memiliki tim pengajar khusus (bilingual) untuk persiapan SIMAK KKI dengan materi SJT, Math for Natural/Social Sciences, dan TOEFL/IELTS.",
             },
           },
           {
@@ -252,8 +251,7 @@ export default async function SimakUiPageKecamatan(props: {
             name: `Siapa yang akan mengajar di ${formattedKecamatan}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tutor kami adalah Alumni Universitas Indonesia (UI) dan Mahasiswa Berprestasi UI yang berdomisili atau siap mengajar di area Anda.",
+              text: "Tutor kami adalah Alumni Universitas Indonesia (UI) dan Mahasiswa Berprestasi UI yang berdomisili atau siap mengajar di area Anda.",
             },
           },
           {

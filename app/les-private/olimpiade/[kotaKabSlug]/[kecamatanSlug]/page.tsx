@@ -72,7 +72,7 @@ export async function generateMetadata({
   const ogTitle = `Bimbel Olimpiade OSN & Internasional ${nameKecamatan} - Mentor Juara`;
   const ogDescription = `Raih medali emas OSN, IMO, ISMO, JISMO bersama mentor berpengalaman di ${nameKecamatan}. Kurikulum khusus kompetisi sains & matematika.`;
   // Gunakan image khusus olimpiade
-  const ogImage = `${baseUrl}/images/program/program-LPS-OLIMPIADE-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-OLIMPIADE-mobile.webp`;
 
   return {
     title,
@@ -250,8 +250,7 @@ export default async function OlimpiadePageKecamatan(props: {
             name: `Kompetisi apa saja yang dibimbing?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami memiliki spesialisasi untuk OSN (Nasional), serta kompetisi internasional seperti IMO, ISMO, JISMO, SASMO, dan American Mathematics Olympiad (AMO).",
+              text: "Kami memiliki spesialisasi untuk OSN (Nasional), serta kompetisi internasional seperti IMO, ISMO, JISMO, SASMO, dan American Mathematics Olympiad (AMO).",
             },
           },
           {
@@ -259,8 +258,7 @@ export default async function OlimpiadePageKecamatan(props: {
             name: "Apakah mentornya berpengalaman di olimpiade?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tentu. Mentor kami adalah para Medalis (Emas/Perak/Perunggu) Olimpiade Nasional/Internasional dan Alumni UI/ITB/UGM yang menguasai strategi kompetisi.",
+              text: "Tentu. Mentor kami adalah para Medalis (Emas/Perak/Perunggu) Olimpiade Nasional/Internasional dan Alumni UI/ITB/UGM yang menguasai strategi kompetisi.",
             },
           },
           {

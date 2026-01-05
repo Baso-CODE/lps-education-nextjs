@@ -36,7 +36,7 @@ export default function HistoryAndSuccessLps() {
               History
             </h2>
 
-            <div className="space-y-6 text-base  text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div className="space-y-6 text-sm md:text-md  text-slate-600 dark:text-slate-400 leading-relaxed">
               <p>
                 <strong className="text-slate-900 dark:text-white font-semibold">
                   LPS Education
@@ -77,7 +77,7 @@ export default function HistoryAndSuccessLps() {
               Success Story
             </h2>
 
-            <div className="space-y-6 text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div className="space-y-6 text-sm md:text-md text-slate-600 dark:text-slate-400 leading-relaxed">
               <p>
                 Dalam perjalanan bisnis yang dinamis, LPS Education mendapatkan
                 kepercayaan penuh dari orang tua untuk menangani siswa dari

@@ -69,7 +69,7 @@ export async function generateMetadata({
 
   const ogTitle = `Les Privat Pascasarjana ${nameKecamatan}, ${nameKotaKab} - Profesional`;
   const ogDescription = `Solusi akademik S2/S3 di ${nameKecamatan}. Bimbingan Tesis, Disertasi, dan TPA dengan jadwal fleksibel untuk karyawan.`;
-  const ogImage = `${baseUrl}/images/program/program-LPS-UJIAN-MASUK-PASCASARJANA-S2-S3-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-UJIAN-MASUK-PASCASARJANA-S2-S3-mobile.webp`;
 
   return {
     title,
@@ -247,8 +247,7 @@ export default async function PascasarjanaPageKecamatan(props: {
             name: `Apakah menyediakan bimbingan Olah Data Statistik?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami membantu olah data statistik untuk Tesis/Disertasi menggunakan software seperti SPSS, Eviews, Stata, Amos, Lisrel, hingga Python.",
+              text: "Ya, kami membantu olah data statistik untuk Tesis/Disertasi menggunakan software seperti SPSS, Eviews, Stata, Amos, Lisrel, hingga Python.",
             },
           },
           {

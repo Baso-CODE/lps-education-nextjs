@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/images/banner.webp`,
+        url: `${baseUrl}/images/program/program-LPS-UTBK-SNBT-mobile.webp`,
         width: 1200,
         height: 630,
         alt: "Program Les Privat UTBK LPS Education",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "Bimbel & Les Privat UTBK SNBT Terbaik - Lolos PTN Favorit",
     description:
       "Solusi lulus UTBK SNBT 2025. Materi terupdate TPS & Literasi. Tutor Alumni UI/ITB/UGM siap membimbing dari nol hingga lolos.",
-    images: [`${baseUrl}/images/banner.webp`],
+    images: [`${baseUrl}/images/program/program-LPS-UTBK-SNBT-mobile.webp`],
     site: "@LPS_Education",
   },
 };
@@ -151,12 +151,10 @@ export default function SNBTUTBKPage() {
         mainEntity: [
           {
             "@type": "Question",
-            name:
-              "Apakah LPS Education melayani Les Privat UTBK ke seluruh Indonesia?",
+            name: "Apakah LPS Education melayani Les Privat UTBK ke seluruh Indonesia?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami melayani Les Privat Guru Datang ke Rumah (Offline) untuk area Jabodetabek dan kota-kota besar lainnya, serta layanan Les Privat Online Interaktif yang menjangkau seluruh wilayah Indonesia.",
+              text: "Ya, kami melayani Les Privat Guru Datang ke Rumah (Offline) untuk area Jabodetabek dan kota-kota besar lainnya, serta layanan Les Privat Online Interaktif yang menjangkau seluruh wilayah Indonesia.",
             },
           },
           {
@@ -164,8 +162,7 @@ export default function SNBTUTBKPage() {
             name: "Apa saja materi yang diajarkan?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Materi mencakup 7 Subtes UTBK SNBT terbaru (Penalaran Umum, Kuantitatif, PPU, PBM, Literasi Indo/Inggris, Penalaran Matematika) serta materi Ujian Mandiri (Simak UI/UTUL UGM).",
+              text: "Materi mencakup 7 Subtes UTBK SNBT terbaru (Penalaran Umum, Kuantitatif, PPU, PBM, Literasi Indo/Inggris, Penalaran Matematika) serta materi Ujian Mandiri (Simak UI/UTUL UGM).",
             },
           },
           {
@@ -173,8 +170,7 @@ export default function SNBTUTBKPage() {
             name: "Siapa profil pengajarnya?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Pengajar kami adalah Alumni dan Mahasiswa Berprestasi dari Universitas Top (UI, ITB, UGM, ITS, Unpad) yang telah melalui seleksi ketat.",
+              text: "Pengajar kami adalah Alumni dan Mahasiswa Berprestasi dari Universitas Top (UI, ITB, UGM, ITS, Unpad) yang telah melalui seleksi ketat.",
             },
           },
           {
@@ -182,8 +178,7 @@ export default function SNBTUTBKPage() {
             name: "Apakah ada jaminan kelulusan?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami memberikan garansi kualitas pengajar (bisa ganti jika tidak cocok) dan program intensif yang terbukti meningkatkan peluang kelulusan siswa secara signifikan.",
+              text: "Kami memberikan garansi kualitas pengajar (bisa ganti jika tidak cocok) dan program intensif yang terbukti meningkatkan peluang kelulusan siswa secara signifikan.",
             },
           },
         ],

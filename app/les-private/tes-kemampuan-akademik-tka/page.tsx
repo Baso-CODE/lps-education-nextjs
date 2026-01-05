@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/images/program/program-LPS-TKA-mobile.png`, // Gunakan image relevan
+        url: `${baseUrl}/images/program/program-LPS-TKA-mobile.webp`, // Gunakan image relevan
         width: 1200,
         height: 630,
         alt: "Program Les Privat TKA LPS Education",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     title: "Les Privat TKA (Tes Kemampuan Akademik) Terbaik",
     description:
       "Solusi sukses hadapi Tes Kemampuan Akademik (TKA). Materi lengkap (Saintek/Soshum/Bahasa).",
-    images: [`${baseUrl}/images/program/program-LPS-TKA-mobile.png`],
+    images: [`${baseUrl}/images/program/program-LPS-TKA-mobile.webp`],
     site: "@LPS_Education",
   },
 };

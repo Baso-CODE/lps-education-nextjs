@@ -70,7 +70,7 @@ export async function generateMetadata({
   const ogTitle = `Les Privat Pascasarjana ${nameKotaKab} - Sukses Tesis & Disertasi`;
   const ogDescription = `Solusi akademik profesional di ${nameKotaKab}. Siap bantu TPA, TOEFL, hingga publikasi Jurnal Internasional. Jadwal fleksibel untuk karyawan.`;
 
-  const ogImage = `${baseUrl}/images/program/program-LPS-UJIAN-MASUK-PASCASARJANA-S2-S3-mobile.png`;
+  const ogImage = `${baseUrl}/images/program/program-LPS-UJIAN-MASUK-PASCASARJANA-S2-S3-mobile.webp`;
 
   return {
     title,
@@ -240,8 +240,7 @@ export default async function PascasarjanaPageKota(props: {
             name: `Apakah tersedia persiapan untuk SIMAK UI S2 atau UM UGM?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tentu. Kami memiliki program intensif persiapan ujian masuk Pascasarjana (TPA Bappenas & Bahasa Inggris) dengan materi yang terupdate sesuai standar universitas target.",
+              text: "Tentu. Kami memiliki program intensif persiapan ujian masuk Pascasarjana (TPA Bappenas & Bahasa Inggris) dengan materi yang terupdate sesuai standar universitas target.",
             },
           },
           {
@@ -249,8 +248,7 @@ export default async function PascasarjanaPageKota(props: {
             name: "Siapa kualifikasi pengajarnya?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tutor kami adalah Dosen, Praktisi, dan Alumni S2/S3 dari universitas ternama (UI, ITB, UGM) yang memiliki pengalaman akademis dan riset yang mumpuni.",
+              text: "Tutor kami adalah Dosen, Praktisi, dan Alumni S2/S3 dari universitas ternama (UI, ITB, UGM) yang memiliki pengalaman akademis dan riset yang mumpuni.",
             },
           },
           {

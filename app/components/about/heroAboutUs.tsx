@@ -98,7 +98,7 @@ export default function HeroAbout() {
           </div>
 
           {/* Content Body */}
-          <div className="space-y-6 text-base text-slate-600 dark:text-slate-400 leading-relaxed text-justify lg:text-left">
+          <div className="space-y-6 text-sm md:text-md  text-slate-600 dark:text-slate-400 leading-relaxed text-justify lg:text-left">
             <p>
               <strong className="text-slate-900 dark:text-white">
                 LPS Education

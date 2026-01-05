@@ -15,6 +15,7 @@ import FasilitasSDSMPSMA from "@/app/components/sd-smp-sma/fasilitasSDSMPSMA";
 import HeroSDSmpSma from "@/app/components/sd-smp-sma/heroSDSMPSMA";
 import PaketBelajarSDSMPSMA from "@/app/components/sd-smp-sma/paketBelajarSDSMPSMA";
 import ProgramIntensifSDSMPSMA from "@/app/components/sd-smp-sma/programIntensif";
+import ProgramPilihan from "@/app/components/sd-smp-sma/programPilihan";
 import { baseUrl } from "@/app/utils/config";
 import { Metadata } from "next";
 import Script from "next/script";
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/images/program/program-LPS-SD-mobile.png`,
+        url: `${baseUrl}/images/program/program-LPS-SD-mobile.webp`,
         width: 1200,
         height: 630,
         alt: "Program Les Privat SD SMP SMA LPS Education",
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
     title: "Les Privat SD SMP SMA Terbaik - Guru Datang ke Rumah",
     description:
       "Solusi tingkatkan nilai rapor anak. Guru sabar & berpengalaman dari UI/PTN Terbaik.",
-    images: [`${baseUrl}/images/program/program-LPS-SD-mobile.png`],
+    images: [`${baseUrl}/images/program/program-LPS-SD-mobile.webp`],
     site: "@LPS_Education",
   },
 };
@@ -162,8 +163,7 @@ export default function SDSMPSMAPage() {
             name: "Apakah LPS Education melayani kurikulum Internasional?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami memiliki tutor yang berpengalaman mengajar kurikulum Internasional seperti Cambridge (IGCSE, A-Level) dan IB (International Baccalaureate), serta Kurikulum Merdeka/Nasional.",
+              text: "Ya, kami memiliki tutor yang berpengalaman mengajar kurikulum Internasional seperti Cambridge (IGCSE, A-Level) dan IB (International Baccalaureate), serta Kurikulum Merdeka/Nasional.",
             },
           },
           {
@@ -171,8 +171,7 @@ export default function SDSMPSMAPage() {
             name: "Apakah bisa request guru perempuan/laki-laki?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tentu bisa. Orang tua dapat mengajukan kriteria khusus untuk pengajar (gender, latar belakang pendidikan, gaya mengajar) agar anak merasa nyaman saat belajar.",
+              text: "Tentu bisa. Orang tua dapat mengajukan kriteria khusus untuk pengajar (gender, latar belakang pendidikan, gaya mengajar) agar anak merasa nyaman saat belajar.",
             },
           },
           {
@@ -180,8 +179,7 @@ export default function SDSMPSMAPage() {
             name: "Berapa lama durasi satu sesi belajar?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Durasi standar untuk satu sesi pertemuan adalah 90 menit hingga 120 menit, namun dapat disesuaikan dengan kebutuhan dan konsentrasi siswa.",
+              text: "Durasi standar untuk satu sesi pertemuan adalah 90 menit hingga 120 menit, namun dapat disesuaikan dengan kebutuhan dan konsentrasi siswa.",
             },
           },
           {
@@ -189,8 +187,7 @@ export default function SDSMPSMAPage() {
             name: "Apakah melayani siswa di luar Jabodetabek?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Ya, kami melayani seluruh Indonesia melalui sistem Les Privat Online Interaktif yang efektif, serta layanan Guru ke Rumah (Home Visit) untuk area Jabodetabek dan kota besar lainnya.",
+              text: "Ya, kami melayani seluruh Indonesia melalui sistem Les Privat Online Interaktif yang efektif, serta layanan Guru ke Rumah (Home Visit) untuk area Jabodetabek dan kota besar lainnya.",
             },
           },
         ],
@@ -210,6 +207,7 @@ export default function SDSMPSMAPage() {
       <HeroSDSmpSma csNumber="6285887562039" />
 
       <FasilitasSDSMPSMA />
+      <ProgramPilihan />
       <ProgramIntensifSDSMPSMA />
       <PaketBelajarSDSMPSMA />
 
