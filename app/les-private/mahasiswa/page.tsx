@@ -204,7 +204,7 @@ export default function MahasiswaPage() {
 
       <HeroMahasiswa csNumber="6285887562039" />
       <InfoProgramMahasiswa />
-      <LayananLPSMahasiswa csNumber="6285887562039" />
+      <LayananLPSMahasiswa />
       <PaketBelajarMahasiswa />
 
       <VisiEndMisiLps />

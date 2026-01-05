@@ -269,7 +269,7 @@ export default async function MahasiswaPageKota(props: {
       />
       <HeroMahasiswa city={displayCity} csNumber="6285887562039" />
       <InfoProgramMahasiswa city={displayCity} />
-      <LayananLPSMahasiswa city={displayCity} />
+      <LayananLPSMahasiswa />
       <PaketBelajarMahasiswa />
       <VisiEndMisiLps />
       <ProgramBelajarLps />

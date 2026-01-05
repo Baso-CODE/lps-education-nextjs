@@ -102,7 +102,7 @@ export default function ProgramPilihan() {
               className="group relative bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 hover:border-orange-200 dark:hover:border-orange-900 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
               {/* Header Card: Icon & Title */}
               <div className="flex items-start gap-4 mb-6">
-                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-orange-50 dark:bg-slate-800 flex items-center justify-center text-orange-600 dark:text-orange-400 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
+                <div className="shrink-0 w-12 h-12 rounded-xl bg-orange-50 dark:bg-slate-800 flex items-center justify-center text-orange-600 dark:text-orange-400 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
                   <program.icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-snug group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
@@ -111,7 +111,7 @@ export default function ProgramPilihan() {
               </div>
 
               {/* Description */}
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 flex-grow">
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 grow">
                 {program.description}
               </p>
 
@@ -162,7 +162,7 @@ export default function ProgramPilihan() {
 
             <Link
               href="/konsultasi"
-              className="flex-shrink-0 inline-flex items-center justify-center px-8 py-3.5 text-sm font-bold text-white transition-all bg-orange-600 rounded-full shadow-lg shadow-orange-500/20 hover:bg-orange-700 hover:-translate-y-1 hover:shadow-orange-500/40">
+              className="shrink-0 inline-flex items-center justify-center px-8 py-3.5 text-sm font-bold text-white transition-all bg-orange-600 rounded-full shadow-lg shadow-orange-500/20 hover:bg-orange-700 hover:-translate-y-1 hover:shadow-orange-500/40">
               <ChatBubbleLeftRightIcon className="w-5 h-5 mr-2" />
               Konsultasi Program Gratis
             </Link>

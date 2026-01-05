@@ -109,7 +109,7 @@ export default function KurikulumTKA() {
 
         {/* --- 3. MICRO HOOK / INSIGHT --- */}
         <div className="mt-16 mb-12 py-8 px-6 md:px-10 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
-          <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center flex-shrink-0 text-orange-600 dark:text-orange-400">
+          <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center shrink-0 text-orange-600 dark:text-orange-400">
             <CheckBadgeIcon className="w-6 h-6" />
           </div>
           <div>
