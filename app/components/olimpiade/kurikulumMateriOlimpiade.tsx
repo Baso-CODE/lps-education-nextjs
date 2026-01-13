@@ -8,72 +8,126 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 
-// --- DATA STRUCTURE ---
-const curriculumData = [
-  {
-    title: "Olimpiade Matematika",
-    icon: CalculatorIcon,
-    description:
-      "Pendalaman Aljabar, Geometri, Kombinatorika, dan Teori Bilangan. Fokus utama pada pembentukan logika matematika yang kuat dan strategi penyelesaian soal non-rutin.",
-  },
-  {
-    title: "Olimpiade Fisika",
-    icon: BoltIcon,
-    description:
-      "Analisis fenomena alam melalui Mekanika, Listrik Magnet, dan Fisika Modern. Menekankan pada pemodelan matematis, intuisi fisika, dan analisis eksperimen.",
-  },
-  {
-    title: "Olimpiade Kimia",
-    icon: BeakerIcon,
-    description:
-      "Penguasaan Kimia Fisik, Organik, Anorganik, dan Analitik. Mencakup pembahasan kinetika reaksi, termodinamika, serta interpretasi data laboratorium.",
-  },
-  {
-    title: "Olimpiade Biologi",
-    icon: SparklesIcon,
-    description:
-      "Studi komprehensif Biologi Sel Molekuler, Anatomi Fisiologi, Genetika, dan Ekologi. Mengacu pada silabus IBO (International Biology Olympiad) dan literasi sains.",
-  },
-  {
-    title: "Ilmu Pengetahuan Alam (IPA)",
-    icon: GlobeAsiaAustraliaIcon,
-    description:
-      "Integrasi konsep sains terpadu untuk jenjang SD/SMP. Membangun fondasi metode ilmiah, observasi data empiris, dan analisis fenomena alam sekitar.",
-  },
-  {
-    title: "Ilmu Pengetahuan Sosial (IPS)",
-    icon: UserGroupIcon,
-    description:
-      "Kajian Geografi, Ekonomi, Sejarah, dan Sosiologi secara holistik. Fokus pada analisis keruangan, dinamika sosial, dan literasi finansial dalam konteks global.",
-  },
-];
+interface Props {
+  city?: string;
+}
 
-export default function CurriculumOSN() {
+export default function CurriculumOSN({ city }: Props) {
+  // Fallback nama kota
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      badge: "Silabus Akademik",
+      titleStart: "Kurikulum",
+      titleHighlight: "OSN & Olimpiade Sains",
+      desc: `Disusun secara sistematis untuk membangun pemahaman konseptual, logika analitis, dan kesiapan mental kompetisi bagi siswa di ${cityName}.`,
+    },
+    {
+      badge: "Materi Pembelajaran",
+      titleStart: "Program Belajar",
+      titleHighlight: `Olimpiade ${cityName}`,
+      desc: `Kami menghadirkan materi tingkat lanjut yang disesuaikan dengan standar silabus Olimpiade Sains Nasional (OSN) terkini untuk area ${cityName}.`,
+    },
+    {
+      badge: "Core Competency",
+      titleStart: "Cakupan Materi",
+      titleHighlight: "Bimbingan OSN",
+      desc: `Fokus pada penguasaan konsep fundamental dan strategi penyelesaian soal non-rutin. Dirancang khusus untuk mencetak juara dari ${cityName}.`,
+    },
+    {
+      badge: "Learning Roadmap",
+      titleStart: "Peta Konsep",
+      titleHighlight: "Juara Olimpiade",
+      desc: `Panduan belajar komprehensif untuk siswa berprestasi di ${cityName}. Membedah kisi-kisi soal dari tingkat Kabupaten hingga Nasional.`,
+    },
+    {
+      badge: "Science Syllabus",
+      titleStart: "Kurikulum Intensif",
+      titleHighlight: "Sains & Matematika",
+      desc: `Metode pembelajaran mendalam yang melampaui kurikulum sekolah. Siapkan putra-putri Anda di ${cityName} untuk bersaing di level tertinggi.`,
+    },
+  ];
+
+  // Logic pemilihan variasi (Konsisten berdasarkan panjang string kota)
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
+  // ---------------------------------------------------------
+  // 2. DYNAMIC DATA (INJECT CITY NAME)
+  // ---------------------------------------------------------
+  const curriculumData = [
+    {
+      title: "Olimpiade Matematika",
+      icon: CalculatorIcon,
+      description:
+        "Pendalaman Aljabar, Geometri, Kombinatorika, dan Teori Bilangan. Fokus utama pada pembentukan logika matematika yang kuat bagi siswa " +
+        cityName +
+        ".",
+    },
+    {
+      title: "Olimpiade Fisika",
+      icon: BoltIcon,
+      description:
+        "Analisis fenomena alam melalui Mekanika, Listrik Magnet, dan Fisika Modern. Menekankan pada pemodelan matematis dan intuisi fisika untuk kompetisi di " +
+        cityName +
+        ".",
+    },
+    {
+      title: "Olimpiade Kimia",
+      icon: BeakerIcon,
+      description:
+        "Penguasaan Kimia Fisik, Organik, Anorganik, dan Analitik. Mencakup pembahasan kinetika reaksi dan termodinamika sesuai standar OSN yang berlaku di " +
+        cityName +
+        ".",
+    },
+    {
+      title: "Olimpiade Biologi",
+      icon: SparklesIcon,
+      description: `Studi komprehensif Biologi Sel Molekuler, Anatomi Fisiologi, dan Genetika. Mengacu pada silabus IBO (International Biology Olympiad) untuk siswa berbakat ${cityName}.`,
+    },
+    {
+      title: "Ilmu Pengetahuan Alam (IPA)",
+      icon: GlobeAsiaAustraliaIcon,
+      description:
+        "Integrasi konsep sains terpadu untuk jenjang SD/SMP. Membangun fondasi metode ilmiah dan analisis fenomena alam bagi pelajar muda di " +
+        cityName +
+        ".",
+    },
+    {
+      title: "Ilmu Pengetahuan Sosial (IPS)",
+      icon: UserGroupIcon,
+      description: `Kajian Geografi, Ekonomi, Sejarah, dan Sosiologi secara holistik. Fokus pada analisis keruangan dan dinamika sosial dalam konteks masyarakat ${cityName} dan global.`,
+    },
+  ];
+
   return (
     <section
       className="py-24 bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins"
       id="kurikulum-osn">
-      <div className="container-all mx-auto ">
+      <div className="container-all mx-auto">
         {/* --- 1. SECTION HEADER (Academic Style) --- */}
         <div className="mb-20 max-w-3xl">
           <div className="flex items-center gap-3 mb-4">
             <span className="h-px w-8 bg-orange-500"></span>
             <span className="text-orange-600 dark:text-orange-500 text-xs font-bold tracking-[0.2em] uppercase">
-              Silabus Akademik
+              {content.badge}
             </span>
           </div>
 
           <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">
-            Kurikulum{" "}
+            {content.titleStart}{" "}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-amber-500">
-              OSN & Olimpiade Sains
+              {content.titleHighlight}
             </span>
           </h2>
 
           <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Disusun secara sistematis untuk membangun pemahaman konseptual,
-            logika analitis, dan kesiapan mental kompetisi dari tingkat
-            Kabupaten hingga Internasional.
+            {content.desc}
           </p>
         </div>
 
@@ -119,8 +173,8 @@ export default function CurriculumOSN() {
         {/* --- 3. FOOTER NOTE (Optional Trust Builder) --- */}
         <div className="mt-12 pt-6">
           <p className="text-sm text-slate-500 dark:text-slate-500 italic">
-            *Kurikulum bersifat adaptif, disesuaikan dengan hasil pemetaan
-            kemampuan (mapping test) awal siswa.
+            *Kurikulum di {cityName} bersifat adaptif, disesuaikan dengan hasil
+            pemetaan kemampuan (mapping test) awal siswa.
           </p>
         </div>
       </div>

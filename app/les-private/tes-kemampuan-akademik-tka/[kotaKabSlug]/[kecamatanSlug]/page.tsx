@@ -12,6 +12,7 @@ import UnivPengajarLps from "@/app/components/home/univPengajar";
 import VideoKarantina from "@/app/components/home/videoKarantina";
 import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
 import HeroTKA from "@/app/components/tka/heroTKA";
+import KurikulumTKA from "@/app/components/tka/kurikulumTKA";
 import ProgramTKA from "@/app/components/tka/programTKA";
 import StudentChallengeTKA from "@/app/components/tka/tantanganSiswaTKA";
 import { baseUrl } from "@/app/utils/config";
@@ -279,9 +280,10 @@ export default async function TKAPageKecamatan(props: {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         strategy="beforeInteractive"
       />
-      <HeroTKA />
-      <StudentChallengeTKA />
-      <ProgramTKA />
+      <HeroTKA city={displayLocation} />
+      <StudentChallengeTKA city={displayLocation} />
+      <KurikulumTKA city={displayLocation} />
+      <ProgramTKA city={displayLocation} />
       {/* Komponen Pendukung */}
       <KeunggulanLps />
       <VisiEndMisiLps />

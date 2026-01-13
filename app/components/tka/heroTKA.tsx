@@ -6,9 +6,71 @@ import {
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 
-export default function HeroTKA() {
+interface Props {
+  city?: string;
+}
+
+export default function HeroTKA({ city }: Props) {
+  // Fallback nama kota
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      badge: "Program Persiapan Akademik",
+      titleTop: "Program",
+      titleHighlight: "Tes Kemampuan Akademik (TKA)",
+      subTitle: "Persiapan Terarah untuk Hasil Maksimal",
+      desc: `Program bimbel TKA intensif di ${cityName} yang dirancang untuk mengukur dan meningkatkan kemampuan akademik inti siswa.`,
+    },
+    {
+      badge: "Academic Potential Test",
+      titleTop: "Bimbingan Belajar",
+      titleHighlight: `Potensi Akademik ${cityName}`,
+      subTitle: "Maksimalkan Skor TPA & TKA Anda",
+      desc: `Jangan biarkan skor TKA menghambat impian Anda. Ikuti pelatihan khusus di ${cityName} untuk menguasai logika verbal, numerik, dan figural.`,
+    },
+    {
+      badge: "University Entrance Prep",
+      titleTop: "Siap Hadapi Ujian",
+      titleHighlight: "Kemampuan Akademik",
+      subTitle: "Strategi Lolos Seleksi PTN & Kedinasan",
+      desc: `Solusi belajar TKA terbaik untuk siswa ${cityName}. Kami fokus pada pemahaman konsep dasar dan trik pengerjaan soal cepat.`,
+    },
+    {
+      badge: "Intensive Course",
+      titleTop: "Pelatihan TKA",
+      titleHighlight: "Terlengkap & Terupdate",
+      subTitle: "Kunci Sukses Seleksi Akademik",
+      desc: `Tingkatkan daya nalar dan logika Anda. Program akselerasi TKA di ${cityName} ini terbukti membantu ratusan siswa mencapai skor tinggi.`,
+    },
+    {
+      badge: "Scholastic Aptitude",
+      titleTop: "Les Privat TKA",
+      titleHighlight: "Eksklusif & Personal",
+      subTitle: "Guru Datang ke Rumah / Online",
+      desc: `Belajar nyaman dan efektif bersama tutor ahli TKA di ${cityName}. Materi disesuaikan dengan kelemahan dan target skor masing-masing siswa.`,
+    },
+  ];
+
+  // Logic pemilihan variasi (Konsisten berdasarkan panjang string kota)
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
+  // ---------------------------------------------------------
+  // 2. DYNAMIC POINTS (INJECT CITY NAME)
+  // ---------------------------------------------------------
+  const keyPoints = [
+    "Fokus pada penalaran, logika, dan pemahaman konsep",
+    `Materi sesuai standar Tes Kemampuan Akademik terbaru di ${cityName}`, // Inject City
+    "Evaluasi progres skor dan feedback personal dari tutor",
+  ];
+
   return (
-    <section className="relative w-full  bg-slate-50 dark:bg-slate-950 transition-colors duration-300 overflow-hidden font-poppins">
+    <section className="relative w-full bg-slate-50 dark:bg-slate-950 transition-colors duration-300 overflow-hidden font-poppins">
       {/* --- BACKGROUND EFFECTS --- */}
       {/* 1. Base Gradient */}
       <div className="absolute inset-0 bg-linear-to-br from-orange-50 via-white to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 opacity-100 transition-colors duration-300" />
@@ -20,7 +82,7 @@ export default function HeroTKA() {
       <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-orange-400/20 dark:bg-orange-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-blue-400/10 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container-all mx-auto  py-20 lg:py-24 mt-8 w-full relative ">
+      <div className="container-all mx-auto py-20 lg:py-24 mt-8 w-full relative ">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* --- KONTEN KIRI (Primary Content) --- */}
           <div className="flex flex-col justify-center space-y-8 text-center lg:text-left">
@@ -28,41 +90,29 @@ export default function HeroTKA() {
             <div className="inline-flex items-center justify-center lg:justify-start space-x-2 animate-fade-in-up">
               <span className="hidden lg:block h-px w-8 bg-orange-600 dark:bg-orange-500"></span>
               <span className="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-xs font-bold tracking-widest text-orange-700 dark:text-orange-400 uppercase border border-orange-200 dark:border-orange-800">
-                Program Persiapan Akademik
+                {content.badge}
               </span>
             </div>
 
             {/* Headline H1 */}
             <h1 className="text-2xl lg:text-3xl xl:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-              Program{" "}
+              {content.titleTop}{" "}
               <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-amber-500 dark:from-orange-400 dark:to-amber-400">
-                Tes Kemampuan Akademik
+                {content.titleHighlight}
               </span>{" "}
-              (TKA)
               <span className="block text-xl lg:text-3xl mt-4 font-semibold text-slate-600 dark:text-slate-300 font-sans">
-                Persiapan Terarah untuk Hasil Maksimal
+                {content.subTitle}
               </span>
             </h1>
 
             {/* Description */}
-            <p className="text-sm md:text-md  text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Program bimbel TKA intensif yang dirancang untuk mengukur dan
-              meningkatkan
-              <strong className="text-slate-900 dark:text-slate-200">
-                {" "}
-                kemampuan akademik inti
-              </strong>{" "}
-              siswa. Melalui kurikulum terstruktur dan evaluasi berkala, kami
-              membantu siswa SMA dan Gap Year mencapai target skor impian.
+            <p className="text-sm md:text-md text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              {content.desc}
             </p>
 
             {/* Key Value Points */}
             <ul className="space-y-4 max-w-lg mx-auto lg:mx-0 text-left">
-              {[
-                "Fokus pada penalaran, logika, dan pemahaman konsep",
-                "Materi sesuai standar Tes Kemampuan Akademik terbaru",
-                "Evaluasi progres skor dan feedback personal dari tutor",
-              ].map((point, index) => (
+              {keyPoints.map((point, index) => (
                 <li key={index} className="flex items-start gap-3 group">
                   <div className="mt-1 shrink-0">
                     <CheckCircleIcon className="w-6 h-6 text-orange-500 dark:text-orange-400 group-hover:scale-110 transition-transform" />
@@ -91,8 +141,8 @@ export default function HeroTKA() {
             </div>
 
             <p className="text-xs text-slate-500 dark:text-slate-500 font-medium">
-              *Telah dipercaya oleh ratusan siswa untuk persiapan seleksi
-              akademik.
+              *Telah dipercaya oleh ratusan siswa di {cityName} untuk persiapan
+              seleksi akademik.
             </p>
           </div>
 
@@ -116,7 +166,7 @@ export default function HeroTKA() {
                         Progres Akademik
                       </h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Analisis Kemampuan
+                        Analisis Kemampuan {cityName}
                       </p>
                     </div>
                   </div>
@@ -185,7 +235,7 @@ export default function HeroTKA() {
                     Materi Terbaru
                   </p>
                   <p className="text-base font-bold text-slate-900 dark:text-white">
-                    Kurikulum 2025
+                    Kurikulum 2026
                   </p>
                 </div>
               </div>

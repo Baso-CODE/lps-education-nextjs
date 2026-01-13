@@ -17,12 +17,60 @@ export default function HeroOSN({
   csNumber = "6285887562039",
   city,
 }: HeroOSNProps) {
+  // Fallback nama kota
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      badge: "Program Intensif Juara",
+      titleTop: "Raih Medali Emas",
+      titleHighlight: "Olimpiade Sains Nasional",
+      desc: `Persiapkan diri menghadapi kompetisi tingkat Kabupaten (OSN-K), Provinsi (OSN-P), hingga Nasional. Bimbingan intensif bersama mentor berpengalaman di ${cityName}.`,
+    },
+    {
+      badge: "Science Olympiad Training",
+      titleTop: "Bimbingan OSN",
+      titleHighlight: `Terbaik di ${cityName}`,
+      desc: `Jangan biarkan bakat sains anak terpendam. Ikuti pelatihan khusus OSN Matematika, Fisika, Kimia, Biologi, dan Astronomi dengan kurikulum pemenang medali.`,
+    },
+    {
+      badge: "Elite Competition",
+      titleTop: "Siap Juara OSN",
+      titleHighlight: "Tingkat Nasional",
+      desc: `Fasilitas belajar premium untuk siswa berprestasi di ${cityName}. Drilling soal HOTS dan simulasi kompetisi nyata untuk membangun mental juara sejati.`,
+    },
+    {
+      badge: "Champion Class",
+      titleTop: "Pelatihan Olimpiade",
+      titleHighlight: "Matematika & Sains",
+      desc: `Bergabunglah dengan komunitas juara di ${cityName}. Kami menyediakan tutor eksklusif (alumni medalis) untuk mendampingi persiapan lomba sains tingkat lanjut.`,
+    },
+    {
+      badge: "Gold Medal Target",
+      titleTop: "Menuju Podium",
+      titleHighlight: "OSN & Internasional",
+      desc: `Program akselerasi prestasi siswa ${cityName}. Dari seleksi sekolah hingga mewakili Indonesia, kami siap menjadi partner strategis putra-putri Anda.`,
+    },
+  ];
+
+  // Logic pemilihan variasi (Konsisten berdasarkan panjang string kota)
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
+  // ---------------------------------------------------------
+  // 2. DATA STATIC & HELPER
+  // ---------------------------------------------------------
   const highlights = [
     { text: "Mentor Medalis OSN/Internasional", icon: TrophyIcon },
-    { text: "Kurikulum & Silabus OSN Terbaru", icon: CheckBadgeIcon },
+    { text: `Kurikulum OSN Terbaru ${cityName}`, icon: CheckBadgeIcon }, // Localized Highlight
     { text: "Drilling Soal Tingkat Kabupaten - Nasional", icon: BeakerIcon },
   ];
-  const locationText = city ? `di ${city}` : "Terbaik";
+
+  const waLink = `https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20dari%20*${cityName}*%20tertarik%20Program%20Persiapan%20OSN.`;
 
   return (
     <section className="relative w-full overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins">
@@ -40,21 +88,19 @@ export default function HeroOSN({
             <div className="mb-6">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 dark:bg-orange-900/30 border border-orange-100 dark:border-orange-800 text-orange-700 dark:text-orange-400 text-xs font-bold tracking-widest uppercase shadow-sm">
                 <AcademicCapIcon className="w-4 h-4" />
-                Program Intensif Juara
+                {content.badge}
               </span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight mb-6">
-              Raih Medali Emas <br /> {locationText}{" "}
+              {content.titleTop} <br />
               <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-amber-500">
-                Olimpiade Sains Nasional
+                {content.titleHighlight}
               </span>
             </h1>
 
             <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-xl">
-              Persiapkan diri menghadapi kompetisi tingkat Kabupaten (OSN-K),
-              Provinsi (OSN-P), hingga Nasional. Bimbingan intensif bersama
-              mentor berpengalaman {locationText}.
+              {content.desc}
             </p>
 
             <div className="flex flex-col gap-4 mb-10">
@@ -72,7 +118,7 @@ export default function HeroOSN({
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href={`https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20tertarik%20Program%20Persiapan%20OSN`}
+                href={waLink}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-600 to-orange-500 rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/50 hover:-translate-y-1">
                 Konsultasi Program OSN
@@ -87,15 +133,15 @@ export default function HeroOSN({
             </div>
           </div>
 
-          {/* --- KOLOM KANAN: VISUAL (DIPERBAIKI) --- */}
+          {/* --- KOLOM KANAN: VISUAL --- */}
           <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
-            {/* WRAPPER UTAMA (Relative): Menjadi acuan posisi, TAPI TIDAK overflow hidden */}
             <div className="relative w-full max-w-xl aspect-4/5 md:aspect-square lg:aspect-4/5">
-              {/* 1. CONTAINER GAMBAR SAJA (Overflow Hidden & Rounded ada di sini) */}
-              <div className="absolute inset-0 rounded-4xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 bg-slate-100 dark:bg-slate-900 z-10">
+              {/* 1. CONTAINER GAMBAR */}
+              <div className="absolute inset-0 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 bg-slate-100 dark:bg-slate-900 z-10">
                 <Image
                   src="/images/hero/OSN_ISMO_IMO.webp"
-                  alt="Bimbingan Persiapan OSN"
+                  // SEO Alt Text Dynamic
+                  alt={`Bimbingan Persiapan OSN dan Olimpiade Sains di ${cityName}`}
                   fill
                   priority
                   className="object-cover hover:scale-105 transition-transform duration-700"
@@ -140,7 +186,7 @@ export default function HeroOSN({
                 </div>
               </div>
 
-              {/* Decorative Dots Pattern (Z-index rendah biar di belakang) */}
+              {/* Decorative Dots Pattern */}
               <div className="absolute -bottom-10 -left-10 w-32 h-32 opacity-20 text-orange-500 z-0">
                 <svg
                   className="w-full h-full"

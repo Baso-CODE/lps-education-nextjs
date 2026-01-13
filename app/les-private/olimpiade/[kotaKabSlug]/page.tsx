@@ -274,10 +274,9 @@ export default async function OlimpiadePageKotaKab(props: {
       />
 
       <HeroOSN csNumber="6285887562039" city={displayCity} />
-
-      <ProgramIntensifOSN />
-      <CurriculumOSN />
-      <FasilitasOSN />
+      <ProgramIntensifOSN city={displayCity} />
+      <CurriculumOSN city={displayCity} />
+      <FasilitasOSN city={displayCity} />
 
       <KeunggulanLps />
       <VisiEndMisiLps />

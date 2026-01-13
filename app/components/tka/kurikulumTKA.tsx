@@ -7,41 +7,89 @@ import {
   PuzzlePieceIcon,
 } from "@heroicons/react/24/outline";
 
-// --- DATA STRUCTURE ---
-const curriculumData = [
-  {
-    title: "Literasi Bahasa & Verbal",
-    description:
-      "Melatih pemahaman teks kompleks, penalaran makna tersirat, dan kemampuan menyimpulkan informasi secara kritis dari berbagai jenis bacaan akademik.",
-    icon: BookOpenIcon,
-  },
-  {
-    title: "Penalaran Matematika",
-    description:
-      "Fokus pada logika numerik, identifikasi pola, dan penyelesaian masalah berbasis konsep dasar. Kami mengajarkan 'mengapa' rumusnya bekerja, bukan sekadar menghafalnya.",
-    icon: CalculatorIcon,
-  },
-  {
-    title: "Penalaran Umum & Logika",
-    description:
-      "Menguji kemampuan berpikir analitis, menarik kesimpulan silogisme, hubungan sebab-akibat, serta menguji konsistensi logika dalam argumen.",
-    icon: LightBulbIcon,
-  },
-  {
-    title: "Pemecahan Masalah Kontekstual",
-    description:
-      "Latihan soal berbasis situasi nyata (real-world problems) untuk mengukur cara berpikir siswa yang sistematis, adaptif, dan solutif.",
-    icon: PuzzlePieceIcon,
-  },
-  {
-    title: "Strategi Taktis & Manajemen Waktu",
-    description:
-      "Teknik membaca soal cepat (skimming/scanning), menentukan prioritas pengerjaan, dan trik menghindari jebakan soal untuk efisiensi skor maksimal.",
-    icon: ClockIcon,
-  },
-];
+interface Props {
+  city?: string;
+}
 
-export default function KurikulumTKA() {
+export default function KurikulumTKA({ city }: Props) {
+  // Fallback nama kota
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      badge: "Kurikulum Akademik 2025",
+      titleStart: "TKA 2025: Bukan Sekadar Tes,",
+      titleHighlight: "Tapi Peta Kemampuan Akademikmu.",
+      desc: `Tes Kemampuan Akademik (TKA) dirancang untuk mengukur cara berpikir, bukan seberapa banyak kamu menghafal. Kurikulum kami di ${cityName} membantu siswa memahami pola soal dan strategi menjawab sistematis.`,
+    },
+    {
+      badge: "Silabus Pembelajaran",
+      titleStart: "Kuasai Logika & Analisis",
+      titleHighlight: `Untuk Siswa ${cityName}`,
+      desc: `Kami menyusun materi yang fokus pada fundamental berpikir. Bagi pelajar di ${cityName}, ini adalah kunci untuk menaklukkan soal-soal HOTS tanpa terjebak rumus cepat yang membingungkan.`,
+    },
+    {
+      badge: "Academic Framework",
+      titleStart: "Strategi Taktis",
+      titleHighlight: "Menghadapi TKA",
+      desc: `Lupakan cara belajar konvensional. Di ${cityName}, kami mengajarkan bagaimana membedah struktur soal TKA agar Anda bisa menjawab dengan presisi tinggi dalam waktu singkat.`,
+    },
+    {
+      badge: "Core Competency",
+      titleStart: "Fondasi Akademik",
+      titleHighlight: "Masa Depan",
+      desc: `Kurikulum ini tidak hanya untuk lulus ujian, tapi membangun pola pikir kritis yang berguna di bangku kuliah. Program terbaik untuk persiapan akademik siswa ${cityName}.`,
+    },
+    {
+      badge: "Intensive Syllabus",
+      titleStart: "Metode Belajar",
+      titleHighlight: "Terstruktur & Terukur",
+      desc: `Setiap modul dirancang untuk menutup celah pemahaman siswa. Dapatkan akses ke materi TKA paling update yang disesuaikan dengan standar kompetisi di ${cityName}.`,
+    },
+  ];
+
+  // Logic pemilihan variasi (Konsisten berdasarkan panjang string kota)
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
+  // ---------------------------------------------------------
+  // 2. DYNAMIC CURRICULUM DATA (INJECT CITY NAME)
+  // ---------------------------------------------------------
+  const curriculumData = [
+    {
+      title: "Literasi Bahasa & Verbal",
+      description: `Melatih pemahaman teks kompleks, penalaran makna tersirat, dan kemampuan menyimpulkan informasi secara kritis bagi siswa ${cityName}.`,
+      icon: BookOpenIcon,
+    },
+    {
+      title: "Penalaran Matematika",
+      description:
+        "Fokus pada logika numerik, identifikasi pola, dan penyelesaian masalah berbasis konsep dasar. Kami mengajarkan 'mengapa' rumusnya bekerja, bukan sekadar menghafalnya.",
+      icon: CalculatorIcon,
+    },
+    {
+      title: "Penalaran Umum & Logika",
+      description:
+        "Menguji kemampuan berpikir analitis, menarik kesimpulan silogisme, hubungan sebab-akibat, serta menguji konsistensi logika dalam argumen.",
+      icon: LightBulbIcon,
+    },
+    {
+      title: "Pemecahan Masalah Kontekstual",
+      description: `Latihan soal berbasis situasi nyata (real-world problems) untuk mengukur cara berpikir siswa ${cityName} yang sistematis, adaptif, dan solutif.`,
+      icon: PuzzlePieceIcon,
+    },
+    {
+      title: "Strategi Taktis & Manajemen Waktu",
+      description:
+        "Teknik membaca soal cepat (skimming/scanning), menentukan prioritas pengerjaan, dan trik menghindari jebakan soal untuk efisiensi skor maksimal.",
+      icon: ClockIcon,
+    },
+  ];
+
   return (
     <section
       className="py-24 bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins"
@@ -52,22 +100,19 @@ export default function KurikulumTKA() {
           <div className="flex items-center gap-3 mb-4">
             <span className="h-px w-12 bg-orange-500"></span>
             <span className="text-orange-600 dark:text-orange-500 text-xs font-bold tracking-[0.2em] uppercase">
-              Kurikulum Akademik 2025
+              {content.badge}
             </span>
           </div>
 
           <h2 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
-            TKA 2025: Bukan Sekadar Tes, <br />
+            {content.titleStart} <br />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-amber-500">
-              Tapi Peta Kemampuan Akademikmu.
+              {content.titleHighlight}
             </span>
           </h2>
 
-          <p className="text-sm md:text-md lg:text-base text-slate-600 dark:text-slate-400 leading-relaxed border-l-4 border-slate-200 dark:border-slate-800 ">
-            Tes Kemampuan Akademik (TKA) dirancang untuk mengukur cara berpikir,
-            bukan seberapa banyak kamu menghafal. Kurikulum ini membantu siswa
-            memahami pola soal, logika evaluasi, dan strategi menjawab secara
-            sistematis.
+          <p className="text-sm md:text-md lg:text-base text-slate-600 dark:text-slate-400 leading-relaxed border-l-4 border-slate-200 dark:border-slate-800 pl-4">
+            {content.desc}
           </p>
         </div>
 
@@ -115,8 +160,8 @@ export default function KurikulumTKA() {
           <div>
             <p className="text-sm md:text-base font-medium text-slate-800 dark:text-slate-200 italic">
               &quot;Nilai TKA bukan tentang siapa yang paling cepat, tapi siapa
-              yang paling tepat. Kami melatih presisi berpikir, bukan
-              spekulasi.&quot;
+              yang paling tepat. Kami melatih presisi berpikir siswa di{" "}
+              {cityName}, bukan spekulasi.&quot;
             </p>
           </div>
         </div>
@@ -124,8 +169,8 @@ export default function KurikulumTKA() {
         {/* --- 4. SOFT CTA (Closing) --- */}
         <div className="text-center pt-8 border-t border-slate-200 dark:border-slate-800">
           <p className="text-slate-600 text-sm md:text-md dark:text-slate-400 mb-2">
-            Dengan kurikulum yang tepat, TKA bukan lagi sesuatu yang
-            menakutkan—melainkan bisa dipahami dan dikuasai.
+            Dengan kurikulum yang tepat, TKA bukan lagi sesuatu yang menakutkan
+            bagi pelajar {cityName}—melainkan bisa dipahami dan dikuasai.
           </p>
         </div>
       </div>

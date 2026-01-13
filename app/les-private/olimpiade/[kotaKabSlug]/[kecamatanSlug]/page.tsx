@@ -284,9 +284,9 @@ export default async function OlimpiadePageKecamatan(props: {
       />
 
       <HeroOSN city={displayLocation} csNumber="6285887562039" />
-      <ProgramIntensifOSN />
-      <CurriculumOSN />
-      <FasilitasOSN />
+      <ProgramIntensifOSN city={displayLocation} />
+      <CurriculumOSN city={displayLocation} />
+      <FasilitasOSN city={displayLocation} />
 
       <KeunggulanLps />
       <VisiEndMisiLps />

@@ -1,14 +1,73 @@
-import React from "react";
+import { CheckIcon } from "@heroicons/react/20/solid";
 import {
+  AcademicCapIcon,
   CheckCircleIcon,
   MapPinIcon,
   VideoCameraIcon,
-  AcademicCapIcon,
 } from "@heroicons/react/24/outline";
-import { CheckIcon } from "@heroicons/react/20/solid";
 
-export default function ProgramTKA() {
-  // Data: Mata Pelajaran Pilihan
+interface Props {
+  city?: string;
+}
+
+export default function ProgramTKA({ city }: Props) {
+  // Fallback nama kota
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      badge: "Program Les Privat TKA",
+      titleStart: "Solusi Sukses Menghadapi",
+      titleHighlight: "Tes Kemampuan Akademik",
+      desc1: `LPS Education memahami kegelisahan siswa di ${cityName} dalam menghadapi format ujian TKA. Kami menghadirkan program khusus untuk persiapan matang dan strategis.`,
+      desc2:
+        "Kami melatih keterampilan berpikir kritis dan manajemen waktu untuk membangun kepercayaan diri siswa saat ujian.",
+    },
+    {
+      badge: "Bimbingan Belajar TKA",
+      titleStart: "Persiapan Ujian Akademik",
+      titleHighlight: `Terbaik di ${cityName}`,
+      desc1: `Dapatkan akses ke materi TKA terlengkap. Program ini dirancang bagi siswa ${cityName} yang ingin menembus passing grade tinggi di sekolah favorit.`,
+      desc2:
+        "Fokus kami adalah penguasaan konsep fundamental, bukan sekadar hafalan rumus cepat yang mudah dilupakan.",
+    },
+    {
+      badge: "Academic Potential",
+      titleStart: "Tingkatkan Skor TKA",
+      titleHighlight: "Secara Signifikan",
+      desc1: `Metode belajar efektif untuk pelajar ${cityName}. Tutor kami akan membimbing Anda membedah soal-soal TKA dari tingkat dasar hingga advance.`,
+      desc2:
+        "Setiap sesi disesuaikan dengan gaya belajar siswa untuk memastikan materi terserap maksimal.",
+    },
+    {
+      badge: "Intensive Tutoring",
+      titleStart: "Les Privat TKA",
+      titleHighlight: "Guru Datang ke Rumah",
+      desc1: `Layanan eksklusif bagi keluarga di ${cityName}. Kami menghadirkan suasana belajar kondusif di rumah Anda untuk persiapan tes akademik yang optimal.`,
+      desc2:
+        "Jadwal fleksibel dan laporan perkembangan berkala menjadi jaminan kualitas layanan kami.",
+    },
+    {
+      badge: "Exam Success",
+      titleStart: "Strategi Jitu",
+      titleHighlight: "Lolos Seleksi TKA",
+      desc1: `Kunci sukses menghadapi TKA adalah latihan terarah. Bergabunglah dengan program intensif kami di ${cityName} untuk hasil terbaik.`,
+      desc2:
+        "Kami menyediakan bank soal prediktif dan simulasi ujian yang mirip dengan kondisi aslinya.",
+    },
+  ];
+
+  // Logic pemilihan variasi
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
+  // ---------------------------------------------------------
+  // 2. DATA STATIC
+  // ---------------------------------------------------------
   const electiveSubjects = [
     "Matematika Lanjutan",
     "Fisika",
@@ -30,7 +89,6 @@ export default function ProgramTKA() {
     "Bahasa Mandarin",
   ];
 
-  // Data: Value Proposition
   const keyFeatures = [
     "Fokus pada penalaran & strategi soal HOTS",
     "Sistem privat 1 siswa 1 tutor (Personalized)",
@@ -44,27 +102,18 @@ export default function ProgramTKA() {
         {/* --- 1. HEADER SECTION --- */}
         <div className="max-w-4xl mb-16">
           <span className="block text-orange-600 dark:text-orange-500 font-bold text-sm tracking-widest uppercase mb-3">
-            Program Les Privat TKA
+            {content.badge}
           </span>
           <h2 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
-            Solusi Sukses Menghadapi <br />
+            {content.titleStart} <br />
             <span className="text-slate-900 dark:text-white">
-              Tes Kemampuan Akademik (TKA)
+              {content.titleHighlight}
             </span>
           </h2>
 
           <div className="space-y-4 text-sm md:text-md lg:text-base text-slate-700 dark:text-slate-400 leading-relaxed">
-            <p>
-              LPS Education memahami kegelisahan siswa dan orang tua dalam
-              menghadapi format ujian TKA. Oleh karena itu, kami menghadirkan
-              program khusus yang dirancang untuk membantu siswa SD, SMP, dan
-              SMA/SMK mempersiapkan diri secara matang dan strategis.
-            </p>
-            <p>
-              Bukan sekadar mengejar materi, kami melatih keterampilan berpikir
-              kritis, manajemen waktu, dan strategi pengerjaan soal untuk
-              membangun kepercayaan diri siswa saat ujian.
-            </p>
+            <p>{content.desc1}</p>
+            <p>{content.desc2}</p>
           </div>
 
           {/* Value List */}
@@ -92,15 +141,16 @@ export default function ProgramTKA() {
             </h3>
             <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed text-sm md:text-md lg:text-base">
               Sistem belajar tatap muka di mana guru privat datang ke rumah
-              siswa. Efektif untuk interaksi langsung dan pemantauan intensif.
+              siswa di {cityName}. Efektif untuk interaksi langsung dan
+              pemantauan intensif.
             </p>
             <div className="border-t border-slate-200 dark:border-slate-700 pt-4">
               <p className="text-xs font-bold text-slate-500 dark:text-slate-500 uppercase tracking-wide mb-2">
                 Area Jangkauan:
               </p>
               <p className="text-sm text-slate-700 dark:text-slate-300">
-                Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi), Bandung,
-                Bali, Medan, Semarang, Yogyakarta, dan Surabaya.
+                Prioritas: {cityName} dan sekitarnya. Juga melayani Jabodetabek,
+                Bandung, Surabaya, dan kota besar lainnya.
               </p>
             </div>
           </div>
@@ -114,15 +164,15 @@ export default function ProgramTKA() {
               2. Les Privat Online (Interaktif)
             </h3>
             <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed text-sm md:text-md lg:text-base">
-              Belajar tatap muka virtual via Zoom/Google Meet. Menggunakan papan
-              tulis digital dan metode interaktif yang fleksibel dari mana saja.
+              Belajar tatap muka virtual via Zoom/Google Meet. Solusi bagi siswa{" "}
+              {cityName} yang memiliki jadwal padat atau lokasi jauh.
             </p>
             <div className="border-t border-slate-200 dark:border-slate-700 pt-4">
               <p className="text-xs font-bold text-slate-500 dark:text-slate-500 uppercase tracking-wide mb-2">
                 Area Jangkauan:
               </p>
               <p className="text-sm text-slate-700 dark:text-slate-300">
-                Seluruh wilayah Indonesia (Sabang sampai Merauke) dan Siswa
+                Seluruh wilayah Indonesia (termasuk {cityName}) dan Siswa
                 Sekolah Internasional di Luar Negeri.
               </p>
             </div>
