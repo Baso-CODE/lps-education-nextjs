@@ -12,6 +12,7 @@ import VideoKarantina from "@/app/components/home/videoKarantina";
 import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
 import FasilitasSimakUI from "@/app/components/simakui/fasilitasSimakUI";
 import HeroSIMAKUI from "@/app/components/simakui/heroSimakUI";
+import KurikulumSimakUI from "@/app/components/simakui/kurikulumSimakUI";
 import PaketBelajarSimakUI from "@/app/components/simakui/paketBelajarSimakUI";
 import TesDanFaktaSIMAKUI from "@/app/components/simakui/testDanFaktaSimakUI";
 import { baseUrl } from "@/app/utils/config";
@@ -275,9 +276,10 @@ export default async function SimakUiPageKota(props: {
         strategy="beforeInteractive"
       />
       <HeroSIMAKUI city={displayCity} csNumber="6281311778441" />
-      <TesDanFaktaSIMAKUI />
-      <FasilitasSimakUI />
-      <PaketBelajarSimakUI />
+      <TesDanFaktaSIMAKUI city={displayCity} />
+      <KurikulumSimakUI city={displayCity} />
+      <FasilitasSimakUI city={displayCity} />
+      <PaketBelajarSimakUI city={displayCity} />
       <VisiEndMisiLps />
       <ProgramBelajarLps />
       <FiturDanLayanan />

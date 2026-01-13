@@ -1,15 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-// Base URL WhatsApp sesuai permintaan (sudah di-encode)
-const WA_BASE_URL =
-  "https://api.whatsapp.com/send?phone=6281311778441&text=Halo%20Kak%20Fina,%20saya%20tertarik%20dengan%20program%20belajar%20di%20LPS%20Education.%0A%0A%F0%9F%93%96%20Les%20Privat%20SD%20SMP%20SMA%20SIMAK%20UI%20OSN%20MAHASISWA%20CPNS%20%7C%20LPS%20EDUCATION%E2%9C%A8%0Ahttps%3A%2F%2Fapps.lesprivatmasukptn.com";
+interface Props {
+  city?: string;
+}
 
 interface PackageItem {
   title: string;
   sessions: string;
   icon: string;
-  waSuffix: string; // Tambahan pesan spesifik per paket
 }
 
 const packages: PackageItem[] = [
@@ -17,50 +16,88 @@ const packages: PackageItem[] = [
     title: "Silver Paket",
     sessions: "20 Sesi",
     icon: "/images/icon/paket/silver.webp",
-    waSuffix:
-      "%0A%0A*Saya%20tertarik%20mengambil%20Paket%20Silver%20(20%20Sesi)*",
   },
   {
     title: "Gold Paket",
     sessions: "40 Sesi",
     icon: "/images/icon/paket/gold.webp",
-    waSuffix:
-      "%0A%0A*Saya%20tertarik%20mengambil%20Paket%20Gold%20(40%20Sesi)*",
   },
   {
     title: "Platinum Paket",
     sessions: "60 Sesi",
     icon: "/images/icon/paket/platinum.webp",
-    waSuffix:
-      "%0A%0A*Saya%20tertarik%20mengambil%20Paket%20Platinum%20(60%20Sesi)*",
   },
 ];
 
-export default function PaketBelajarSimakUI() {
+export default function PaketBelajarSimakUI({ city }: Props) {
+  // Fallback city name
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      titleStart: "Paket Belajar",
+      titleHighlight: "Simak UI Terbaik",
+      desc: `PAKET didasarkan pada jumlah sesi yang akan diambil oleh siswa di ${cityName}. Siswa dapat memilih komposisi sesi berdasarkan prioritas, apakah fokus Simak UI saja atau kombinasi dengan ujian lain.`,
+    },
+    {
+      titleStart: "Biaya Les Privat",
+      titleHighlight: `SIMAK UI ${cityName}`,
+      desc: `Kami menawarkan fleksibilitas bagi warga ${cityName}. Program dapat disesuaikan dengan budget dan target jurusan. Konsultasikan kebutuhan Anda untuk mendapatkan rekomendasi sesi terbaik.`,
+    },
+    {
+      titleStart: "Program Intensif",
+      titleHighlight: "Masuk UI (SIMAK)",
+      desc: `Khusus persiapan di ${cityName}, paket didasarkan pada target belajar. Anda dapat mengombinasikan materi TPA, Bahasa Inggris, dan Kemampuan Dasar sesuai kelemahan yang ingin diperbaiki.`,
+    },
+    {
+      titleStart: "Daftar Paket &",
+      titleHighlight: "Sesi Belajar UI",
+      desc: `Tentukan sendiri intensitas belajar Anda. Pelajar di ${cityName} disarankan mengambil paket sesuai sisa waktu menuju ujian agar materi dapat terkejar secara efektif.`,
+    },
+    {
+      titleStart: "Investasi Pendidikan",
+      titleHighlight: `Area ${cityName}`,
+      desc: `Raih kursi UI impian dengan strategi biaya yang efisien. Paket sesi kami dirancang untuk memberikan dampak maksimal bagi persiapan akademik siswa ${cityName}.`,
+    },
+  ];
+
+  // Logic pemilihan variasi (Konsisten berdasarkan panjang string kota)
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
+  // ---------------------------------------------------------
+  // 2. HELPER: DYNAMIC WA LINK
+  // ---------------------------------------------------------
+  const generateWaLink = (pkgTitle: string, pkgSessions: string) => {
+    const phone = "6281311778441";
+    // Pesan otomatis: "Halo Kak Fina, saya dari [Kota] tertarik Paket Silver..."
+    const message = `Halo Kak Fina, saya dari *${cityName}*.%0A%0ASaya tertarik mengambil *${pkgTitle} (${pkgSessions})* untuk persiapan SIMAK UI di LPS Education.%0A%0AMohon infonya.`;
+
+    return `https://api.whatsapp.com/send?phone=${phone}&text=${message}`;
+  };
+
   return (
     <section className="py-10 md:py-12 bg-slate-50 dark:bg-slate-950 transition-colors duration-300 font-poppins">
-      <div className="container-all mx-auto ">
+      <div className="container-all mx-auto">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">
-            Paket Belajar
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight px-4">
+            {content.titleStart}{" "}
             <span className="text-orange-500 dark:text-orange-400">
-              Simak UI
-            </span>{" "}
-            Terbaik
+              {content.titleHighlight}
+            </span>
           </h2>
-          <p className="text-sm md:text-[0.95rem] text-slate-700 dark:text-slate-400 max-w-6xl mx-auto leading-relaxed">
-            PAKET didasarkan pada jumlah sesi yang akan diambil oleh siswa.
-            Siswa dapat memilih komposisi sesi berdasarkan pada prioritas Ujian
-            Masuk PTN yang akan diambil. Apakah fokus pada Simak UI saja, atau
-            ada kombinasi sesi dengan Ujian lainnya. Program dapat disesuaikan
-            dan Anda dapat berkonsultasi lebih detail untuk mendapatkan arahan
-            dan rekomendasi sesi terbaik.
+          <p className="text-sm md:text-[0.95rem] text-slate-700 dark:text-slate-400 max-w-6xl mx-auto leading-relaxed px-4">
+            {content.desc}
           </p>
         </div>
 
         {/* Grid Paket */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 px-4">
           {packages.map((pkg, index) => (
             <div
               key={index}
@@ -69,7 +106,8 @@ export default function PaketBelajarSimakUI() {
               <div className="relative w-24 h-24 mb-6 transition-transform duration-300 group-hover:scale-110">
                 <Image
                   src={pkg.icon}
-                  alt={`Ikon ${pkg.title}`}
+                  // SEO Alt Text: "Ikon Silver Paket Simak UI Jakarta"
+                  alt={`Ikon ${pkg.title} Simak UI ${cityName}`}
                   fill
                   sizes="(max-width: 768px) 100px, 100px"
                   className="object-contain drop-shadow-md"
@@ -77,7 +115,7 @@ export default function PaketBelajarSimakUI() {
               </div>
 
               {/* Title & Sessions */}
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">
                 {pkg.title}
               </h3>
               <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-orange-50 dark:bg-orange-900/20 mb-8">
@@ -86,13 +124,14 @@ export default function PaketBelajarSimakUI() {
                 </span>
               </div>
 
-              {/* Divider (Optional Visual Separator) */}
+              {/* Divider */}
               <div className="w-full border-t border-slate-100 dark:border-slate-800 mb-8"></div>
 
               {/* CTA Button */}
               <div className="w-full mt-auto">
                 <Link
-                  href={`${WA_BASE_URL}${pkg.waSuffix}`}
+                  // Link WA Dinamis
+                  href={generateWaLink(pkg.title, pkg.sessions)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full text-center py-3.5 px-6 rounded-xl text-white font-bold text-sm bg-orange-500 hover:bg-orange-600 shadow-lg shadow-orange-500/30 hover:shadow-orange-500/40 transform transition-all duration-200 active:scale-95 dark:bg-orange-500 dark:hover:bg-orange-600">

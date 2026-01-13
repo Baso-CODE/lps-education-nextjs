@@ -8,8 +8,60 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 
-export default function KurikulumSimakUI() {
-  // Data Mata Ujian (Dikelompokkan agar rapi)
+interface Props {
+  city?: string;
+}
+
+export default function KurikulumSimakUI({ city }: Props) {
+  // Fallback
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      subtitle: "Academic Syllabus",
+      titleStart: "Kurikulum Program",
+      titleHighlight: "SIMAK UI",
+      desc: `Kurikulum disusun secara sistematis berdasarkan kisi-kisi resmi SIMAK UI dan dikembangkan oleh tim pengajar alumni UI untuk memaksimalkan peluang kelulusan siswa dari ${cityName}.`,
+    },
+    {
+      subtitle: "Learning Roadmap",
+      titleStart: "Peta Jalan Belajar",
+      titleHighlight: "Masuk UI",
+      desc: `Panduan belajar terstruktur bagi pelajar ${cityName} yang ingin menembus Universitas Indonesia. Fokus pada penguasaan materi fundamental hingga soal tingkat lanjut.`,
+    },
+    {
+      subtitle: "Excellence Program",
+      titleStart: "Silabus Bimbingan",
+      titleHighlight: "Intensif UI",
+      desc: `Kami menghadirkan materi pembelajaran yang adaptif sesuai kemampuan dasar siswa ${cityName}, mencakup seluruh subtes yang diujikan dalam SIMAK UI.`,
+    },
+    {
+      subtitle: "Strategic Preparation",
+      titleStart: "Materi & Strategi",
+      titleHighlight: "Lolos SIMAK",
+      desc: `Kombinasi pendalaman teori dan latihan soal prediktif. Dirancang khusus untuk membantu calon mahasiswa asal ${cityName} menghadapi persaingan ketat masuk UI.`,
+    },
+    {
+      subtitle: "UI Entrance Guide",
+      titleStart: "Sistem Belajar",
+      titleHighlight: "Privat SIMAK",
+      desc: `Metode pengajaran yang terbukti efektif meloloskan ratusan siswa. Dapatkan akses ke bank soal eksklusif dan pembahasan taktis langsung di ${cityName}.`,
+    },
+  ];
+
+  // Logic pemilihan variasi
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
+  // ---------------------------------------------------------
+  // 2. DATA STATIC
+  // ---------------------------------------------------------
+
+  // Data Mata Ujian
   const subjects = [
     {
       category: "Kemampuan Dasar (KD)",
@@ -37,11 +89,11 @@ export default function KurikulumSimakUI() {
     },
   ];
 
-  // Data Pendekatan Pembelajaran
+  // Data Pendekatan Pembelajaran (With Context Injection)
   const approaches = [
     {
       title: "Analisis Pola Soal SIMAK UI",
-      desc: "Bedah tuntas karakteristik soal SIMAK UI tahun-tahun sebelumnya untuk memahami pola pengujian dan jebakan jawaban.",
+      desc: `Bedah tuntas karakteristik soal SIMAK UI tahun-tahun sebelumnya untuk memahami pola pengujian dan jebakan jawaban bagi siswa ${cityName}.`,
     },
     {
       title: "Conceptual Understanding",
@@ -65,18 +117,16 @@ export default function KurikulumSimakUI() {
         {/* --- 1. HEADER SECTION --- */}
         <div className="max-w-3xl mb-20">
           <span className="block text-orange-600 dark:text-orange-500 font-bold text-sm tracking-widest uppercase mb-3">
-            Academic Syllabus
+            {content.subtitle}
           </span>
           <h2 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
-            Kurikulum Program{" "}
+            {content.titleStart}{" "}
             <span className="text-slate-900 dark:text-white underline decoration-orange-500 decoration-4 underline-offset-4">
-              SIMAK UI
+              {content.titleHighlight}
             </span>
           </h2>
           <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Kurikulum disusun secara sistematis berdasarkan kisi-kisi resmi
-            SIMAK UI dan dikembangkan oleh tim pengajar alumni Universitas
-            Indonesia untuk memaksimalkan peluang kelulusan Anda.
+            {content.desc}
           </p>
         </div>
 
@@ -141,9 +191,10 @@ export default function KurikulumSimakUI() {
             {/* Note Tambahan */}
             <div className="mt-10 p-6 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg">
               <p className="text-sm text-slate-500 dark:text-slate-400 italic">
-                *Program belajar bersifat <strong>Personalized (Privat)</strong>
-                . Kurikulum akan disesuaikan dengan jurusan tujuan
-                (Saintek/Soshum) dan kecepatan belajar siswa.
+                *Program belajar di {cityName} bersifat{" "}
+                <strong>Personalized (Privat)</strong>. Kurikulum akan
+                disesuaikan dengan jurusan tujuan (Saintek/Soshum) dan kecepatan
+                belajar siswa.
               </p>
             </div>
           </div>
@@ -160,8 +211,8 @@ export default function KurikulumSimakUI() {
                 Tim Penyusun
               </h5>
               <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Disusun langsung oleh Alumni Universitas Indonesia (UI) &
-                Praktisi Pendidikan.
+                Disusun langsung oleh Alumni Universitas Indonesia (UI) untuk
+                membimbing siswa di {cityName}.
               </p>
             </div>
           </div>
