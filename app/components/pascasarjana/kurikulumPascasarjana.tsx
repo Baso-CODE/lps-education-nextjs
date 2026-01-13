@@ -5,7 +5,58 @@ import {
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 
-export default function KurikulumPascasarjana() {
+interface Props {
+  city?: string;
+}
+
+export default function KurikulumPascasarjana({ city }: Props) {
+  // Fallback nama kota
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      titleStart: "Kurikulum yang Dirancang untuk",
+      titleHighlight: "Otak Dewasa & Jadwal Padat",
+      desc1: `Kami paham, kuliah pascasarjana bukan soal hafalan mati. Ini tentang logika, manajemen waktu, dan bagaimana tetap waras menjelang ujian masuk S2/S3.`,
+      desc2: `Karena itu, Kurikulum Les Privat Pascasarjana LPS Education di ${cityName} disusun ringkas, tajam, dan langsung menusuk ke inti persoalan.`,
+    },
+    {
+      titleStart: "Strategi Belajar",
+      titleHighlight: "Efektif & Efisien",
+      desc1: `Bagi profesional di ${cityName}, waktu adalah aset paling berharga. Anda tidak butuh teori bertele-tele, Anda butuh strategi taktis.`,
+      desc2: `Kurikulum kami memotong semua materi yang tidak relevan, fokus 100% pada apa yang akan keluar di ujian TPA & TOEFL.`,
+    },
+    {
+      titleStart: "Metode Pembelajaran",
+      titleHighlight: "Tingkat Lanjut",
+      desc1: `Persiapan S2 & S3 membutuhkan pendekatan berbeda. Lupakan cara belajar menghafal ala SMA. Di sini, kita bicara analisis dan nalar kritis.`,
+      desc2: `Program khusus area ${cityName} ini dirancang untuk memaksimalkan potensi akademik Anda dalam waktu singkat.`,
+    },
+    {
+      titleStart: "Silabus Bimbingan",
+      titleHighlight: "Tesis & Disertasi",
+      desc1: `Menulis karya ilmiah butuh struktur berpikir yang kuat. Kami membantu Anda merapikan ide, bukan sekadar mengoreksi typo.`,
+      desc2: `Dapatkan pendampingan metodologi penelitian yang solid dari mentor S3 kami untuk mahasiswa ${cityName}.`,
+    },
+    {
+      titleStart: "Peta Jalan Menuju",
+      titleHighlight: "Gelar Master & Doktor",
+      desc1: `Perjalanan akademik level tinggi dimulai dari persiapan yang matang. Kami siapkan roadmap belajar yang terukur untuk Anda.`,
+      desc2: `Layanan les privat pascasarjana di ${cityName} dengan kurikulum adaptif sesuai target kampus tujuan.`,
+    },
+  ];
+
+  // Logic pemilihan variasi
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
+  // ---------------------------------------------------------
+  // 2. CURRICULUM MODULES
+  // ---------------------------------------------------------
   const modules = [
     {
       step: "01",
@@ -28,8 +79,7 @@ export default function KurikulumPascasarjana() {
       title: "Simulasi & Mental Game",
       academicDesc:
         "Simulasi ujian masuk S2/S3 (SIMAK UI/Ujian Mandiri) dengan limitasi waktu nyata (Time Management Strategy).",
-      wittyNote:
-        "Karena pintar saja tidak cukup kalau Anda panik di menit ke-10. Kami melatih ketenangan di bawah tekanan.",
+      wittyNote: `Karena pintar saja tidak cukup kalau Anda panik di menit ke-10. Kami melatih ketenangan di bawah tekanan ujian.`,
     },
     {
       step: "04",
@@ -48,22 +98,19 @@ export default function KurikulumPascasarjana() {
       <div className="container-all mx-auto">
         {/* --- 1. HEADER SECTION (THE HOOK) --- */}
         <div className="text-center mb-20">
-          <h2 className="text-2xl md:text-3xl  font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
-            Kurikulum yang Dirancang untuk <br className="hidden md:block" />
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
+            {content.titleStart} <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-amber-500">
-              Otak Dewasa & Jadwal Padat
+              {content.titleHighlight}
             </span>
           </h2>
 
           <div className="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto space-y-4">
             <p className="text-slate-800 dark:text-slate-300">
-              Kami paham, kuliah pascasarjana bukan soal hafalan mati. Ini
-              tentang logika, manajemen waktu, dan bagaimana tetap waras
-              menjelang ujian.
+              {content.desc1}
             </p>
-            <p className=" text-slate-800 dark:text-slate-300">
-              Karena itu, Kurikulum Les Privat Pascasarjana LPS Education
-              disusun ringkas, tajam, dan langsung menusuk ke inti persoalan.
+            <p className="text-slate-800 dark:text-slate-300">
+              {content.desc2}
             </p>
           </div>
         </div>
@@ -134,7 +181,8 @@ export default function KurikulumPascasarjana() {
                 Masih ragu apakah cocok dengan target kampus Anda?
               </p>
               <Link
-                href="/konsultasi"
+                href={`https://wa.me/6285887562039?text=Halo%20Admin,%20saya%20tertarik%20konsultasi%20kurikulum%20Pascasarjana%20di%20${cityName}.`}
+                target="_blank"
                 className="group flex items-center justify-center gap-2 w-full md:w-auto px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold transition-all hover:shadow-lg hover:-translate-y-1">
                 Konsultasi Kurikulum
                 <ArrowLongRightIcon className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

@@ -14,6 +14,7 @@ import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
 import FasilitasPascaSarjana from "@/app/components/pascasarjana/fasilitasPascasarjana";
 import HeroPascasarjana from "@/app/components/pascasarjana/heroPascasarjana";
 import KurikulumPascasarjana from "@/app/components/pascasarjana/kurikulumPascasarjana";
+
 import PaketBelajarPascasarjana from "@/app/components/pascasarjana/paketBelajarPascasarjana";
 import ProgramIntensifPascasarjana from "@/app/components/pascasarjana/programIntensifPascasarjana";
 import { baseUrl } from "@/app/utils/config";
@@ -274,12 +275,11 @@ export default async function PascasarjanaPageKota(props: {
         strategy="beforeInteractive"
       />
 
-      <HeroPascasarjana csNumber="6285887562039" />
-
-      <FasilitasPascaSarjana />
-      <ProgramIntensifPascasarjana />
-      <KurikulumPascasarjana />
-      <PaketBelajarPascasarjana />
+      <HeroPascasarjana csNumber="6285887562039" city={displayCity} />
+      <FasilitasPascaSarjana city={displayCity} />
+      <ProgramIntensifPascasarjana city={displayCity} />
+      <KurikulumPascasarjana city={displayCity} />
+      <PaketBelajarPascasarjana city={displayCity} />
 
       <KeunggulanLps />
       <VisiEndMisiLps />
