@@ -293,12 +293,12 @@ export default async function OlimpiadePageKecamatan(props: {
       <ProgramBelajarLps />
       <FiturDanLayanan />
       <VideoKarantina />
-      <ProfileTutor />
+      <ProfileTutor city={displayLocation} />
       <UnivPengajarLps />
-      <AlumniLpsNew />
+      <AlumniLpsNew city={displayLocation} />
       <GaleryBelajarSiswa />
-      <SuccessStory />
-      <GalleryAlumni />
+      <SuccessStory cityProp={displayLocation} />
+      <GalleryAlumni cityProp={displayLocation} />
       <ListSiswaLPS />
     </>
   );

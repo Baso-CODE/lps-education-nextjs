@@ -277,14 +277,14 @@ export default async function UtbkPageKota(props: {
       <MataPelajaranLPS city={displayCity} />
       <PerbedaanSNBPdanSNBT />
       <VideoKarantina />
-      <ProfileTutor />
+      <ProfileTutor city={displayCity} />
       <UnivPengajarLps />
-      <AlumniLpsNew />
+      <AlumniLpsNew city={displayCity} />
       <GaleryBelajarSiswa />
       {/* <TestimoniWaSlider /> */}
       <SuccessStory cityProp={displayCity} />
       <MateriUTBK />
-      <GalleryAlumni />
+      <GalleryAlumni cityProp={displayCity} />
       <ListSiswaLPS />
     </>
   );

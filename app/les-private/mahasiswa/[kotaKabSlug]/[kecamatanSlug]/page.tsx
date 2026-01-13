@@ -288,13 +288,13 @@ export default async function MahasiswaPageKecamatan(props: {
       <ProgramBelajarLps />
       <FiturDanLayanan />
       <VideoKarantina />
-      <ProfileTutor />
+      <ProfileTutor city={displayLocation} />
       <UnivPengajarLps />
-      <AlumniLpsNew />
+      <AlumniLpsNew city={displayLocation} />
       <GaleryBelajarSiswa />
-      <SuccessStory />
+      <SuccessStory cityProp={displayLocation} />
       <MateriUTBK />
-      <GalleryAlumni />
+      <GalleryAlumni cityProp={displayLocation} />
       <ListSiswaLPS />
     </>
   );

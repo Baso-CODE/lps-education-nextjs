@@ -284,12 +284,12 @@ export default async function OlimpiadePageKotaKab(props: {
       <ProgramBelajarLps />
       <FiturDanLayanan />
       <VideoKarantina />
-      <ProfileTutor />
+      <ProfileTutor city={displayCity} />
       <UnivPengajarLps />
-      <AlumniLpsNew />
+      <AlumniLpsNew city={displayCity} />
       <GaleryBelajarSiswa />
-      <SuccessStory />
-      <GalleryAlumni />
+      <SuccessStory cityProp={displayCity} />
+      <GalleryAlumni cityProp={displayCity} />
       <ListSiswaLPS />
     </>
   );

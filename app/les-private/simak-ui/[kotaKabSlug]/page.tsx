@@ -284,13 +284,13 @@ export default async function SimakUiPageKota(props: {
       <ProgramBelajarLps />
       <FiturDanLayanan />
       <VideoKarantina />
-      <ProfileTutor />
+      <ProfileTutor city={displayCity} />
       <UnivPengajarLps />
-      <AlumniLpsNew />
+      <AlumniLpsNew city={displayCity} />
       <GaleryBelajarSiswa />
-      <SuccessStory />
+      <SuccessStory cityProp={displayCity} />
       <MateriUTBK />
-      <GalleryAlumni />
+      <GalleryAlumni cityProp={displayCity} />
       <ListSiswaLPS />
     </>
   );

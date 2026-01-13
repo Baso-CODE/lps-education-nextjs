@@ -290,15 +290,15 @@ export default async function SNBTUTBKPageKecamatan(props: {
       <MataPelajaranLPS city={displayLocation} />
       <PerbedaanSNBPdanSNBT />
       <VideoKarantina />
-      <ProfileTutor />
+      <ProfileTutor city={displayLocation} />
       <UnivPengajarLps />
-      <AlumniLpsNew />
+      <AlumniLpsNew city={displayLocation} />
       <GaleryBelajarSiswa />
       {/* <TestimoniWaSlider /> */}
 
       <SuccessStory cityProp={displayLocation} />
       <MateriUTBK />
-      <GalleryAlumni />
+      <GalleryAlumni cityProp={displayLocation} />
       <ListSiswaLPS />
     </>
   );
