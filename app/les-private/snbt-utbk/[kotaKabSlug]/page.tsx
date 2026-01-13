@@ -273,8 +273,8 @@ export default async function UtbkPageKota(props: {
         strategy="beforeInteractive"
       />
       <HeroUTBK city={displayCity} csNumber="6285774023474" />
-      <TigaJalurMasukPTN />
-      <MataPelajaranLPS />
+      <TigaJalurMasukPTN city={displayCity} />
+      <MataPelajaranLPS city={displayCity} />
       <PerbedaanSNBPdanSNBT />
       <VideoKarantina />
       <ProfileTutor />

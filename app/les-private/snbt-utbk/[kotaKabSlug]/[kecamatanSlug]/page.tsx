@@ -286,8 +286,8 @@ export default async function SNBTUTBKPageKecamatan(props: {
         strategy="beforeInteractive"
       />
       <HeroUTBK city={displayLocation} csNumber="6285774023474" />
-      <TigaJalurMasukPTN />
-      <MataPelajaranLPS />
+      <TigaJalurMasukPTN city={displayLocation} />
+      <MataPelajaranLPS city={displayLocation} />
       <PerbedaanSNBPdanSNBT />
       <VideoKarantina />
       <ProfileTutor />

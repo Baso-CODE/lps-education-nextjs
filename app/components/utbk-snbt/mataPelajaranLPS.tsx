@@ -8,6 +8,10 @@ import {
 } from "@heroicons/react/24/outline";
 import React from "react";
 
+interface Props {
+  city?: string;
+}
+
 interface CategoryGroup {
   name: string;
   icon: React.ElementType;
@@ -91,7 +95,49 @@ const subjectCategories: CategoryGroup[] = [
   },
 ];
 
-export default function MataPelajaranLPS() {
+export default function MataPelajaranLPS({ city }: Props) {
+  // ---------------------------------------------------------
+  // LOGIC VARIASI JUDUL (SEO STRATEGY)
+  // ---------------------------------------------------------
+
+  // Fallback jika city undefined
+  const cityName = city || "Indonesia";
+
+  // Kita buat objek variasi agar struktur H2 (Atas & Bawah/Highlight) tetap terjaga desainnya
+  const headerVariations = [
+    {
+      top: "Cakupan Mata Pelajaran &",
+      highlight: `Program Akademik di ${cityName}`,
+      desc: `Solusi belajar komprehensif dari tingkat dasar hingga persiapan UTBK. Kami siap mendukung ambisi akademik siswa di ${cityName}.`,
+    },
+    {
+      top: "Pilihan Materi Les Privat",
+      highlight: `Terlengkap di Kota ${cityName}`,
+      desc: `Dapatkan akses ke kurikulum terbaik yang mencakup seluruh mapel sekolah dan tes masuk PTN khusus bagi pelajar ${cityName}.`,
+    },
+    {
+      top: "Kurikulum Bimbingan Belajar",
+      highlight: `LPS Education Area ${cityName}`,
+      desc: `Kami menyusun silabus pembelajaran yang adaptif sesuai kebutuhan sekolah dan target universitas impian siswa ${cityName}.`,
+    },
+    {
+      top: "Siap Hadapi Ujian Sekolah",
+      highlight: `Bersama Tutor ${cityName}`,
+      desc: `Dari Matematika hingga Bahasa Asing, temukan mentor yang tepat di ${cityName} untuk meningkatkan nilai rapor dan prestasi Anda.`,
+    },
+    {
+      top: "Program Studi & Mapel",
+      highlight: `Unggulan di ${cityName}`,
+      desc: `Fokus pada penguasaan konsep fundamental. Lihat daftar mata pelajaran yang kami tawarkan untuk area layanan ${cityName} dan sekitarnya.`,
+    },
+  ];
+
+  // Pilih index berdasarkan panjang karakter kota (Konsisten per kota)
+  // Jika city kosong, default ke index 0
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
   return (
     <section
       className="relative py-24 overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300 font-poppins"
@@ -111,15 +157,18 @@ export default function MataPelajaranLPS() {
           <span className="inline-block py-1 px-3 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-xs font-bold tracking-widest uppercase mb-4 shadow-sm">
             Curriculum Overview
           </span>
+
+          {/* Dynamic H2 */}
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight leading-tight">
-            Cakupan Mata Pelajaran & <br />
+            {content.top} <br />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-500 to-amber-500">
-              Program Akademik LPS Education
+              {content.highlight}
             </span>
           </h2>
+
+          {/* Dynamic Description */}
           <p className="text-md md:text-base text-slate-800 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Solusi belajar komprehensif dari tingkat dasar, persiapan UTBK,
-            hingga tes internasional. Kami siap mendukung ambisi akademik Anda.
+            {content.desc}
           </p>
         </div>
 
@@ -156,7 +205,7 @@ export default function MataPelajaranLPS() {
           <div className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-700/50 text-center">
             <p className="text-slate-500 dark:text-slate-400 italic">
               &quot;Dan mata pelajaran lainnya dapat disesuaikan dengan
-              kebutuhan spesifik &amp; kurikulum siswa.&quot;
+              kebutuhan spesifik &amp; kurikulum siswa di {cityName}.&quot;
             </p>
             <div className="mt-4 flex justify-center space-x-1">
               <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
