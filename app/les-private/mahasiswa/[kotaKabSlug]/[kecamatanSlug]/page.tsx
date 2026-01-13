@@ -282,8 +282,8 @@ export default async function MahasiswaPageKecamatan(props: {
       />
       <HeroMahasiswa city={displayLocation} csNumber="6285887562039" />
       <InfoProgramMahasiswa city={displayLocation} />
-      <LayananLPSMahasiswa />
-      <PaketBelajarMahasiswa />
+      <LayananLPSMahasiswa city={displayLocation} />
+      <PaketBelajarMahasiswa city={displayLocation} />
       <VisiEndMisiLps />
       <ProgramBelajarLps />
       <FiturDanLayanan />

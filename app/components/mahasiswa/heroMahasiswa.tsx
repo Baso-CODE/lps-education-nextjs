@@ -19,10 +19,59 @@ export default function HeroMahasiswa({
   city,
   csNumber = "6285887562039",
 }: HeroMahasiswaProps) {
-  // Logic Text Lokasi
-  const locationText = city ? `di ${city}` : "di Indonesia";
+  // Fallback City
+  const cityName = city || "Indonesia";
 
-  // Key Points Data
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI KONTEN)
+  // ---------------------------------------------------------
+  const variations = [
+    {
+      badge: "Program Les Privat Mahasiswa",
+      h1Start: "Solusi Akademik &",
+      h1Highlight: "Perbaikan IPK",
+      h2Start: "Bimbingan Belajar Universitas",
+      desc: `Menghadapi mata kuliah sulit atau kendala IPK rendah? Dapatkan pendampingan personal dari tutor ahli di ${cityName} untuk meningkatkan performa akademik Anda.`,
+    },
+    {
+      badge: "Partner Sukses Kuliah",
+      h1Start: "Bimbingan Skripsi &",
+      h1Highlight: "Tesis Mahasiswa",
+      h2Start: "Konsultasi Akademik",
+      desc: `Jangan biarkan tugas akhir menghambat kelulusan. Kami menyediakan mentor S2/S3 di ${cityName} untuk membimbing penulisan Skripsi, Tesis, dan Jurnal.`,
+    },
+    {
+      badge: "Les Privat Mata Kuliah",
+      h1Start: "Taklukkan Matkul",
+      h1Highlight: "Sulit & Ujian",
+      h2Start: "Tutor Datang ke Rumah",
+      desc: `Persiapan UAS/UTS atau mata kuliah momok (Kalkulus, Akuntansi, Mekanika)? Panggil tutor terbaik kami di ${cityName} untuk belajar intensif.`,
+    },
+    {
+      badge: "Mentor Akademik Profesional",
+      h1Start: "Boost Nilai &",
+      h1Highlight: "Prestasi Kuliah",
+      h2Start: "Privat Mahasiswa",
+      desc: `Layanan les privat khusus mahasiswa di ${cityName}. Metode belajar one-on-one yang fokus pada pemahaman konsep dan penyelesaian masalah studi.`,
+    },
+    {
+      badge: "Bimbingan Belajar Kampus",
+      h1Start: "Raih Predikat",
+      h1Highlight: "Cumlaude",
+      h2Start: "Pendampingan Belajar",
+      desc: `Maksimalkan potensi akademik Anda. Dari semester awal hingga akhir, kami siap menjadi partner belajar terpercaya bagi mahasiswa ${cityName}.`,
+    },
+  ];
+
+  // Logic pemilihan variasi (Konsisten berdasarkan panjang karakter kota)
+  const seed = city ? city.length : 0;
+  const index = seed % variations.length;
+  const content = variations[index];
+
+  // ---------------------------------------------------------
+  // 2. DATA STATIC & HELPER
+  // ---------------------------------------------------------
+
   const keyPoints = [
     { text: "Pendampingan Mata Kuliah Sulit", icon: BeakerIcon },
     { text: "Tutor Praktisi & Akademisi (S2/S3)", icon: AcademicCapIcon },
@@ -30,10 +79,12 @@ export default function HeroMahasiswa({
     { text: "Jadwal Fleksibel (Online/Offline)", icon: ClockIcon },
   ];
 
+  // WA Link Dynamic
+  const waLink = `https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20mahasiswa%20dari%20*${cityName}*%20ingin%20konsultasi%20les%20privat.%0AMohon%20infonya.`;
+
   return (
     <section className="relative overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins">
       {/* --- BACKGROUND ACCENTS --- */}
-      {/* Subtle geometric blurs for modern feel */}
       <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-150 h-150 bg-slate-100 dark:bg-slate-900 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-125 h-125 bg-orange-50 dark:bg-orange-900/10 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
 
@@ -41,37 +92,33 @@ export default function HeroMahasiswa({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-6 items-center">
           {/* --- LEFT COLUMN: TEXT CONTENT --- */}
           <div className="flex flex-col space-y-8 order-2 lg:order-1 text-center lg:text-left">
-            {/* Badge (Eyebrow) */}
+            {/* Badge (Dynamic) */}
             <div className="inline-flex justify-center lg:justify-start">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-orange-50 dark:bg-orange-900/30 border border-orange-100 dark:border-orange-800 text-orange-700 dark:text-orange-400 text-xs font-bold tracking-wide uppercase shadow-sm">
                 <AcademicCapIcon className="w-4 h-4 mr-2" />
-                Program Les Privat Mahasiswa
+                {content.badge}
               </span>
             </div>
 
-            {/* Main Heading H1 */}
+            {/* Main Heading H1 (Dynamic) */}
             <div className="space-y-4">
-              <h1 className="text-2xl sm:text-3xl  font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight">
-                Solusi Akademik & <br className="hidden lg:block" />
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight">
+                {content.h1Start} <br className="hidden lg:block" />
                 <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-amber-500">
-                  Perbaikan IPK
-                </span>{" "}
-                Mahasiswa
+                  {content.h1Highlight}
+                </span>
               </h1>
               <h2 className="text-xl font-medium text-slate-600 dark:text-slate-300">
-                Les Privat Mahasiswa{" "}
+                {content.h2Start}{" "}
                 <span className="font-bold text-slate-800 dark:text-white border-b-2 border-orange-500">
-                  {locationText}
+                  {city ? `di ${city}` : "Terbaik"}
                 </span>
               </h2>
             </div>
 
-            {/* Description */}
+            {/* Description (Dynamic) */}
             <p className="md:text-[0.95rem] text-md text-slate-700 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Menghadapi mata kuliah sulit, persiapan ujian semester, atau
-              kendala dalam penyusunan tugas akhir? Dapatkan pendampingan
-              personal dari tutor ahli untuk meningkatkan performa akademik
-              Anda.
+              {content.desc}
             </p>
 
             {/* Key Points Grid */}
@@ -81,7 +128,7 @@ export default function HeroMahasiswa({
                   <div className="shrink-0 mt-1">
                     <CheckBadgeIcon className="w-5 h-5 text-orange-500 dark:text-orange-400" />
                   </div>
-                  <span className="text-sm sm:text-[0.95rem]  text-slate-700 dark:text-slate-200">
+                  <span className="text-sm sm:text-[0.95rem] text-slate-700 dark:text-slate-200">
                     {item.text}
                   </span>
                 </div>
@@ -91,9 +138,7 @@ export default function HeroMahasiswa({
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
               <Link
-                href={`https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20mahasiswa%20ingin%20konsultasi%20les%20privat%20${
-                  city ? "di " + city : ""
-                }`}
+                href={waLink}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-600 rounded-lg shadow-lg hover:bg-orange-700 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30">
                 <ChatBubbleLeftRightIcon className="w-5 h-5 mr-2" />
@@ -102,7 +147,7 @@ export default function HeroMahasiswa({
 
               <Link
                 href="#mata-kuliah"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300  border border-slate-300 dark:border-slate-700 rounded-lg hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 bg-slate-50 dark:bg-slate-900">
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 border border-slate-300 dark:border-slate-700 rounded-lg hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 bg-slate-50 dark:bg-slate-900">
                 Lihat Mata Kuliah
                 <ArrowLongRightIcon className="w-5 h-5 ml-2" />
               </Link>
@@ -121,15 +166,15 @@ export default function HeroMahasiswa({
             <div className="relative w-full max-w-lg aspect-4/5 md:aspect-square lg:aspect-4/5 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
               <Image
                 src="/images/hero/Mahasiswa.webp"
-                alt={`Les Privat Mahasiswa ${
-                  city ? "di " + city : ""
-                } - Pendampingan Kuliah`}
+                // SEO Alt Text Dynamic
+                alt={`Les Privat Mahasiswa di ${cityName} - Pendampingan Kuliah & Skripsi`}
                 fill
                 priority
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover hover:scale-105 transition-transform duration-700"
               />
 
-              {/* Overlay Gradient for Text Readability if needed */}
+              {/* Overlay Gradient */}
               <div className="absolute inset-0 bg-linear-to-t from-slate-900/60 via-transparent to-transparent opacity-60"></div>
             </div>
 
