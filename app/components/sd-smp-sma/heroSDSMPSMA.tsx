@@ -19,10 +19,59 @@ export default function HeroSDSmpSma({
   city,
   csNumber = "6285887562039",
 }: HeroSDSmpSmaProps) {
-  // Logic Text Lokasi
-  const locationText = city ? `di ${city}` : "Terbaik";
+  // Fallback nama kota
+  const cityName = city || "Indonesia";
 
-  // Data Keunggulan (Features)
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI KONTEN)
+  // ---------------------------------------------------------
+  const variations = [
+    {
+      badge: "Program Les Privat SD – SMP – SMA",
+      h1Start: "Raih Prestasi Akademik",
+      h1Highlight: "Impian Buah Hati",
+      h2Start: "Les Privat SD, SMP, SMA",
+      desc: `Kami memahami setiap anak di ${cityName} memiliki gaya belajar unik. LPS Education menghadirkan guru privat datang ke rumah untuk membantu siswa memahami materi sekolah lebih efektif.`,
+    },
+    {
+      badge: "Solusi Belajar Terbaik",
+      h1Start: "Tingkatkan Nilai",
+      h1Highlight: "Rapor Sekolah",
+      h2Start: "Bimbingan Belajar",
+      desc: `Jangan biarkan anak kesulitan belajar sendiri. Dapatkan pendampingan guru privat profesional di ${cityName} untuk jenjang SD hingga SMA dengan kurikulum yang personal.`,
+    },
+    {
+      badge: "Partner Pendidikan Anak",
+      h1Start: "Belajar Nyaman",
+      h1Highlight: "Di Rumah Sendiri",
+      h2Start: "Guru Privat Datang ke Rumah",
+      desc: `Layanan les privat terpercaya untuk area ${cityName}. Fokus pada pemahaman konsep, bukan sekadar hafalan. Siapkan anak menghadapi Ulangan Harian dan Ujian Sekolah.`,
+    },
+    {
+      badge: "Excellence Tutoring",
+      h1Start: "Sukses Ujian &",
+      h1Highlight: "Masuk Sekolah Favorit",
+      h2Start: "Privat Intensif",
+      desc: `Program belajar khusus siswa ${cityName}. Tutor kami siap membantu mengejar ketertinggalan materi dan meningkatkan motivasi belajar anak Anda dari rumah.`,
+    },
+    {
+      badge: "Bimbingan Belajar Personal",
+      h1Start: "Metode Belajar",
+      h1Highlight: "Yang Menyenangkan",
+      h2Start: "Jasa Les Privat",
+      desc: `Berikan yang terbaik untuk masa depan anak. Bergabunglah dengan ratusan orang tua di ${cityName} yang telah mempercayakan pendidikan putra-putrinya kepada kami.`,
+    },
+  ];
+
+  // Logic pemilihan variasi (Konsisten berdasarkan panjang karakter kota)
+  const seed = city ? city.length : 0;
+  const index = seed % variations.length;
+  const content = variations[index];
+
+  // ---------------------------------------------------------
+  // 2. DATA STATIC & HELPER
+  // ---------------------------------------------------------
+
   const features = [
     { text: "Guru Profesional & Terseleksi", icon: AcademicCapIcon },
     { text: "Pendekatan Personal (1-on-1)", icon: UserGroupIcon },
@@ -30,46 +79,45 @@ export default function HeroSDSmpSma({
     { text: "Kurikulum Nasional & Internasional", icon: CheckBadgeIcon },
   ];
 
+  // Link WA Dinamis
+  const waLink = `https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20dari%20*${cityName}*%20ingin%20konsultasi%20les%20privat%20SD/SMP/SMA.%0AMohon%20infonya.`;
+
   return (
-    <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300 min- font-poppins">
+    <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-300 font-poppins">
       <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-200 h-200 bg-orange-100 dark:bg-orange-900/10 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-150 h-150 bg-blue-50 dark:bg-slate-900/50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
 
       <div className="container-all mx-auto py-12 lg:py-20 mt-8 md:mt-10 relative ">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12  items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* --- KIRI: KONTEN TEKS --- */}
           <div className="flex flex-col space-y-6 order-2 lg:order-1 text-center lg:text-left">
             {/* Badge (Eyebrow) */}
             <div className="inline-flex justify-center lg:justify-start">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/30 border border-orange-200 dark:border-orange-800 text-orange-700 dark:text-orange-400 text-xs font-bold tracking-wide uppercase shadow-sm">
-                <ShieldCheckIcon className="w-4 h-4 mr-2" /> Program Les Privat
-                SD – SMP – SMA
+                <ShieldCheckIcon className="w-4 h-4 mr-2" />
+                {content.badge}
               </span>
             </div>
 
-            {/* Headline Utama (H1) */}
+            {/* Headline Utama (H1 & H2 Dynamic) */}
             <div className="space-y-4">
-              <h1 className="text-2xl  md:text-4xl font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight">
-                Raih Prestasi Akademik <br className="hidden lg:block" />
+              <h1 className="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight">
+                {content.h1Start} <br className="hidden lg:block" />
                 <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-amber-500">
-                  Impian Buah Hati
+                  {content.h1Highlight}
                 </span>
               </h1>
               <h2 className="text-lg sm:text-xl font-medium text-slate-600 dark:text-slate-300">
-                Les Privat SD, SMP, SMA {locationText} dengan{" "}
-                <br className="hidden lg:block" />
+                {content.h2Start}{" "}
                 <span className="font-semibold text-slate-800 dark:text-slate-100 border-b-4 border-orange-400/30">
-                  Pendampingan Guru Profesional
+                  {city ? `di ${city}` : "Terbaik"}
                 </span>
               </h2>
             </div>
 
-            {/* Deskripsi */}
+            {/* Deskripsi (Dynamic) */}
             <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Kami memahami setiap anak memiliki gaya belajar unik. LPS
-              Education menghadirkan guru privat datang ke rumah maupun online
-              untuk membantu siswa memahami materi sekolah lebih efektif, aman,
-              dan menyenangkan.
+              {content.desc}
             </p>
 
             {/* List Keunggulan */}
@@ -89,11 +137,9 @@ export default function HeroSDSmpSma({
             </div>
 
             {/* Tombol CTA */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start ">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Link
-                href={`https://wa.me/${csNumber}?text=Halo%20LPS%20Education,%20saya%20ingin%20konsultasi%20les%20privat%20SD/SMP/SMA%20${
-                  city ? "di " + city : ""
-                }`}
+                href={waLink}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30">
                 <ChatBubbleLeftRightIcon className="w-5 h-5 mr-2" />
@@ -122,15 +168,14 @@ export default function HeroSDSmpSma({
             <div className="relative w-full max-w-xl aspect-4/5 md:aspect-square lg:aspect-5/5 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 bg-slate-200 dark:bg-slate-800">
               <Image
                 src="/images/hero/SD_SMP_SMA.webp"
-                alt={`Les Privat SD SMP SMA ${
-                  city ? "di " + city : ""
-                } - LPS Education`}
+                // SEO Alt Text Dynamic
+                alt={`Les Privat SD SMP SMA di ${cityName} - LPS Education`}
                 fill
                 priority
                 className="object-cover hover:scale-105 transition-transform duration-700"
               />
 
-              {/* Overlay Gradient halus di bawah gambar agar teks floating terbaca */}
+              {/* Overlay linear */}
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/50 to-transparent"></div>
             </div>
 

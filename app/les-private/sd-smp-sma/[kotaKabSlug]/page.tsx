@@ -276,10 +276,10 @@ export default async function SDSMPSMAPageKota(props: {
       />
 
       <HeroSDSmpSma city={displayCity} csNumber="6285887562039" />
-      <FasilitasSDSMPSMA />
-      <ProgramPilihan />
-      <ProgramIntensifSDSMPSMA />
-      <PaketBelajarSDSMPSMA />
+      <FasilitasSDSMPSMA city={displayCity} />
+      <ProgramPilihan city={displayCity} />
+      <ProgramIntensifSDSMPSMA city={displayCity} />
+      <PaketBelajarSDSMPSMA city={displayCity} />
 
       <KeunggulanLps />
       <VisiEndMisiLps />

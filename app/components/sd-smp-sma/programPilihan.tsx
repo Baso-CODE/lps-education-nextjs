@@ -9,6 +9,10 @@ import {
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 
+interface Props {
+  city?: string;
+}
+
 // --- DATA STRUKTUR PROGRAM ---
 const programOptions = [
   {
@@ -69,7 +73,51 @@ const programOptions = [
   },
 ];
 
-export default function ProgramPilihan() {
+export default function ProgramPilihan({ city }: Props) {
+  // Fallback nama kota
+  const cityName = city || "Indonesia";
+
+  // ---------------------------------------------------------
+  // 1. STRATEGI ANTI-DUPLIKAT (5 VARIASI HEADER)
+  // ---------------------------------------------------------
+  const headerVariations = [
+    {
+      badge: "Pilihan Paket Belajar",
+      titleStart: "Program Pilihan",
+      titleHighlight: "Bimbel & Les Privat",
+      desc: `LPS Education menyediakan berbagai opsi program belajar fleksibel bagi siswa di ${cityName}. Sesuaikan target akademik mulai dari pendampingan harian hingga persiapan ujian krusial.`,
+    },
+    {
+      badge: "Layanan Edukasi",
+      titleStart: "Katalog Program",
+      titleHighlight: "Bimbingan Belajar",
+      desc: `Kami hadir di ${cityName} dengan solusi pendidikan lengkap. Pilih program yang sesuai dengan kebutuhan putra-putri Anda untuk jenjang SD, SMP, maupun SMA.`,
+    },
+    {
+      badge: "Academic Programs",
+      titleStart: "Jenis Program",
+      titleHighlight: "Privat Intensif",
+      desc: `Maksimalkan potensi anak dengan metode belajar yang tepat. Tutor kami di ${cityName} siap membimbing siswa melalui program-program unggulan berikut ini.`,
+    },
+    {
+      badge: "Study Plan",
+      titleStart: "Rencana Belajar",
+      titleHighlight: "Siswa Sekolah",
+      desc: `Setiap siswa memiliki kebutuhan berbeda. Temukan program spesifik untuk area ${cityName} yang fokus pada perbaikan nilai, persiapan ujian, atau penguasaan materi.`,
+    },
+    {
+      badge: "Tutoring Services",
+      titleStart: "Menu Layanan",
+      titleHighlight: "Les Privat",
+      desc: `Daftar lengkap layanan pendidikan LPS Education untuk wilayah ${cityName}. Kami berkomitmen memberikan pendampingan akademik terbaik bagi buah hati Anda.`,
+    },
+  ];
+
+  // Logic pemilihan variasi (Konsisten berdasarkan panjang string kota)
+  const seed = city ? city.length : 0;
+  const index = seed % headerVariations.length;
+  const content = headerVariations[index];
+
   return (
     <section
       className="py-24 bg-slate-50 dark:bg-slate-950 transition-colors duration-300 font-poppins"
@@ -78,19 +126,17 @@ export default function ProgramPilihan() {
         {/* --- 1. HEADER SECTION --- */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block py-1 px-3 rounded-full bg-orange-100 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 text-xs font-bold tracking-widest uppercase mb-4 border border-orange-200 dark:border-orange-800">
-            Pilihan Paket Belajar
+            {content.badge}
           </span>
           <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">
-            Program Pilihan{" "}
+            {content.titleStart}{" "}
             <span className="text-orange-600 dark:text-orange-500">
-              Bimbel & Les Privat
+              {content.titleHighlight}
             </span>{" "}
             <br className="hidden md:block" /> SD, SMP, dan SMA
           </h2>
           <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            LPS Education menyediakan berbagai opsi program belajar fleksibel
-            yang dapat disesuaikan dengan target akademik siswa, mulai dari
-            pendampingan harian hingga persiapan ujian krusial.
+            {content.desc}
           </p>
         </div>
 
@@ -151,8 +197,7 @@ export default function ProgramPilihan() {
                 Bingung memilih program yang tepat?
               </h4>
               <p className="text-slate-600 dark:text-slate-400 text-base">
-                Konsultasikan kondisi belajar dan kebutuhan akademik anak Anda
-                bersama{" "}
+                Konsultasikan kondisi belajar anak Anda di {cityName} bersama{" "}
                 <span className="font-semibold text-orange-600">
                   Konsultan Akademik LPS Education
                 </span>
@@ -161,10 +206,11 @@ export default function ProgramPilihan() {
             </div>
 
             <Link
-              href="/konsultasi"
+              href={`https://wa.me/6285887562039?text=Halo%20LPS%20Education,%20saya%20dari%20${cityName}%20ingin%20konsultasi%20program%20belajar.`}
+              target="_blank"
               className="shrink-0 inline-flex items-center justify-center px-8 py-3.5 text-sm font-bold text-white transition-all bg-orange-600 rounded-full shadow-lg shadow-orange-500/20 hover:bg-orange-700 hover:-translate-y-1 hover:shadow-orange-500/40">
               <ChatBubbleLeftRightIcon className="w-5 h-5 mr-2" />
-              Konsultasi Program Gratis
+              Konsultasi Gratis
             </Link>
           </div>
         </div>
