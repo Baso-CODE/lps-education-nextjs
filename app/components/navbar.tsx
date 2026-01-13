@@ -14,6 +14,7 @@ import {
   SunIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
+import { ThemeToggleTaildwind } from "../helper/theme/themToggleTaildwind";
 
 // --- Tipe Data Menu ---
 type SubMenuItem = {
@@ -201,21 +202,7 @@ export default function Navbar() {
             </ul>
 
             {/* Dark Mode Toggle */}
-            <button
-              // Gunakan resolvedTheme untuk logika switch
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
-              aria-label="Toggle Dark Mode">
-              {theme ? (
-                theme === "dark" ? (
-                  <SunIcon className="w-5 h-5" />
-                ) : (
-                  <MoonIcon className="w-5 h-5" />
-                )
-              ) : (
-                <div className="w-5 h-5 bg-slate-200 rounded-full animate-pulse" />
-              )}
-            </button>
+            <ThemeToggleTaildwind />
 
             {/* CTA Button */}
             <Link

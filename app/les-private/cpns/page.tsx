@@ -198,14 +198,14 @@ export default function CpnsPage() {
         strategy="beforeInteractive"
       />
 
-      <HeroCPNS csNumber="6285694563970" />
-      <ProgramIntensifCPNS />
-      <MateriLPSCPNS />
+      <HeroCPNS csNumber="6285694563970" city="Indonesia" />
+      <ProgramIntensifCPNS city="Indonesia" />
+      <MateriLPSCPNS city="Indonesia" />
       <BenefitLolosCPNS />
       <CpnsStages />
-      <PaketBelajarCPNS />
-      <FasilitasSiswaCPNS />
-      <JadwalBelajarCPNS />
+      <PaketBelajarCPNS city="Indonesia" />
+      <FasilitasSiswaCPNS city="Indonesia" />
+      <JadwalBelajarCPNS city="Indonesia" />
       <SuccessStoryCPNS />
     </>
   );

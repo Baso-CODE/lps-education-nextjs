@@ -263,14 +263,13 @@ export default async function CpnsPageKecamatan(props: {
 
       <HeroCPNS city={displayLocation} csNumber="6285694563970" />
 
-      <ProgramIntensifCPNS />
-      <MateriLPSCPNS />
+      <ProgramIntensifCPNS city={displayLocation} />
+      <MateriLPSCPNS city={displayLocation} />
       <BenefitLolosCPNS />
       <CpnsStages />
-      <PaketBelajarCPNS />
-      <FasilitasSiswaCPNS />
-      <JadwalBelajarCPNS />
-
+      <PaketBelajarCPNS city={displayLocation} />
+      <FasilitasSiswaCPNS city={displayLocation} />
+      <JadwalBelajarCPNS city={displayLocation} />
       <SuccessStoryCPNS city={displayLocation} />
     </>
   );

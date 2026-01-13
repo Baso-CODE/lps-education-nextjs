@@ -9,16 +9,43 @@ import Link from "next/link";
 
 // Definisi Interface Props
 interface HeroCPNSProps {
-  city?: string;
+  city: string;
   csNumber?: string;
 }
 
 export default function HeroCPNS({ city, csNumber }: HeroCPNSProps) {
+  const titlePrefixes = [
+    "Raih Impian Jadi ASN, Program CPNS Terbaik di",
+    "Siap Lulus SKD & SKB, Bimbingan CPNS Eksklusif di",
+    "Kuasai Materi CAT, Les Privat CPNS & Kedinasan di",
+    "Solusi Lolos Tes ASN, Bimbel Intensif CPNS Area",
+    "Maksimalkan Skor SKD, Persiapan CPNS Terpercaya di",
+  ];
+
+  // Variasi Deskripsi Paragraf
+  const descriptions = [
+    `Bergabunglah dengan LPS Education untuk persiapan tes CPNS yang intensif dan terarah di ${city}. Kami menyediakan kurikulum strategis yang telah terbukti membantu ribuan peserta lulus seleksi.`,
+    `Jangan biarkan persiapan Anda minim. Di ${city}, kami menghadirkan tutor praktisi ASN yang siap membimbing Anda menaklukkan soal-soal HOTS SKD dan SKB.`,
+    `Program unggulan bagi warga ${city} yang ingin menjadi Abdi Negara. Metode belajar "One-on-One" atau kelompok kecil yang fokus pada pembedahan kisi-kisi terbaru.`,
+    `Tingkatkan peluang kelulusan Anda tahun ini. Layanan guru datang ke rumah di ${city} atau online, dengan materi yang disesuaikan dengan kemampuan dasar siswa.`,
+    `Fokus belajar tanpa gangguan. Dapatkan pendampingan personal dari nol hingga mahir mengerjakan simulasi CAT standar BKN khusus peserta domisili ${city}.`,
+  ];
+
+  // Logic Pemilihan Variasi (Konsisten berdasarkan panjang karakter kota)
+  // Agar setiap reload hasilnya tetap sama untuk kota tersebut (mencegah Hydration Error)
+  const index = city.length % titlePrefixes.length;
+
+  const dynamicTitlePrefix = titlePrefixes[index];
+  const dynamicDesc = descriptions[index];
+
   const highlights = [
     { text: "Materi Terupdate SKD & SKB", icon: AcademicCapIcon },
     { text: "Pengajar Praktisi & ASN", icon: UserGroupIcon },
     { text: "Tryout CAT Standar BKN", icon: CheckCircleIcon },
   ];
+
+  // Link WA Dinamis dengan deteksi kota
+  const waLink = `https://api.whatsapp.com/send?phone=${csNumber}&text=Halo%20Kak%20Fina,%20saya%20dari%20*${city}*.%0A%0ASaya%20tertarik%20dengan%20program%20Les%20Privat%20CPNS%20di%20LPS%20Education.%0AMohon%20infonya.`;
 
   return (
     <section className="relative overflow-hidden bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins">
@@ -35,19 +62,16 @@ export default function HeroCPNS({ city, csNumber }: HeroCPNSProps) {
             </div>
 
             {/* Title Dinamis */}
-            <h1 className="text-3xl md:text-4xl  font-extrabold tracking-tight text-slate-800 dark:text-white leading-tight">
-              Raih Impian Jadi ASN, <br className="hidden lg:block" />
-              Program CPNS Terbaik di{" "}
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-800 dark:text-white leading-tight">
+              {dynamicTitlePrefix} <br className="hidden lg:block" />
               <span className="text-orange-500 dark:text-orange-400">
                 {city}
               </span>
             </h1>
 
-            {/* Deskripsi */}
+            {/* Deskripsi Dinamis */}
             <p className="text-md md:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Bergabunglah dengan LPS Education untuk persiapan tes CPNS yang
-              intensif dan terarah. Kami menyediakan kurikulum strategis yang
-              telah terbukti membantu ribuan peserta lulus seleksi.
+              {dynamicDesc}
             </p>
 
             {/* List Highlight */}
@@ -68,7 +92,7 @@ export default function HeroCPNS({ city, csNumber }: HeroCPNSProps) {
             {/* CTA Button */}
             <div className="pt-4 flex justify-center lg:justify-start">
               <Link
-                href={`https://api.whatsapp.com/send?phone=${csNumber}&text=Halo%20Kak%20Fina,%20saya%20tertarik%20dengan%20program%20belajar%20di%20LPS%20Education.%0A%0A%F0%9F%93%96%20Les%20Privat%20SD%20SMP%20SMA%20SIMAK%20UI%20OSN%20MAHASISWA%20CPNS%20%7C%20LPS%20EDUCATION%E2%9C%A8%0Ahttps://lesprivatsnbt.com`}
+                href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-8 py-3.5 text-base font-bold text-white transition-all duration-200 bg-orange-500 rounded-lg shadow-lg hover:bg-orange-600 hover:shadow-orange-500/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 dark:bg-orange-500 dark:hover:bg-orange-600">

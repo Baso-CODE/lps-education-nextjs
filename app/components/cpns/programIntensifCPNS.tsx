@@ -8,7 +8,19 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 
-export default function ProgramIntensifCPNS() {
+interface Props {
+  city: string;
+}
+
+export default function ProgramIntensifCPNS({ city }: Props) {
+  const titles = [
+    `Program Intensif CPNS Terbaik di ${city}`,
+    `Bimbingan Belajar SKD & SKB Khusus Area ${city}`,
+    `Persiapan Tes ASN & Kedinasan di ${city}`,
+  ];
+
+  const index = city.length % titles.length;
+  const dynamicTitle = titles[index];
   return (
     <section className="py-16 lg:py-24 bg-white dark:bg-slate-950 transition-colors duration-300 font-poppins">
       <div className="container-all mx-auto">
@@ -21,8 +33,7 @@ export default function ProgramIntensifCPNS() {
                 Program Unggulan
               </span>
               <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 leading-tight">
-                Program Intensif{" "}
-                <span className="text-orange-500">Les Privat CPNS</span>
+                {dynamicTitle}
               </h2>
             </div>
 

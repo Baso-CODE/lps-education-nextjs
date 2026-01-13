@@ -263,13 +263,13 @@ export default async function CpnsPageKota(props: {
       />
 
       <HeroCPNS city={displayCity} csNumber="6285694563970" />
-      <ProgramIntensifCPNS />
-      <MateriLPSCPNS />
+      <ProgramIntensifCPNS city={displayCity} />
+      <MateriLPSCPNS city={displayCity} />
       <BenefitLolosCPNS />
       <CpnsStages />
-      <PaketBelajarCPNS />
-      <FasilitasSiswaCPNS />
-      <JadwalBelajarCPNS />
+      <PaketBelajarCPNS city={displayCity} />
+      <FasilitasSiswaCPNS city={displayCity} />
+      <JadwalBelajarCPNS city={displayCity} />
       <SuccessStoryCPNS city={displayCity} />
     </>
   );
