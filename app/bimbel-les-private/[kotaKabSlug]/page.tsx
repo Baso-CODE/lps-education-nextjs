@@ -220,8 +220,7 @@ export default async function BimbelLesPrivatePageKotaKab(props: {
             name: `Program Les Privat apa saja yang tersedia di ${displayCity}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "LPS Education menyediakan layanan Les Privat lengkap untuk semua jenjang: SD, SMP, SMA, Mahasiswa, hingga Pascasarjana. Program spesialis kami meliputi persiapan UTBK SNBT, SIMAK UI, CPNS & Kedinasan, Olimpiade (OSN), TKA, dan Kursus Komputer.",
+              text: "LPS Education menyediakan layanan Les Privat lengkap untuk semua jenjang: SD, SMP, SMA, Mahasiswa, hingga Pascasarjana. Program spesialis kami meliputi persiapan UTBK SNBT, SIMAK UI, CPNS & Kedinasan, Olimpiade (OSN), TKA, dan Kursus Komputer.",
             },
           },
           {
@@ -237,28 +236,23 @@ export default async function BimbelLesPrivatePageKotaKab(props: {
             name: "Siapa saja profil pengajar di LPS Education?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tim pengajar kami terdiri dari Dosen, Asisten Dosen, Guru Profesional, dan Alumni Universitas Ternama (UI, ITB, UGM, IPB, dll) yang telah melalui seleksi ketat, berpengalaman, dan ahli di bidangnya.",
+              text: "Tim pengajar kami terdiri dari Dosen, Asisten Dosen, Guru Profesional, dan Alumni Universitas Ternama (UI, ITB, UGM, IPB, dll) yang telah melalui seleksi ketat, berpengalaman, dan ahli di bidangnya.",
             },
           },
           {
             "@type": "Question",
-            name:
-              "Bagaimana sistem belajar untuk persiapan UTBK SNBT dan Masuk Kedokteran?",
+            name: "Bagaimana sistem belajar untuk persiapan UTBK SNBT dan Masuk Kedokteran?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Kami menggunakan metode belajar personal yang disesuaikan dengan kemampuan siswa. Materi fokus pada Penalaran Umum, Pengetahuan Kuantitatif, Literasi, dan Penalaran Matematika. Dilengkapi dengan Tryout progresif dan konsultasi strategi pemilihan jurusan.",
+              text: "Kami menggunakan metode belajar personal yang disesuaikan dengan kemampuan siswa. Materi fokus pada Penalaran Umum, Pengetahuan Kuantitatif, Literasi, dan Penalaran Matematika. Dilengkapi dengan Tryout progresif dan konsultasi strategi pemilihan jurusan.",
             },
           },
           {
             "@type": "Question",
-            name:
-              "Apakah ada program khusus untuk persiapan tes CPNS dan Sekolah Kedinasan?",
+            name: "Apakah ada program khusus untuk persiapan tes CPNS dan Sekolah Kedinasan?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tentu. Kami memiliki program khusus Les Privat CPNS dan Kedinasan yang mencakup materi Seleksi Kompetensi Dasar (SKD): TWK, TIU, dan TKP, serta bimbingan untuk tahapan tes selanjutnya.",
+              text: "Tentu. Kami memiliki program khusus Les Privat CPNS dan Kedinasan yang mencakup materi Seleksi Kompetensi Dasar (SKD): TWK, TIU, dan TKP, serta bimbingan untuk tahapan tes selanjutnya.",
             },
           },
         ],
@@ -276,21 +270,21 @@ export default async function BimbelLesPrivatePageKotaKab(props: {
         strategy="beforeInteractive"
       />
 
-      <ProfileLpsCity cityProp={cityPropValue} />
+      <ProfileLpsCity cityProp={displayCity} />
       <SolusiSuksesMasukPTN />
-      <KeunggulanLps />
+      <KeunggulanLps city={displayCity} />
       <VisiEndMisiLps />
-      <ProgramBelajarLps />
+      <ProgramBelajarLps city={displayCity} />
       <FiturDanLayanan />
       <VideoKarantina />
-      <ProfileTutor city={cityPropValue} />
+      <ProfileTutor city={displayCity} />
       <UnivPengajarLps />
-      <AlumniLpsNew city={cityPropValue} />
+      <AlumniLpsNew city={displayCity} />
       <GaleryBelajarSiswa />
       {/* <TestimoniWaSlider /> */}
-      <SuccessStory cityProp={cityPropValue} />
+      <SuccessStory cityProp={displayCity} />
       <MateriUTBK />
-      <GalleryAlumni cityProp={cityPropValue} />
+      <GalleryAlumni cityProp={displayCity} />
       <ListSiswaLPS />
     </>
   );

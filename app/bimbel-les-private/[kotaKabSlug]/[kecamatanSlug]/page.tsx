@@ -244,8 +244,7 @@ export default async function BimbelLesPrivatePageKecamatan(props: {
             name: `Program apa saja yang tersedia di Bimbel LPS ${formattedKecamatan}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Layanan kami mencakup semua jenjang (SD, SMP, SMA, Mahasiswa) dan program persiapan khusus: UTBK SNBT, SIMAK UI, CPNS, Sekolah Kedinasan, Olimpiade (OSN), TKA Pascasarjana, dan Kursus Komputer.",
+              text: "Layanan kami mencakup semua jenjang (SD, SMP, SMA, Mahasiswa) dan program persiapan khusus: UTBK SNBT, SIMAK UI, CPNS, Sekolah Kedinasan, Olimpiade (OSN), TKA Pascasarjana, dan Kursus Komputer.",
             },
           },
           {
@@ -253,8 +252,7 @@ export default async function BimbelLesPrivatePageKecamatan(props: {
             name: "Apakah ada program khusus untuk persiapan tes CPNS di sini?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tentu. Kami memiliki program intensif Les Privat CPNS dan Kedinasan bagi warga ${formattedKecamatan} yang ingin fokus mendalami materi SKD (TWK, TIU, TKP) dengan pengajar berpengalaman.",
+              text: "Tentu. Kami memiliki program intensif Les Privat CPNS dan Kedinasan bagi warga ${formattedKecamatan} yang ingin fokus mendalami materi SKD (TWK, TIU, TKP) dengan pengajar berpengalaman.",
             },
           },
           {
@@ -262,8 +260,7 @@ export default async function BimbelLesPrivatePageKecamatan(props: {
             name: "Bagaimana kualifikasi tutor yang mengajar di area ini?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tutor kami adalah Alumni dan Mahasiswa berprestasi dari PTN Favorit (UI, ITB, UGM, dll) yang telah lolos seleksi ketat standar LPS Education.",
+              text: "Tutor kami adalah Alumni dan Mahasiswa berprestasi dari PTN Favorit (UI, ITB, UGM, dll) yang telah lolos seleksi ketat standar LPS Education.",
             },
           },
         ],
@@ -280,9 +277,9 @@ export default async function BimbelLesPrivatePageKecamatan(props: {
       />
       <ProfileLpsCity cityProp={displayLocation} />
       <SolusiSuksesMasukPTN />
-      <KeunggulanLps />
+      <KeunggulanLps city={displayLocation} />
       <VisiEndMisiLps />
-      <ProgramBelajarLps />
+      <ProgramBelajarLps city={displayLocation} />
       <FiturDanLayanan />
       <VideoKarantina />
       <ProfileTutor city={cityPropValue} />

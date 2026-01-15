@@ -265,8 +265,7 @@ export default async function BimbelLesPrivatePageKelurahan(props: {
             name: `Program apa saja yang tersedia di Bimbel LPS ${formattedKelurahan}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Layanan kami mencakup semua jenjang (SD, SMP, SMA, Mahasiswa) dan program persiapan khusus: UTBK SNBT, SIMAK UI, CPNS, Sekolah Kedinasan, Olimpiade (OSN), TKA Pascasarjana, dan Kursus Komputer.",
+              text: "Layanan kami mencakup semua jenjang (SD, SMP, SMA, Mahasiswa) dan program persiapan khusus: UTBK SNBT, SIMAK UI, CPNS, Sekolah Kedinasan, Olimpiade (OSN), TKA Pascasarjana, dan Kursus Komputer.",
             },
           },
           {
@@ -282,8 +281,7 @@ export default async function BimbelLesPrivatePageKelurahan(props: {
             name: "Bagaimana kualifikasi tutor yang mengajar di area ini?",
             acceptedAnswer: {
               "@type": "Answer",
-              text:
-                "Tutor kami adalah Alumni dan Mahasiswa berprestasi dari PTN Favorit (UI, ITB, UGM, dll) yang telah lolos seleksi ketat standar LPS Education.",
+              text: "Tutor kami adalah Alumni dan Mahasiswa berprestasi dari PTN Favorit (UI, ITB, UGM, dll) yang telah lolos seleksi ketat standar LPS Education.",
             },
           },
         ],
@@ -301,9 +299,9 @@ export default async function BimbelLesPrivatePageKelurahan(props: {
 
       <ProfileLpsCity cityProp={displayLocation} />
       <SolusiSuksesMasukPTN />
-      <KeunggulanLps />
+      <KeunggulanLps city={displayLocation} />
       <VisiEndMisiLps />
-      <ProgramBelajarLps />
+      <ProgramBelajarLps city={displayLocation} />
       <FiturDanLayanan />
       <VideoKarantina />
       <ProfileTutor city={cityPropValue} />
