@@ -13,8 +13,8 @@ import SuccessStory from "@/app/components/home/successStory";
 import UnivPengajarLps from "@/app/components/home/univPengajar";
 import VideoKarantina from "@/app/components/home/videoKarantina";
 import VisiEndMisiLps from "@/app/components/home/visiEndMisiLps";
-import { baseUrl } from "@/app/utils/config";
-import { formatSlugToTitle } from "@/app/utils/formatSlugName";
+import { baseUrl } from "@/utils/config";
+import { formatSlugToTitle } from "@/utils/formatSlugName";
 import { Metadata } from "next";
 import Script from "next/script";
 

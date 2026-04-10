@@ -17,7 +17,7 @@ import KurikulumPascasarjana from "@/app/components/pascasarjana/kurikulumPascas
 
 import PaketBelajarPascasarjana from "@/app/components/pascasarjana/paketBelajarPascasarjana";
 import ProgramIntensifPascasarjana from "@/app/components/pascasarjana/programIntensifPascasarjana";
-import { baseUrl } from "@/app/utils/config";
+import { baseUrl } from "@/utils/config";
 import { Metadata } from "next";
 import Script from "next/script";
 

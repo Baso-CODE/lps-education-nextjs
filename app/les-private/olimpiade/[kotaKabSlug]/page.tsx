@@ -14,8 +14,8 @@ import FasilitasOSN from "@/app/components/olimpiade/fasilitasOlimpiade";
 import HeroOSN from "@/app/components/olimpiade/heroOlimpiade";
 import CurriculumOSN from "@/app/components/olimpiade/kurikulumMateriOlimpiade";
 import ProgramIntensifOSN from "@/app/components/olimpiade/programIntensifOlimpiade";
-import { baseUrl } from "@/app/utils/config";
-import { formatSlugToTitle } from "@/app/utils/formatSlugName";
+import { baseUrl } from "@/utils/config";
+import { formatSlugToTitle } from "@/utils/formatSlugName";
 import { Metadata } from "next";
 import Script from "next/script";
 

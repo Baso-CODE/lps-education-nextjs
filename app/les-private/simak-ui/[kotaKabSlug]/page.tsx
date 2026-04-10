@@ -15,8 +15,8 @@ import HeroSIMAKUI from "@/app/components/simakui/heroSimakUI";
 import KurikulumSimakUI from "@/app/components/simakui/kurikulumSimakUI";
 import PaketBelajarSimakUI from "@/app/components/simakui/paketBelajarSimakUI";
 import TesDanFaktaSIMAKUI from "@/app/components/simakui/testDanFaktaSimakUI";
-import { baseUrl } from "@/app/utils/config";
-import { formatSlugToTitle } from "@/app/utils/formatSlugName";
+import { baseUrl } from "@/utils/config";
+import { formatSlugToTitle } from "@/utils/formatSlugName";
 import { Metadata } from "next";
 import Script from "next/script";
 

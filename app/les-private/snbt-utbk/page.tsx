@@ -11,7 +11,7 @@ import HeroUTBK from "@/app/components/utbk-snbt/heroUTBK";
 import MataPelajaranLPS from "@/app/components/utbk-snbt/mataPelajaranLPS";
 import PerbedaanSNBPdanSNBT from "@/app/components/utbk-snbt/perbedaanSNBPUTBK";
 import TigaJalurMasukPTN from "@/app/components/utbk-snbt/tigaJalurMasukPTN";
-import { baseUrl } from "@/app/utils/config";
+import { baseUrl } from "@/utils/config";
 import { Metadata } from "next";
 import Script from "next/script";
 

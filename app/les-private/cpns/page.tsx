@@ -7,7 +7,7 @@ import MateriLPSCPNS from "@/app/components/cpns/materiCPNS";
 import PaketBelajarCPNS from "@/app/components/cpns/paketBelajarCPNS";
 import ProgramIntensifCPNS from "@/app/components/cpns/programIntensifCPNS";
 import SuccessStoryCPNS from "@/app/components/cpns/successStory";
-import { baseUrl } from "@/app/utils/config";
+import { baseUrl } from "@/utils/config";
 import { Metadata } from "next";
 import Script from "next/script";
 

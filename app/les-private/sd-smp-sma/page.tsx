@@ -16,7 +16,7 @@ import HeroSDSmpSma from "@/app/components/sd-smp-sma/heroSDSMPSMA";
 import PaketBelajarSDSMPSMA from "@/app/components/sd-smp-sma/paketBelajarSDSMPSMA";
 import ProgramIntensifSDSMPSMA from "@/app/components/sd-smp-sma/programIntensif";
 import ProgramPilihan from "@/app/components/sd-smp-sma/programPilihan";
-import { baseUrl } from "@/app/utils/config";
+import { baseUrl } from "@/utils/config";
 import { Metadata } from "next";
 import Script from "next/script";
 

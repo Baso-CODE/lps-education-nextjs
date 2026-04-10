@@ -14,7 +14,7 @@ import HeroMahasiswa from "@/app/components/mahasiswa/heroMahasiswa";
 import InfoProgramMahasiswa from "@/app/components/mahasiswa/infoProgramMahasiswa";
 import LayananLPSMahasiswa from "@/app/components/mahasiswa/layananLPSMahasiswa";
 import PaketBelajarMahasiswa from "@/app/components/mahasiswa/paketBelajarMahasiswa";
-import { baseUrl } from "@/app/utils/config";
+import { baseUrl } from "@/utils/config";
 import { Metadata } from "next";
 import Script from "next/script";
 

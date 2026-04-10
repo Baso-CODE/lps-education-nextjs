@@ -15,8 +15,8 @@ import HeroTKA from "@/app/components/tka/heroTKA";
 import KurikulumTKA from "@/app/components/tka/kurikulumTKA";
 import ProgramTKA from "@/app/components/tka/programTKA";
 import StudentChallengeTKA from "@/app/components/tka/tantanganSiswaTKA";
-import { baseUrl } from "@/app/utils/config";
-import { formatSlugToTitle } from "@/app/utils/formatSlugName";
+import { baseUrl } from "@/utils/config";
+import { formatSlugToTitle } from "@/utils/formatSlugName";
 import { Metadata } from "next";
 import Script from "next/script";
 
