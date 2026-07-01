@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
@@ -312,6 +313,7 @@ export default async function BimbelLesPrivatePageKelurahan(props: {
       <MateriUTBK />
       <GalleryAlumni cityProp={cityPropValue} />
       <ListSiswaLPS />
+      <FomoTicker namaWilayah={displayLocation} />
     </>
   );
 }

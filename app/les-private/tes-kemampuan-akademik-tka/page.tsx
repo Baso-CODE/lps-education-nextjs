@@ -217,7 +217,6 @@ export default function TKAPage() {
       <UnivPengajarLps />
       <AlumniLpsNew />
       <GaleryBelajarSiswa />
-
       <SuccessStory />
       <MateriUTBK />
       <GalleryAlumni />

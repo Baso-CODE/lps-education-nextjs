@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
@@ -300,6 +301,7 @@ export default async function OlimpiadePageKecamatan(props: {
       <SuccessStory cityProp={displayLocation} />
       <GalleryAlumni cityProp={displayLocation} />
       <ListSiswaLPS />
+      <FomoTicker namaWilayah={displayLocation} namaProgram="OSN ISMO IMO" />
     </>
   );
 }

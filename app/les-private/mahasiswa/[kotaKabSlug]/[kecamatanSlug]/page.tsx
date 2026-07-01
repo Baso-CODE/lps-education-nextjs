@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
@@ -296,6 +297,7 @@ export default async function MahasiswaPageKecamatan(props: {
       <MateriUTBK />
       <GalleryAlumni cityProp={displayLocation} />
       <ListSiswaLPS />
+      <FomoTicker namaWilayah={displayLocation} namaProgram="Mahasiswa" />
     </>
   );
 }

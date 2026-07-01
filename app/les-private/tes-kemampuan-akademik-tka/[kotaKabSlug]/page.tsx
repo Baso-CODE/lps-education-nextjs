@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
@@ -288,6 +289,7 @@ export default async function TKAPageKota(props: {
       <ProfileTutor city={displayCity} />
       <UnivPengajarLps />
       <AlumniLpsNew city={displayCity} />
+      <FomoTicker namaWilayah={displayCity} namaProgram="TKA" />
       <GaleryBelajarSiswa />
       <SuccessStory cityProp={displayCity} />
       <MateriUTBK />

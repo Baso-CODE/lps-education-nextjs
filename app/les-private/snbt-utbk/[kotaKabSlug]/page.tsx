@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
 import GalleryAlumni from "@/app/components/home/galleryAlumni";
@@ -286,6 +287,7 @@ export default async function UtbkPageKota(props: {
       <MateriUTBK />
       <GalleryAlumni cityProp={displayCity} />
       <ListSiswaLPS />
+      <FomoTicker namaWilayah={displayCity} namaProgram="UTBK SNBT" />
     </>
   );
 }

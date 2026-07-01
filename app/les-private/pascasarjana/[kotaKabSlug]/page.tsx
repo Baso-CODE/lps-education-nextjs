@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
@@ -294,6 +295,7 @@ export default async function PascasarjanaPageKota(props: {
       <MateriUTBK />
       <GalleryAlumni cityProp={displayCity} />
       <ListSiswaLPS />
+      <FomoTicker namaWilayah={displayCity} namaProgram="Pascasarjana" />
     </>
   );
 }

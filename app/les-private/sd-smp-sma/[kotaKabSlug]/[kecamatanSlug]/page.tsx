@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
@@ -285,13 +286,11 @@ export default async function SDSMPSMAPageKecamatan(props: {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         strategy="beforeInteractive"
       />
-
       <HeroSDSmpSma city={displayLocation} csNumber="6285887562039" />
       <FasilitasSDSMPSMA city={displayLocation} />
       <ProgramPilihan city={displayLocation} />
       <ProgramIntensifSDSMPSMA city={displayLocation} />
       <PaketBelajarSDSMPSMA city={displayLocation} />
-
       <KeunggulanLps />
       <VisiEndMisiLps />
       <ProgramBelajarLps />
@@ -301,13 +300,11 @@ export default async function SDSMPSMAPageKecamatan(props: {
       <UnivPengajarLps />
       <AlumniLpsNew city={displayLocation} />
       <GaleryBelajarSiswa />
-      {/* <TestimoniWaSlider /> */}
-
       <SuccessStory cityProp={displayLocation} />
-
       <MateriUTBK />
       <GalleryAlumni cityProp={displayLocation} />
       <ListSiswaLPS />
+      <FomoTicker namaWilayah={displayLocation} namaProgram="SD SMP SMA" />
     </>
   );
 }

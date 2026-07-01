@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
@@ -293,7 +294,8 @@ export default async function SimakUiPageKecamatan(props: {
       <SuccessStory cityProp={displayLocation} />
       <MateriUTBK />
       <GalleryAlumni cityProp={displayLocation} />
-      <ListSiswaLPS />
+      <ListSiswaLPS />\
+      <FomoTicker namaWilayah={displayLocation} namaProgram="Simak UI & KKI" />
     </>
   );
 }

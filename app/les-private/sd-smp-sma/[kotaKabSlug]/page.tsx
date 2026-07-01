@@ -1,3 +1,4 @@
+import FomoTicker from "@/app/components/fomoTicker";
 import AlumniLpsNew from "@/app/components/home/alumni";
 import FiturDanLayanan from "@/app/components/home/fiturLayananLPS";
 import GaleryBelajarSiswa from "@/app/components/home/galeryBelajarSiswa";
@@ -290,12 +291,11 @@ export default async function SDSMPSMAPageKota(props: {
       <UnivPengajarLps />
       <AlumniLpsNew city={displayCity} />
       <GaleryBelajarSiswa />
-
       <SuccessStory cityProp={displayCity} />
-
       <MateriUTBK />
       <GalleryAlumni cityProp={displayCity} />
       <ListSiswaLPS />
+      <FomoTicker namaWilayah={displayCity} namaProgram="SD SMP SMA" />
     </>
   );
 }

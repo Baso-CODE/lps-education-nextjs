@@ -7,6 +7,7 @@ import MateriLPSCPNS from "@/app/components/cpns/materiCPNS";
 import PaketBelajarCPNS from "@/app/components/cpns/paketBelajarCPNS";
 import ProgramIntensifCPNS from "@/app/components/cpns/programIntensifCPNS";
 import SuccessStoryCPNS from "@/app/components/cpns/successStory";
+import FomoTicker from "@/app/components/fomoTicker";
 import { baseUrl } from "@/utils/config";
 import { formatSlugToTitle } from "@/utils/formatSlugName";
 import { Metadata } from "next";
@@ -271,6 +272,7 @@ export default async function CpnsPageKota(props: {
       <FasilitasSiswaCPNS city={displayCity} />
       <JadwalBelajarCPNS city={displayCity} />
       <SuccessStoryCPNS city={displayCity} />
+      <FomoTicker namaWilayah={displayCity} namaProgram="CPNS & Kedinasan" />
     </>
   );
 }
