@@ -49,7 +49,7 @@ const NAV_ITEMS: MenuItem[] = [
     label: "Stories",
     children: [
       { label: "Alumni LPS", href: "/stories/alumni" },
-      { label: "Success Stories", href: "/stories/success" },
+      { label: "Success Stories", href: "/success-stories" },
     ],
   },
 ];
