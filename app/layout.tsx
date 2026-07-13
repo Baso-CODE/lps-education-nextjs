@@ -2,6 +2,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
 
 import { Playfair_Display, Poppins } from "next/font/google";
+import FloatingCTA from "./components/floatingCTA";
 import Footer from "./components/footer";
 import Navbar from "./components/navbar";
 import "./globals.css";
@@ -75,6 +76,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <Footer />
+          <FloatingCTA />
         </ThemeProvider>
       </body>
       <GoogleAnalytics gaId="G-K27TVRN2R1" />

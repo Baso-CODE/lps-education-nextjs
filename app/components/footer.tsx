@@ -11,15 +11,14 @@ export default function Footer() {
   // Data admin
   const admins: Admin[] = [
     { name: "Kak Lin", phone: "6282258689993" },
-    { name: "Kak Ayu", phone: "6285774023474" },
+    { name: "Kak Fani", phone: "6285774023474" },
     { name: "Kak Fina", phone: "6281311778441" },
-    { name: "Kak Lia", phone: "6282134093567" },
   ];
 
   // Function untuk membuat URL WhatsApp
   const generateWhatsAppUrl = (phone: string, name: string) => {
     const baseUrl = `https://api.whatsapp.com/send?phone=${phone}&text=Halo%20${encodeURIComponent(
-      name
+      name,
     )}%20https://apps.lesprivatmasukptn.com/,%20saya%20ingin%20bertanya%20program%20belajar%20untuk:%0A`;
 
     const message = `Kelas : \nMapel : \nKurikulum : \nWilayah : `.trim();
@@ -89,8 +88,7 @@ export default function Footer() {
                       <Link
                         href={generateWhatsAppUrl(admin.phone, admin.name)}
                         target="_blank"
-                        className="hover:text-[#f96900] transition-colors flex items-center gap-2"
-                      >
+                        className="hover:text-[#f96900] transition-colors flex items-center gap-2">
                         <span className="font-semibold text-white italic">
                           {admin.name}:
                         </span>
@@ -140,8 +138,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/"
-                  className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit"
-                >
+                  className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit">
                   Homepage
                 </Link>
               </li>
@@ -155,16 +152,14 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/about-us"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       About Us
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="#"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Our Student&apos;s School
                     </Link>
                   </li>
@@ -180,64 +175,56 @@ export default function Footer() {
                   <li>
                     <Link
                       href="https://supercampmatrix.co.id/"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Bimbel Karantina Masuk PTN
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/bimbel-persiapan-masuk-ui-kki-terbaik"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Les Privat SIMAK UI dan KKI
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/les-privat-utbk-terbaik"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Les Privat UTBK & SNBT 2026
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/les-privat-sd-smp-sma-terbaik"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Les Privat SD SMP SMA
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/les-privat-osn-terbaik"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Les Privat OSN, ISO, IMO
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/les-privat-pascasarjana-terbaik"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Les Privat Pascasarjana
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/bimbel-persiapan-cpns-terbaik"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Les Privat CPNS dan Kedinasan
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/les-privat-mahasiswa-terbaik"
-                      className="hover:text-[#f96900] transition-colors"
-                    >
+                      className="hover:text-[#f96900] transition-colors">
                       Les Privat Mahasiswa
                     </Link>
                   </li>
@@ -247,16 +234,14 @@ export default function Footer() {
               <li>
                 <Link
                   href="https://lesprivatsbmptn.com/contact-us/"
-                  className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit"
-                >
+                  className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit">
                   Contact Us
                 </Link>
               </li>
               <li>
                 <Link
                   href="/testimoni-lps"
-                  className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit"
-                >
+                  className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit">
                   Testimoni
                 </Link>
               </li>
