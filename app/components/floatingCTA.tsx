@@ -51,7 +51,7 @@ export default function FloatingCTA() {
           Klik Untuk Konsultasi!
         </label>
 
-        <button className="border border-transparent bg-[#25d366] p-1.5 rounded-full cursor-pointer shadow-[0_8px_8px_rgba(0,0,0,0.24)] hover:bg-[#20ba5a] transition-colors duration-200 flex items-center justify-center">
+        <button className="border border-transparent bg-[#25d366] p-2 rounded-full cursor-pointer shadow-[0_8px_8px_rgba(0,0,0,0.24)] hover:bg-[#20ba5a] transition-colors duration-200 flex items-center justify-center">
           <span className="relative block w-12.5 h-12.5">
             {unreadMessages > 0 && (
               <span className="absolute -top-1.25 -right-1.25 bg-red-600 text-white text-[12px] font-bold w-4.75 h-4.75 rounded-full flex justify-center items-center z-10 animate-bounce">
@@ -89,7 +89,7 @@ export default function FloatingCTA() {
 
             {/* Header Modal */}
             <div className="flex items-center gap-4 pb-2.5 border-b border-slate-100 dark:border-slate-800">
-              <div className="bg-[#25d366] rounded-full p-2 flex items-center justify-center text-white">
+              <div className="bg-[#25d366] rounded-full p-3 flex items-center justify-center text-white">
                 <PhoneCall size={24} className="fill-white" />
               </div>
               <div className="text-left">

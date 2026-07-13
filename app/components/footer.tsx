@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import React from "react";
 
 // Tipe data untuk Admin
 interface Admin {
@@ -26,10 +29,22 @@ export default function Footer() {
     return `${baseUrl}${encodeURIComponent(message)}`;
   };
 
+  // Handler untuk klik banner chat acak (adil untuk semua CS)
+  const handleBannerChatClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const randomIndex = Math.floor(Math.random() * admins.length);
+    const selectedAdmin = admins[randomIndex];
+    const targetUrl = generateWhatsAppUrl(
+      selectedAdmin.phone,
+      selectedAdmin.name,
+    );
+
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+  };
+
   const currentYear = new Date().getFullYear();
 
   return (
-    // Update: Background sedikit berbeda antara light/dark mode (tetap bernuansa gelap)
     <footer className="bg-slate-900 dark:bg-black text-white pt-16 pb-6 px-4 md:px-12 font-poppins border-t-4 border-[#f96900] transition-colors duration-300">
       <div className="mx-auto max-w-7xl">
         {/* GRID CONTAINER: Mengatur menjadi 4 Kolom di Desktop (lg) */}
@@ -253,13 +268,17 @@ export default function Footer() {
             <h3 className="text-[#f96900] text-lg font-bold uppercase tracking-wide">
               Chat Us Now
             </h3>
-            {/* Update: Background box (white/5 -> slate-800/50 di dark mode) */}
             <div className="bg-white/5 dark:bg-slate-800/50 p-4 rounded-xl border border-gray-700 dark:border-gray-800 transition-colors">
               <p className="text-sm text-gray-300 mb-4">
                 Siap untuk sukses masuk PTN Impian? Hubungi kami sekarang untuk
                 konsultasi gratis!
               </p>
-              <Link href={"#"} className="block group">
+
+              {/* Perubahan: Menggunakan anchor tag biasa dengan onClick Handler */}
+              <a
+                href="#"
+                onClick={handleBannerChatClick}
+                className="block group cursor-pointer">
                 <div className="relative w-full h-auto overflow-hidden rounded-lg border-2 border-transparent group-hover:border-[#f96900] transition-all">
                   <Image
                     src="/images/banner.webp"
@@ -269,7 +288,8 @@ export default function Footer() {
                     className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-              </Link>
+              </a>
+
               <p className="text-xs text-gray-500 mt-3 text-center">
                 Layanan 24 Jam Nonstop
               </p>
