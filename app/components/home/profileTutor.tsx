@@ -47,10 +47,10 @@ export default function ProfileTutor({ city: cityProp }: ProfileTutorProps) {
         </div>
 
         {/* Swiper Carousel */}
-        <div className="relative pb-12">
+        <div className="relative pb-12 px-4">
           <Swiper
             modules={[Autoplay, Pagination]}
-            spaceBetween={20}
+            spaceBetween={24}
             slidesPerView={1}
             loop={true}
             autoplay={{
@@ -62,11 +62,10 @@ export default function ProfileTutor({ city: cityProp }: ProfileTutorProps) {
               dynamicBullets: true,
             }}
             breakpoints={{
-              640: { slidesPerView: 2, spaceBetween: 20 },
-              1024: { slidesPerView: 3, spaceBetween: 30 },
+              640: { slidesPerView: 2, spaceBetween: 24 },
+              1024: { slidesPerView: 3, spaceBetween: 32 },
             }}
-            className="tutor-swiper"
-          >
+            className="tutor-swiper p-4!">
             {dataProfileTutor.map((tutor, index) => {
               const altText = `Tutor ${
                 tutor.name || "LPS Education"
@@ -76,16 +75,17 @@ export default function ProfileTutor({ city: cityProp }: ProfileTutorProps) {
 
               return (
                 <SwiperSlide key={index}>
-                  <div className="group rounded-2xl overflow-hidden  hover:shadow-xl transition-all duration-300 ">
-                    <div className="relative aspect-3/4 w-full">
+                  <div className="group rounded-2xl py-4 overflow-hidden  transition-all duration-300 bg-transparent flex justify-center items-center">
+                    {/* Container Gambar: Diubah menjadi aspect-square atau disesuaikan agar full card terlihat */}
+                    <div className="relative w-full aspect-4/5 md:aspect-3/4">
                       <Image
                         src={tutor.link_image}
                         alt={altText}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        priority={index < 3}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-contain transition-transform duration-500 group-hover:scale-102"
                       />
-
-                      <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
                   </div>
                 </SwiperSlide>
