@@ -147,7 +147,7 @@ export default async function BimbelLesPrivatePageKotaKab(props: {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@id": `${baseUrl}/bimbel-les-private`, // Asumsi ada halaman induk, jika tidak ada bisa diarahkan ke #
+              "@id": `${baseUrl}/bimbel-les-private`,
               name: "Bimbel & Les Privat",
             },
           },

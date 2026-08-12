@@ -1,7 +1,10 @@
+"use client";
+import { useWhatsAppLink } from "@/app/hooks/useWhatsAppLink";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function ProfileLps() {
+  const { url, rotateToNextContact } = useWhatsAppLink();
   return (
     <section className="pt-7 min-h-[50vh] flex items-center justify-center overflow-hidden  md:pt-[5vh] container-all bg-white dark:bg-slate-900 transition-colors duration-300">
       <div className="flex flex-col items-center justify-between lg:flex-row gap-8 lg:gap-12 mt-16 md:mt-8">
@@ -40,9 +43,8 @@ export default function ProfileLps() {
           </div>
 
           <Link
-            href={
-              "https://api.whatsapp.com/send?phone=6281311778441&text=Halo%20Kak%20Fina,%20saya%20tertarik%20dengan%20program%20belajar%20di%20LPS%20Education.%0A%0A%F0%9F%93%96%20Les%20Privat%20SD%20SMP%20SMA%20SIMAK%20UI%20OSN%20MAHASISWA%20CPNS%20%7C%20LPS%20EDUCATION%E2%9C%A8%0Ahttps%3A%2F%2Fhttps://lesprivatsnbt.com"
-            }
+            href={url}
+            onClick={rotateToNextContact}
             data-aos="fade-up"
             className="inline-flex items-center justify-center gap-2 mt-8 px-8 py-3 bg-orange-500 hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-700 text-white no-underline rounded-lg text-base font-semibold transition-all duration-300 w-full md:w-auto font-poppins shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:-translate-y-1">
             Daftar Sekarang
@@ -51,7 +53,7 @@ export default function ProfileLps() {
               alt="Icon Daftar"
               width={24}
               height={24}
-              className="w-6 h-6 "
+              className="w-6 h-6"
             />
           </Link>
         </div>

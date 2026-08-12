@@ -1,47 +1,46 @@
 "use client";
 
+import { useWhatsAppLink } from "@/app/hooks/useWhatsAppLink";
+import { DUMMY_CONTACTS, generateWhatsAppUrl } from "@/app/lib/whatsapp";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-// Tipe data untuk Admin
-interface Admin {
-  name: string;
-  phone: string;
-}
-
 export default function Footer() {
-  // Data admin
-  const admins: Admin[] = [
-    { name: "Kak Lin", phone: "6282258689993" },
-    { name: "Kak Fani", phone: "6285774023474" },
-    { name: "Kak Fina", phone: "6281311778441" },
-  ];
+  // Menggunakan custom pesan khusus untuk banner footer sesuai format asli Anda
+  const customBannerMessage = `Halo {adminName} https://apps.lesprivatmasukptn.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `;
 
-  // Function untuk membuat URL WhatsApp
-  const generateWhatsAppUrl = (phone: string, name: string) => {
-    const baseUrl = `https://api.whatsapp.com/send?phone=${phone}&text=Halo%20${encodeURIComponent(
-      name,
-    )}%20https://apps.lesprivatmasukptn.com/,%20saya%20ingin%20bertanya%20program%20belajar%20untuk:%0A`;
+  const { url: bannerWhatsAppUrl, rotateToNextContact } = useWhatsAppLink({
+    customMessage: customBannerMessage,
+  });
 
-    const message = `Kelas : \nMapel : \nKurikulum : \nWilayah : `.trim();
-
-    return `${baseUrl}${encodeURIComponent(message)}`;
-  };
-
-  // Handler untuk klik banner chat acak (adil untuk semua CS)
+  // Handler untuk klik banner chat dengan rotasi lokal
   const handleBannerChatClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const randomIndex = Math.floor(Math.random() * admins.length);
-    const selectedAdmin = admins[randomIndex];
+
+    // Ambil data kontak dan hitung rotasi langsung saat diklik
+    const contacts = DUMMY_CONTACTS;
+    const storedIndex = localStorage.getItem("cs_rotation_index");
+    const currentIndex = storedIndex ? parseInt(storedIndex, 10) : 0;
+    const activeIndex = isNaN(currentIndex)
+      ? 0
+      : currentIndex % contacts.length;
+
+    const selectedAdmin = contacts[activeIndex];
+
+    // Buat URL tujuan
     const targetUrl = generateWhatsAppUrl(
       selectedAdmin.phone,
-      selectedAdmin.name,
+      `Halo ${selectedAdmin.name} https://apps.lesprivatmasukptn.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `,
     );
 
+    // Buka tab baru dengan aman
     window.open(targetUrl, "_blank", "noopener,noreferrer");
-  };
 
+    // Simpan index berikutnya ke localStorage untuk klik selanjutnya
+    const nextIndex = (activeIndex + 1) % contacts.length;
+    localStorage.setItem("cs_rotation_index", nextIndex.toString());
+  };
   const currentYear = new Date().getFullYear();
 
   return (
@@ -98,10 +97,13 @@ export default function Footer() {
                   Hubungi Kami
                 </h4>
                 <ul className="space-y-1 mt-1">
-                  {admins.map((admin, index) => (
+                  {DUMMY_CONTACTS.map((admin, index) => (
                     <li key={index} className="text-xs">
                       <Link
-                        href={generateWhatsAppUrl(admin.phone, admin.name)}
+                        href={generateWhatsAppUrl(
+                          admin.phone,
+                          `Halo ${admin.name} https://apps.lesprivatmasukptn.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `,
+                        )}
                         target="_blank"
                         className="hover:text-[#f96900] transition-colors flex items-center gap-2">
                         <span className="font-semibold text-white italic">
@@ -274,9 +276,9 @@ export default function Footer() {
                 konsultasi gratis!
               </p>
 
-              {/* Perubahan: Menggunakan anchor tag biasa dengan onClick Handler */}
+              {/* Banner Chat dengan sistem rotasi otomatis */}
               <a
-                href="#"
+                href={bannerWhatsAppUrl}
                 onClick={handleBannerChatClick}
                 className="block group cursor-pointer">
                 <div className="relative w-full h-auto overflow-hidden rounded-lg border-2 border-transparent group-hover:border-[#f96900] transition-all">

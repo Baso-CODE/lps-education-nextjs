@@ -153,7 +153,7 @@ export default function ProgramBelajarLps({ city }: Props) {
   ];
 
   return (
-    <section className="container-all py-10 bg-slate-50 dark:bg-slate-900 shadow-sm font-poppins transition-colors duration-300">
+    <section className="container-all py-10 bg-[#FFFFFF]  dark:bg-slate-900 shadow-sm font-poppins transition-colors duration-300">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-10">
