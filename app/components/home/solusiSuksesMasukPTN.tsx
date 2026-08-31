@@ -5,25 +5,22 @@ const solusiData = [
     id: 1,
     title: "Expert Tutor",
     icon: "/images/solusi-sukses/expert_tutor.gif",
-    animation: "fade-right",
-    desc:
-      "Kami mengirimkan pengajar yang ahli di bidangnya sesuai dengan kebutuhan siswa. Pengajar kami adalah alumni dan mahasiswa dari UI, ITB, UGM, dan PTN Terbaik. Berpengalaman, Terseleksi, Ramah & Berkualitas.",
+
+    desc: "Kami mengirimkan pengajar yang ahli di bidangnya sesuai dengan kebutuhan siswa. Pengajar kami adalah alumni dan mahasiswa dari UI, ITB, UGM, dan PTN Terbaik. Berpengalaman, Terseleksi, Ramah & Berkualitas.",
   },
   {
     id: 2,
     title: "Smart Method",
     icon: "/images/solusi-sukses/smart_methode.gif",
-    animation: "fade-up",
-    desc:
-      "Metode terintegrasi yang sangat sesuai dengan kebutuhan setiap siswa. Students Mapping, Kurikulum Personal, Privat Intensif, Modul Belajar Khusus, TO Progresif, Strategi Belajar & Rekomendasi Penjurusan.",
+
+    desc: "Metode terintegrasi yang sangat sesuai dengan kebutuhan setiap siswa. Students Mapping, Kurikulum Personal, Privat Intensif, Modul Belajar Khusus, TO Progresif, Strategi Belajar & Rekomendasi Penjurusan.",
   },
   {
     id: 3,
     title: "Exclusive Services",
     icon: "/images/solusi-sukses/exclusive.gif",
-    animation: "fade-left",
-    desc:
-      "Kami memastikan melayani sesuai dengan SOP perusahaan. Tim LPS Education selalu berupaya 100% dalam memberikan layanan. Kami senantiasa responsif dan siap memberikan yang terbaik untuk Anda.",
+
+    desc: "Kami memastikan melayani sesuai dengan SOP perusahaan. Tim LPS Education selalu berupaya 100% dalam memberikan layanan. Kami senantiasa responsif dan siap memberikan yang terbaik untuk Anda.",
   },
 ];
 
@@ -45,9 +42,7 @@ export default function SolusiSuksesMasukPTN() {
           {solusiData.map((item) => (
             <div
               key={item.id}
-              data-aos={item.animation}
-              className="flex-1 min-w-70 max-w-87.5 p-6 rounded-xl border-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 group border-[#ff6500] dark:border-orange-500/50 bg-white dark:bg-slate-800"
-            >
+              className="flex-1 min-w-70 max-w-87.5 p-6 rounded-xl border-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 group border-[#ff6500] dark:border-orange-500/50 bg-white dark:bg-slate-800">
               {/* Card Header */}
               <div className="flex items-center gap-4 mb-4">
                 <div className="relative w-12 h-12 overflow-hidden bg-white rounded-lg p-1">
@@ -67,8 +62,7 @@ export default function SolusiSuksesMasukPTN() {
               {/* Card Description */}
               <p
                 // Ganti inline style color dengan class Tailwind
-                className="text-sm md:text-[0.9rem] leading-relaxed text-left font-normal text-gray-900 dark:text-slate-300"
-              >
+                className="text-sm md:text-[0.9rem] leading-relaxed text-left font-normal text-gray-900 dark:text-slate-300">
                 {item.desc}
               </p>
             </div>
@@ -79,8 +73,7 @@ export default function SolusiSuksesMasukPTN() {
         <div className="mt-12 max-w-200 mx-auto px-4">
           <p
             // Ganti inline style color
-            className="text-sm md:text-base italic leading-relaxed text-gray-600 dark:text-slate-400"
-          >
+            className="text-sm md:text-base italic leading-relaxed text-gray-600 dark:text-slate-400">
             <span className="text-xl font-bold mr-1 text-slate-800 dark:text-white">
               &ldquo;
             </span>

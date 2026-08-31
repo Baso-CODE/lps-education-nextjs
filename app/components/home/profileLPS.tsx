@@ -11,17 +11,13 @@ export default function ProfileLps() {
         {/* Konten Teks */}
         <div className="lg:flex-[0_0_60%] w-full mb-5 lg:mb-0">
           <div className="flex flex-col items-start mb-5">
-            <h1
-              data-aos="fade-right"
-              className="text-[28px] md:text-[3rem] font-bold leading-tight md:leading-14 text-orange-500 dark:text-orange-400 text-left font-playfair">
+            <h1 className="text-[28px] md:text-[3rem] font-bold leading-tight md:leading-14 text-orange-500 dark:text-orange-400 text-left font-playfair">
               Bimbel Spesialis Masuk FK & PTN Favorit
             </h1>
           </div>
 
           <div className="space-y-5 font-poppins">
-            <p
-              data-aos="zoom-in"
-              className="font-poppins text-sm md:text-md  text-gray-700 dark:text-slate-300 leading-relaxed font-normal text-justify md:text-left">
+            <p className="font-poppins text-sm md:text-md  text-gray-700 dark:text-slate-300 leading-relaxed font-normal text-justify md:text-left">
               LPS Education adalah Lembaga Penyedia Jasa Guru Les Privat
               Profesional, Berpengalaman dan Bimbingan Belajar Spesialis
               Persiapan Masuk PTN yang berdiri sejak tahun 2010 dan sudah
@@ -29,9 +25,7 @@ export default function ProfileLps() {
               dan layanan privat lainnya dapat menjangkau seluruh daerah di
               Indonesia
             </p>
-            <p
-              data-aos="zoom-in"
-              className="font-poppins text-sm md:text-md  text-gray-700 dark:text-slate-300 leading-relaxed font-normal text-justify md:text-left">
+            <p className="font-poppins text-sm md:text-md  text-gray-700 dark:text-slate-300 leading-relaxed font-normal text-justify md:text-left">
               Layanan Privat Offline (guru les privat datang ke rumah) dapat
               menjangkau area Jakarta, Bogor, Depok, Tangerang, Tangsel, Bekasi,
               BSD (Jabodetabek) dan sekitarnya. Sementara itu, Les Privat Online
@@ -45,7 +39,6 @@ export default function ProfileLps() {
           <Link
             href={url}
             onClick={rotateToNextContact}
-            data-aos="fade-up"
             className="inline-flex items-center justify-center gap-2 mt-8 px-8 py-3 bg-orange-500 hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-700 text-white no-underline rounded-lg text-base font-semibold transition-all duration-300 w-full md:w-auto font-poppins shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:-translate-y-1">
             Daftar Sekarang
             <Image
@@ -60,16 +53,12 @@ export default function ProfileLps() {
 
         {/* Bagian Gambar */}
         <div className="lg:flex-[0_0_40%] relative flex items-center justify-center w-full">
-          {/* Border/Background Decor untuk Dark Mode */}
-          {/* <div className="absolute -inset-4 bg-orange-500/10 dark:bg-orange-500/20 rounded-full blur-3xl -z-10" /> */}
-
           <Image
             src="/images/jumbotron_bimbel_lps.webp"
             alt="Video Profil LPS"
             width={800}
             height={600}
             priority
-            data-aos="fade-left"
             className="w-full h-auto block rounded-2xl"
           />
         </div>
