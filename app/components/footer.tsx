@@ -8,7 +8,7 @@ import React from "react";
 
 export default function Footer() {
   // Menggunakan custom pesan khusus untuk banner footer sesuai format asli Anda
-  const customBannerMessage = `Halo {adminName} https://apps.lesprivatmasukptn.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `;
+  const customBannerMessage = `Halo {adminName} https://lesprivatsnbt.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `;
 
   const { url: bannerWhatsAppUrl, rotateToNextContact } = useWhatsAppLink({
     customMessage: customBannerMessage,
@@ -31,7 +31,7 @@ export default function Footer() {
     // Buat URL tujuan
     const targetUrl = generateWhatsAppUrl(
       selectedAdmin.phone,
-      `Halo ${selectedAdmin.name} https://apps.lesprivatmasukptn.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `,
+      `Halo ${selectedAdmin.name} https://lesprivatsnbt.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `,
     );
 
     // Buka tab baru dengan aman
@@ -102,7 +102,7 @@ export default function Footer() {
                       <Link
                         href={generateWhatsAppUrl(
                           admin.phone,
-                          `Halo ${admin.name} https://apps.lesprivatmasukptn.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `,
+                          `Halo ${admin.name} https://lesprivatsnbt.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `,
                         )}
                         target="_blank"
                         className="hover:text-[#f96900] transition-colors flex items-center gap-2">

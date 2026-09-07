@@ -13,8 +13,8 @@ interface Contact {
 }
 
 const DUMMY_CONTACTS: Contact[] = [
-  { name: "Kak Nia", phone: "6282258689993", role: "Admin" },
-  { name: "Kak Fani", phone: "6285774023474", role: "Admin" },
+  { name: "Kak Fani", phone: "6282258689993", role: "Admin" },
+  { name: "Kak Ririn", phone: "6285774023474", role: "Admin" },
   { name: "Kak Fina", phone: "6281311778441", role: "Admin" },
 ];
 
