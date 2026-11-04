@@ -64,7 +64,7 @@ export default function Footer() {
             </ul>
 
             <div className="space-y-4 mt-2">
-              <div>
+              {/* <div>
                 <h4 className="text-white text-sm font-semibold uppercase">
                   Office
                 </h4>
@@ -72,14 +72,14 @@ export default function Footer() {
                   Pesona Khayangan Blok CP No. 4, Depok, Jawa Barat (Lingkungan
                   Pendidikan UI)
                 </p>
-              </div>
-
+              </div> */}
+              {/* 
               <div>
                 <h4 className="text-white text-sm font-semibold uppercase">
                   Telepon Kantor
                 </h4>
                 <p className="text-xs text-gray-400 mt-1">021-2761-2993</p>
-              </div>
+              </div> */}
 
               <div>
                 <h4 className="text-white text-sm font-semibold uppercase">

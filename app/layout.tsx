@@ -57,11 +57,6 @@ export const metadata: Metadata = {
       "Bimbel Les Privat OSN SD SMP SMA TKA CPNS UTBK SIMAK UI MAHASISWA PASCASARJANA CPNS Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...",
     images: ["https://lesprivatsnbt.com/images/banner.webp"],
   },
-
-  // CANONICAL
-  alternates: {
-    canonical: "https://lesprivatsnbt.com",
-  },
 };
 
 export default function RootLayout({
