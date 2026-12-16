@@ -185,7 +185,7 @@ export default function ProgramIntensifPascasarjana({ city }: Props) {
 
             {/* CTA Button */}
             <div className="mt-10 text-center border-t border-slate-100 dark:border-slate-700 pt-8">
-              <Link
+              <Link prefetch={false}
                 href={`https://wa.me/6285887562039?text=Halo%20Admin,%20saya%20tertarik%20konsultasi%20program%20intensif%20Pascasarjana%20di%20${cityName}.`}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:-translate-y-1">

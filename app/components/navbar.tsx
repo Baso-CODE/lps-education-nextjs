@@ -114,7 +114,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* --- LOGO AREA --- */}
           <div className="shrink-0 cursor-pointer">
-            <Link href="/" className="flex items-center gap-3 group">
+            <Link prefetch={false} href="/" className="flex items-center gap-3 group">
               <div className="relative w-12 h-12 md:w-14 md:h-14 overflow-hidden transition-transform group-hover:scale-105">
                 <Image
                   src={"/images/LOGO2.webp"}
@@ -178,7 +178,7 @@ export default function Navbar() {
                         role="menu">
                         <div className="grid grid-cols-1 gap-1">
                           {item.children.map((subItem) => (
-                            <Link
+                            <Link prefetch={false}
                               key={subItem.label}
                               href={subItem.href}
                               className="block px-4 py-3 text-sm text-slate-600 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-700 hover:text-orange-600 dark:hover:text-orange-400 rounded-lg transition-colors font-medium"
@@ -191,7 +191,7 @@ export default function Navbar() {
                     </div>
                   ) : (
                     // Regular Link
-                    <Link
+                    <Link prefetch={false}
                       href={item.href || "#"}
                       className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors px-2 py-1">
                       {item.label}
@@ -205,7 +205,7 @@ export default function Navbar() {
             <ThemeToggleTaildwind />
 
             {/* CTA Button */}
-            <Link
+            <Link prefetch={false}
               href="/register"
               className="px-5 py-2.5 text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-full transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transform hover:-translate-y-0.5">
               Daftar Sekarang
@@ -271,7 +271,7 @@ export default function Navbar() {
                         : "max-h-0"
                     }`}>
                     {item.children.map((subItem) => (
-                      <Link
+                      <Link prefetch={false}
                         key={subItem.label}
                         href={subItem.href}
                         className="block py-2 text-sm text-slate-500 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400">
@@ -282,7 +282,7 @@ export default function Navbar() {
                 </div>
               ) : (
                 // Mobile Link
-                <Link
+                <Link prefetch={false}
                   href={item.href || "#"}
                   className="block py-3 text-base font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-600">
                   {item.label}
@@ -292,7 +292,7 @@ export default function Navbar() {
           ))}
 
           <div className="pt-4">
-            <Link
+            <Link prefetch={false}
               href="/register"
               className="block w-full py-3 text-center text-white bg-orange-600 rounded-lg font-bold shadow-md active:scale-95 transition-transform">
               Daftar Sekarang

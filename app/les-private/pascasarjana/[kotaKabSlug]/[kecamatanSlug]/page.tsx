@@ -279,7 +279,9 @@ export default async function PascasarjanaPageKecamatan(props: {
       <Script
         id="lps-education-pascasarjana-kecamatan-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
 

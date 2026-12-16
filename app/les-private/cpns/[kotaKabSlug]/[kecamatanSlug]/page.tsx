@@ -258,7 +258,9 @@ export default async function CpnsPageKecamatan(props: {
       <Script
         id="lps-education-cpns-kecamatan-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
 

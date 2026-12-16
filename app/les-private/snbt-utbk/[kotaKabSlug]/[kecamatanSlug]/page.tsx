@@ -283,7 +283,9 @@ export default async function SNBTUTBKPageKecamatan(props: {
       <Script
         id="lps-education-utbk-kecamatan-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
       <HeroUTBK city={displayLocation} csNumber="6285774023474" />

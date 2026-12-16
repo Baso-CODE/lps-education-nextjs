@@ -180,7 +180,7 @@ export default function KurikulumPascasarjana({ city }: Props) {
               <p className="text-sm text-slate-500 dark:text-slate-500 mb-4 text-center md:text-right">
                 Masih ragu apakah cocok dengan target kampus Anda?
               </p>
-              <Link
+              <Link prefetch={false}
                 href={`https://wa.me/6285887562039?text=Halo%20Admin,%20saya%20tertarik%20konsultasi%20kurikulum%20Pascasarjana%20di%20${cityName}.`}
                 target="_blank"
                 className="group flex items-center justify-center gap-2 w-full md:w-auto px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold transition-all hover:shadow-lg hover:-translate-y-1">

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type ProgramType =
   | "UTBK SNBT"
@@ -35,7 +35,7 @@ export default function FomoTicker({
   );
   const [isClosedByUser, setIsClosedByUser] = useState<boolean>(false);
 
-  const generateRandomNotification = (): NotificationData => {
+  const generateRandomNotification = useCallback((): NotificationData => {
     const defaultSubjects: ProgramType[] = [
       "UTBK SNBT",
       "CPNS & Kedinasan",
@@ -80,7 +80,7 @@ export default function FomoTicker({
         time: "Saat ini",
       };
     }
-  };
+  }, [namaWilayah, namaProgram]);
 
   const playNotificationSound = () => {
     try {
@@ -95,12 +95,18 @@ export default function FomoTicker({
   useEffect(() => {
     if (isClosedByUser) return;
 
+    let hideTimeout: ReturnType<typeof setTimeout> | undefined;
+
     const runTickerCycle = () => {
       setNotification(generateRandomNotification());
       setIsVisible(true);
       playNotificationSound();
 
-      setTimeout(() => setIsVisible(false), 5000);
+      clearTimeout(hideTimeout);
+
+      hideTimeout = setTimeout(() => {
+        setIsVisible(false);
+      }, 5000);
     };
 
     const initialTimeout = setTimeout(runTickerCycle, 3000);
@@ -108,10 +114,10 @@ export default function FomoTicker({
 
     return () => {
       clearTimeout(initialTimeout);
+      clearTimeout(hideTimeout);
       clearInterval(interval);
     };
-  }, [namaWilayah, namaProgram, isClosedByUser]);
-
+  }, [generateRandomNotification, isClosedByUser]);
   if (isClosedByUser || !notification) return null;
 
   return (

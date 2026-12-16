@@ -109,7 +109,7 @@ export default function HeroUTBK({
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
               {/* Primary Button */}
-              <Link
+              <Link prefetch={false}
                 href={waLink}
                 target="_blank"
                 className="group inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-orange-500 rounded-xl shadow-lg hover:bg-orange-600 hover:shadow-orange-500/30 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 dark:bg-orange-500 dark:hover:bg-orange-600">
@@ -118,7 +118,7 @@ export default function HeroUTBK({
               </Link>
 
               {/* Secondary Button */}
-              <Link
+              <Link prefetch={false}
                 href="#pelajaran-utbk"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 transition-all duration-200 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 hover:text-orange-600 hover:border-orange-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700">
                 Pelajari Program

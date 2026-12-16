@@ -278,7 +278,9 @@ export default async function TKAPageKecamatan(props: {
       <Script
         id="lps-education-tka-kecamatan-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
       <HeroTKA city={displayLocation} />

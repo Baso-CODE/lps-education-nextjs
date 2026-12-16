@@ -126,14 +126,14 @@ export default function HeroTKA({ city }: Props) {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
-              <Link
+              <Link prefetch={false}
                 href="/konsultasi"
                 className="inline-flex justify-center items-center px-5 py-3 text-base font-bold text-white transition-all bg-linear-to-r from-orange-600 to-orange-500 rounded-xl hover:from-orange-700 hover:to-orange-600 hover:shadow-lg hover:shadow-orange-500/30 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-600 dark:focus:ring-offset-slate-900">
                 Konsultasi Program
                 <ArrowRightIcon className="ml-2 w-5 h-5" />
               </Link>
 
-              <Link
+              <Link prefetch={false}
                 href="#kurikulum-tka"
                 className="inline-flex justify-center items-center px-5 py-3 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50/50 dark:hover:bg-slate-700 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-200 dark:focus:ring-offset-slate-900">
                 Lihat Kurikulum

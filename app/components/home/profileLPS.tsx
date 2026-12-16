@@ -36,7 +36,7 @@ export default function ProfileLps() {
             </p>
           </div>
 
-          <Link
+          <Link prefetch={false}
             href={url}
             onClick={rotateToNextContact}
             className="inline-flex items-center justify-center gap-2 mt-8 px-8 py-3 bg-orange-500 hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-700 text-white no-underline rounded-lg text-base font-semibold transition-all duration-300 w-full md:w-auto font-poppins shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:-translate-y-1">

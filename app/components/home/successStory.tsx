@@ -230,7 +230,7 @@ export default function SuccessStory({ cityProp }: SuccessStoryProps) {
             </h2>
           </div>
 
-          <LinkNext
+          <LinkNext prefetch={false}
             href="/testimoni-lps#success-story"
             className={`
               ${glassButton}

@@ -138,7 +138,7 @@ export default function HeroSDSmpSma({
 
             {/* Tombol CTA */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Link
+              <Link prefetch={false}
                 href={waLink}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30">
@@ -146,7 +146,7 @@ export default function HeroSDSmpSma({
                 Konsultasi Gratis
               </Link>
 
-              <Link
+              <Link prefetch={false}
                 href="#program-pilihan"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 hover:shadow-md">
                 Lihat Program

@@ -10,10 +10,9 @@ export default function Footer() {
   // Menggunakan custom pesan khusus untuk banner footer sesuai format asli Anda
   const customBannerMessage = `Halo {adminName} https://lesprivatsnbt.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `;
 
-  const { url: bannerWhatsAppUrl, rotateToNextContact } = useWhatsAppLink({
+  const { url: bannerWhatsAppUrl } = useWhatsAppLink({
     customMessage: customBannerMessage,
   });
-
   // Handler untuk klik banner chat dengan rotasi lokal
   const handleBannerChatClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -100,6 +99,7 @@ export default function Footer() {
                   {DUMMY_CONTACTS.map((admin, index) => (
                     <li key={index} className="text-xs">
                       <Link
+                        prefetch={false}
                         href={generateWhatsAppUrl(
                           admin.phone,
                           `Halo ${admin.name} https://lesprivatsnbt.com/, saya ingin bertanya program belajar untuk:\n\nKelas : \nMapel : \nKurikulum : \nWilayah : `,
@@ -154,6 +154,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-gray-300">
               <li>
                 <Link
+                  prefetch={false}
                   href="/"
                   className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit">
                   Homepage
@@ -168,6 +169,7 @@ export default function Footer() {
                 <ul className="pl-4 space-y-2 border-l border-gray-600">
                   <li>
                     <Link
+                      prefetch={false}
                       href="/about-us"
                       className="hover:text-[#f96900] transition-colors">
                       About Us
@@ -175,6 +177,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      prefetch={false}
                       href="#"
                       className="hover:text-[#f96900] transition-colors">
                       Our Student&apos;s School
@@ -191,6 +194,7 @@ export default function Footer() {
                 <ul className="pl-4 space-y-2 border-l border-gray-600">
                   <li>
                     <Link
+                      prefetch={false}
                       href="https://supercampmatrix.co.id/"
                       className="hover:text-[#f96900] transition-colors">
                       Bimbel Karantina Masuk PTN
@@ -198,6 +202,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      prefetch={false}
                       href="/bimbel-persiapan-masuk-ui-kki-terbaik"
                       className="hover:text-[#f96900] transition-colors">
                       Les Privat SIMAK UI dan KKI
@@ -205,6 +210,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      prefetch={false}
                       href="/les-privat-utbk-terbaik"
                       className="hover:text-[#f96900] transition-colors">
                       Les Privat UTBK & SNBT 2026
@@ -212,6 +218,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      prefetch={false}
                       href="/les-privat-sd-smp-sma-terbaik"
                       className="hover:text-[#f96900] transition-colors">
                       Les Privat SD SMP SMA
@@ -219,6 +226,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      prefetch={false}
                       href="/les-privat-osn-terbaik"
                       className="hover:text-[#f96900] transition-colors">
                       Les Privat OSN, ISO, IMO
@@ -226,6 +234,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      prefetch={false}
                       href="/les-privat-pascasarjana-terbaik"
                       className="hover:text-[#f96900] transition-colors">
                       Les Privat Pascasarjana
@@ -233,6 +242,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      prefetch={false}
                       href="/bimbel-persiapan-cpns-terbaik"
                       className="hover:text-[#f96900] transition-colors">
                       Les Privat CPNS dan Kedinasan
@@ -240,6 +250,7 @@ export default function Footer() {
                   </li>
                   <li>
                     <Link
+                      prefetch={false}
                       href="/les-privat-mahasiswa-terbaik"
                       className="hover:text-[#f96900] transition-colors">
                       Les Privat Mahasiswa
@@ -250,6 +261,7 @@ export default function Footer() {
 
               <li>
                 <Link
+                  prefetch={false}
                   href="https://lesprivatsbmptn.com/contact-us/"
                   className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit">
                   Contact Us
@@ -257,6 +269,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  prefetch={false}
                   href="/testimoni-lps"
                   className="hover:text-[#f96900] transition-colors block border-b border-gray-700 pb-1 w-fit">
                   Testimoni

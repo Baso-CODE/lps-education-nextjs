@@ -273,7 +273,9 @@ export default async function SimakUiPageKota(props: {
       <Script
         id="lps-education-simakui-kota-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
       <HeroSIMAKUI city={displayCity} csNumber="6281311778441" />

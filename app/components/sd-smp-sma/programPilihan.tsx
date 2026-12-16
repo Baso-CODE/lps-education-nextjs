@@ -205,7 +205,7 @@ export default function ProgramPilihan({ city }: Props) {
               </p>
             </div>
 
-            <Link
+            <Link prefetch={false}
               href={`https://wa.me/6285887562039?text=Halo%20LPS%20Education,%20saya%20dari%20${cityName}%20ingin%20konsultasi%20program%20belajar.`}
               target="_blank"
               className="shrink-0 inline-flex items-center justify-center px-8 py-3.5 text-sm font-bold text-white transition-all bg-orange-600 rounded-full shadow-lg shadow-orange-500/20 hover:bg-orange-700 hover:-translate-y-1 hover:shadow-orange-500/40">

@@ -116,13 +116,13 @@ export default function InfoProgramMahasiswa({
 
         {/* Call to Action (CTA) */}
         <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-4 px-4">
-          <Link
+          <Link prefetch={false}
             href={`https://wa.me/6285887562039?text=Halo%20Admin,%20saya%20mahasiswa%20dari%20${cityName}%20ingin%20konsultasi%20program%20belajar.`}
             target="_blank"
             className="w-full sm:w-auto px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-orange-500/30 text-center">
             Konsultasi Gratis
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/daftar"
             className="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 text-slate-700 dark:text-white border border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 font-semibold rounded-xl transition-all duration-300 text-center">
             Daftar Sekarang

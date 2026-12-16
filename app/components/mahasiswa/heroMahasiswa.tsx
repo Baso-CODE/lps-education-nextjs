@@ -137,7 +137,7 @@ export default function HeroMahasiswa({
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-              <Link
+              <Link prefetch={false}
                 href={waLink}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-600 rounded-lg shadow-lg hover:bg-orange-700 hover:-translate-y-1 focus:ring-4 focus:ring-orange-500/30">
@@ -145,7 +145,7 @@ export default function HeroMahasiswa({
                 Konsultasi Akademik
               </Link>
 
-              <Link
+              <Link prefetch={false}
                 href="#mata-kuliah"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 transition-all duration-300 border border-slate-300 dark:border-slate-700 rounded-lg hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 bg-slate-50 dark:bg-slate-900">
                 Lihat Mata Kuliah

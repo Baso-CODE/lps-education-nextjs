@@ -295,7 +295,9 @@ export default async function BimbelLesPrivatePageKelurahan(props: {
       <Script
         id="lps-education-kelurahan-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
       <ProfileLpsCity cityProp={displayLocation} />

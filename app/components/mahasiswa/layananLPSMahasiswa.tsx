@@ -167,7 +167,7 @@ export default function LayananLPSMahasiswa({ city }: Props) {
               spesifik yang Anda butuhkan.
             </p>
 
-            <Link
+            <Link prefetch={false}
               href={`https://wa.me/6285887562039?text=Halo%20Admin,%20saya%20mahasiswa%20dari%20${cityName}%20ingin%20request%20mata%20kuliah%20khusus.`}
               target="_blank"
               className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-linear-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:to-orange-500 transform hover:-translate-y-0.5">
