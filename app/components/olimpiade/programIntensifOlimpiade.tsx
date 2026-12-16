@@ -118,7 +118,7 @@ export default function ProgramIntensifOSN({ city }: Props) {
 
             {/* CTA Button */}
             <div>
-              <Link
+              <Link prefetch={false}
                 href={`https://wa.me/6285887562039?text=Halo%20Admin,%20saya%20tertarik%20konsultasi%20program%20OSN%20di%20${cityName}.`}
                 target="_blank"
                 className="group inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-600 rounded-full shadow-lg shadow-orange-500/25 hover:bg-orange-700 hover:shadow-orange-500/40 hover:-translate-y-1">

@@ -267,7 +267,9 @@ export default async function BimbelLesPrivatePageKotaKab(props: {
       <Script
         id="lps-education-kota-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
 

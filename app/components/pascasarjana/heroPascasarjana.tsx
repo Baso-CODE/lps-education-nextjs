@@ -119,7 +119,7 @@ export default function HeroPascasarjana({
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link
+              <Link prefetch={false}
                 href={waLink}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-300 bg-orange-600 hover:bg-orange-700 rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 hover:-translate-y-0.5">
@@ -127,7 +127,7 @@ export default function HeroPascasarjana({
                 <ArrowRightIcon className="w-5 h-5 ml-2" />
               </Link>
 
-              <Link
+              <Link prefetch={false}
                 href="#kurikulum-pascasarjana"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-orange-500 hover:text-orange-600 dark:hover:border-orange-400 dark:hover:text-orange-400 transition-colors">
                 Lihat Kurikulum

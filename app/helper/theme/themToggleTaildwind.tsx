@@ -1,17 +1,21 @@
 "use client";
 
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
-import { useLayoutEffect, useState } from "react";
-import { useTheme } from "./themeProvider"; // Import hook yang kita buat tadi
+import { useSyncExternalStore } from "react";
+import { useTheme } from "./themeProvider";
+
+const subscribe = () => () => {};
+const getSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export const ThemeToggleTaildwind = () => {
   const { theme, toggleTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
 
-  // Mencegah Hydration Mismatch
-  useLayoutEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
   if (!mounted) {
     return (

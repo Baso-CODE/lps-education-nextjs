@@ -91,7 +91,7 @@ export default function HeroCPNS({ city, csNumber }: HeroCPNSProps) {
 
             {/* CTA Button */}
             <div className="pt-4 flex justify-center lg:justify-start">
-              <Link
+              <Link prefetch={false}
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"

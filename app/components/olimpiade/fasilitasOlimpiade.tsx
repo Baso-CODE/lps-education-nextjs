@@ -204,7 +204,7 @@ export default function FasilitasOSN({ city }: Props) {
               Konsultasikan target olimpiade dan dapatkan rancangan kurikulum
               personal dari Konsultan Akademik kami di {cityName}.
             </p>
-            <Link
+            <Link prefetch={false}
               href={`https://wa.me/6285887562039?text=Halo%20Admin,%20saya%20orang%20tua%20dari%20${cityName}%20ingin%20konsultasi%20program%20OSN.`}
               target="_blank"
               className="inline-flex items-center justify-center px-8 py-4 text-md font-bold text-white transition-all duration-300 bg-orange-600 rounded-full shadow-lg shadow-orange-500/25 hover:bg-orange-700 hover:shadow-orange-500/50 hover:-translate-y-1">

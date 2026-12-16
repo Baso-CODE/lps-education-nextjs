@@ -280,7 +280,9 @@ export default async function OlimpiadePageKecamatan(props: {
       <Script
         id="lps-education-olimpiade-kecamatan-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
 

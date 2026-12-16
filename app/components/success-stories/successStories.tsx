@@ -1,4 +1,5 @@
 import { getSuccessStory, SuccessStory } from "@/api/getAllSuccessStorires";
+import { secureImageUrl } from "@/utils/secureImageUrl";
 import Image from "next/image";
 
 export default async function SuccessStoriesAll() {
@@ -44,7 +45,7 @@ export default async function SuccessStoriesAll() {
           {dataSuccessStory.map((item) => (
             <div key={item.id} className="relative w-full aspect-square">
               <Image
-                src={item.link_image}
+                src={secureImageUrl(item.link_image)}
                 alt={`Kisah Sukses ${item.name} lolos ${item.jalurMasukPTN}`}
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"

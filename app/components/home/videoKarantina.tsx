@@ -56,7 +56,9 @@ export default function VideoKarantina() {
       <Script
         id="video-json-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
       <section className="w-full container-all font-poppins transition-colors bg-white dark:bg-slate-900 duration-300">
@@ -82,8 +84,7 @@ export default function VideoKarantina() {
             {videoData.map((video) => (
               <div
                 key={video.id}
-                className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 group"
-              >
+                className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 group">
                 {/* Container Iframe Responsif */}
                 <div className="aspect-video w-full overflow-hidden">
                   <iframe
@@ -92,8 +93,7 @@ export default function VideoKarantina() {
                     title={video.title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                    loading="lazy"
-                  ></iframe>
+                    loading="lazy"></iframe>
                 </div>
 
                 {/* Konten Teks */}

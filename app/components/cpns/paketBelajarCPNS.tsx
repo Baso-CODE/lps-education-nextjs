@@ -118,7 +118,7 @@ export default function PaketBelajarCPNS({ city }: Props) {
 
               {/* CTA Button */}
               <div className="w-full mt-auto">
-                <Link
+                <Link prefetch={false}
                   href={generateWaLink(pkg.title, pkg.sessions)}
                   target="_blank"
                   rel="noopener noreferrer"

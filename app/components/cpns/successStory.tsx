@@ -1,16 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 // Swiper Imports
-import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCards } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-cards";
+import { EffectCards } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 
 // Heroicons
+import { baseUrlApi } from "@/utils/config";
+import { secureImageUrl } from "@/utils/secureImageUrl";
 import { HandRaisedIcon } from "@heroicons/react/24/outline";
 
 // --- Tipe Data ---
@@ -25,9 +27,7 @@ interface SuccessStoryProps {
 
 async function getSuccesStoryCPNS(): Promise<StoryData[]> {
   try {
-    const response = await fetch(
-      `http://lpsbe.edusmart-indonesia.com/api/succesStoryCpns/all`
-    );
+    const response = await fetch(`${baseUrlApi}/succesStoryCpns/all`);
     if (!response.ok) throw new Error("Failed to fetch stories");
     const result = await response.json();
     return result.data || [];
@@ -114,8 +114,7 @@ export default function SuccessStoryCPNS({
                 effect={"cards"}
                 grabCursor={true}
                 modules={[EffectCards]}
-                className="w-70 h-100 sm:w-110 sm:h-160"
-              >
+                className="w-70 h-100 sm:w-110 sm:h-160">
                 {stories.map((story, index) => {
                   // SEO Friendly Alt Text
                   const altText = `Testimoni siswa ${
@@ -127,11 +126,10 @@ export default function SuccessStoryCPNS({
                   return (
                     <SwiperSlide
                       key={index}
-                      className="rounded-2xl shadow-xl overflow-hidden bg-white dark:bg-slate-800 border-4 border-white dark:border-slate-700"
-                    >
+                      className="rounded-2xl shadow-xl overflow-hidden bg-white dark:bg-slate-800 border-4 border-white dark:border-slate-700">
                       <div className="relative w-full h-full">
                         <Image
-                          src={story.link_image}
+                          src={secureImageUrl(story.link_image)}
                           alt={altText}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

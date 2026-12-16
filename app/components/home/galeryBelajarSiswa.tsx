@@ -2,7 +2,7 @@
 
 import { DUMMY_GALLERY_BELAJAR } from "@/app/lib/data/galleryBelajar.data";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 
 interface GalleryProps {
   title?: string;
@@ -12,32 +12,41 @@ export default function GaleryBelajarSiswa({
   title,
   description,
 }: GalleryProps) {
-  const [currentMode, setCurrentMode] = useState<"offline" | "online">(
-    "offline"
-  );
-  const [previewImage, setPreviewImage] = useState("");
-  const [thumbnails, setThumbnails] = useState<string[]>([]);
-
-  // Filter data berdasarkan mode (offline/online)
-  const filteredData = useMemo(() => {
-    return DUMMY_GALLERY_BELAJAR.filter(
-      (item) => item.keterangan === currentMode
+  const getGalleryImages = (mode: "offline" | "online") =>
+    DUMMY_GALLERY_BELAJAR.filter((item) => item.keterangan === mode).map(
+      (item) => item.link_image,
     );
-  }, [currentMode]);
 
-  useEffect(() => {
-    if (filteredData.length > 0) {
-      setPreviewImage(filteredData[0].link_image);
-      setThumbnails(filteredData.slice(1).map((item) => item.link_image));
-    }
-  }, [filteredData]);
+  const [currentMode, setCurrentMode] = useState<"offline" | "online">(
+    "offline",
+  );
+
+  const [galleryImages, setGalleryImages] = useState<string[]>(() =>
+    getGalleryImages("offline"),
+  );
+
+  const previewImage = galleryImages[0] || "";
+  const thumbnails = galleryImages.slice(1);
+
+  const handleModeChange = (mode: "offline" | "online") => {
+    if (mode === currentMode) return;
+
+    setCurrentMode(mode);
+    setGalleryImages(getGalleryImages(mode));
+  };
 
   const handlePreviewChange = (clickedImg: string) => {
-    const oldPreview = previewImage;
-    setPreviewImage(clickedImg);
-    setThumbnails((prev) =>
-      prev.map((t) => (t === clickedImg ? oldPreview : t))
-    );
+    setGalleryImages((previous) => {
+      const clickedIndex = previous.indexOf(clickedImg);
+
+      if (clickedIndex <= 0) return previous;
+
+      const updated = [...previous];
+
+      [updated[0], updated[clickedIndex]] = [updated[clickedIndex], updated[0]];
+
+      return updated;
+    });
   };
 
   return (
@@ -57,13 +66,12 @@ export default function GaleryBelajarSiswa({
           {["offline", "online"].map((mode) => (
             <button
               key={mode}
-              onClick={() => setCurrentMode(mode as "offline" | "online")}
+              onClick={() => handleModeChange(mode as "offline" | "online")}
               className={`flex-1 md:flex-none px-8 md:px-16 py-3 rounded-xl font-bold text-lg transition-all duration-300 border-2 ${
                 currentMode === mode
                   ? "bg-sky-500 border-orange-500 text-white shadow-lg scale-105"
                   : "bg-white border-sky-200 text-slate-600 hover:bg-orange-500 hover:text-white hover:border-orange-600"
-              }`}
-            >
+              }`}>
               {mode.charAt(0).toUpperCase() + mode.slice(1)}
             </button>
           ))}
@@ -96,8 +104,7 @@ export default function GaleryBelajarSiswa({
               <div
                 key={index}
                 onClick={() => handlePreviewChange(img)}
-                className="relative min-w-30 md:min-w-full aspect-4/3 rounded-xl overflow-hidden cursor-pointer border-2 border-transparent hover:border-orange-500 transition-all shadow-md group shrink-0"
-              >
+                className="relative min-w-30 md:min-w-full aspect-4/3 rounded-xl overflow-hidden cursor-pointer border-2 border-transparent hover:border-orange-500 transition-all shadow-md group shrink-0">
                 <Image
                   src={img}
                   alt={`Thumbnail ${index + 1}`}

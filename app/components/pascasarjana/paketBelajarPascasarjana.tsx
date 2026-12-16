@@ -129,7 +129,7 @@ export default function PaketBelajarPascasarjana({ city }: Props) {
 
               {/* CTA Button */}
               <div className="w-full mt-auto">
-                <Link
+                <Link prefetch={false}
                   // Link WA Dinamis
                   href={generateWaLink(pkg.title, pkg.sessions)}
                   target="_blank"

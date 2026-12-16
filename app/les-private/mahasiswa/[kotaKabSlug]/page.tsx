@@ -265,7 +265,9 @@ export default async function MahasiswaPageKota(props: {
       <Script
         id="lps-education-mahasiswa-kota-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
         strategy="beforeInteractive"
       />
       <HeroMahasiswa city={displayCity} csNumber="6285887562039" />
